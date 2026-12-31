@@ -1,0 +1,510 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 130,
+    "samples": [
+      7.222,
+      21.667,
+      36.111,
+      50.556,
+      65,
+      79.444,
+      93.889,
+      108.333,
+      122.778
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      7.222,
+      36.111,
+      65,
+      93.889,
+      122.778
+    ],
+    "checked": 17,
+    "passed": 17
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 15,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"THE ORDINARY · EVENING ROUTINE\" renders at 20 px for 20.83 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "THE ORDINARY · EVENING ROUTINE",
+        "selector": "#e4-s1-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1_opening.html",
+        "bbox": {
+          "x": 196,
+          "y": 372.03,
+          "width": 480,
+          "height": 26
+        },
+        "time": 0.651,
+        "times": [
+          0.651
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 20.835,
+        "elements": [
+          {
+            "selector": "#e4-s1-k",
+            "text": "THE ORDINARY · EVENING ROUTINE",
+            "fontPx": 20,
+            "time": 0.651,
+            "seconds": 20.835
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.34 s (1.74–6.08 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.736,
+        "seconds": 4.341,
+        "floorSeconds": 3,
+        "until": 6.077
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 14.11 s (6.95–21.05 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 6.945,
+        "seconds": 14.107,
+        "floorSeconds": 3,
+        "until": 21.052
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"01 · COLOR TEMPERATURE\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "01 · COLOR TEMPERATURE",
+        "selector": "#e4-s2-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2_kelvin.html",
+        "bbox": {
+          "x": 196,
+          "y": 326.7,
+          "width": 352,
+          "height": 26
+        },
+        "time": 22.571,
+        "times": [
+          22.354,
+          22.354,
+          22.571
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 34.941,
+        "elements": [
+          {
+            "selector": "#e4-s2-k",
+            "text": "01 · COLOR TEMPERATURE",
+            "fontPx": 20,
+            "time": 22.571,
+            "seconds": 34.941
+          },
+          {
+            "selector": "div.labels > span:nth-of-type(1)",
+            "text": "6500K · COOL SCREEN ALERT",
+            "fontPx": 22,
+            "time": 22.354,
+            "seconds": 35.158
+          },
+          {
+            "selector": "div.labels > span:nth-of-type(2)",
+            "text": "2000–3000K · WARM AMBER CALM",
+            "fontPx": 22,
+            "time": 22.354,
+            "seconds": 35.158
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 9.12 s (27.78–36.90 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 27.78,
+        "seconds": 9.115,
+        "floorSeconds": 3,
+        "until": 36.895
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 19.10 s (37.98–57.08 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 37.98,
+        "seconds": 19.098,
+        "floorSeconds": 3,
+        "until": 57.078
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"02 · VISUAL PACING\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "02 · VISUAL PACING",
+        "selector": "#e4-s3-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3_motion.html",
+        "bbox": {
+          "x": 196,
+          "y": 343.52,
+          "width": 288,
+          "height": 26
+        },
+        "time": 58.598,
+        "times": [
+          58.598,
+          61.853,
+          67.279
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 28.864,
+        "elements": [
+          {
+            "selector": "#e4-s3-k",
+            "text": "02 · VISUAL PACING",
+            "fontPx": 20,
+            "time": 58.598,
+            "seconds": 28.864
+          },
+          {
+            "selector": "#e4-m1 > p:nth-of-type(1)",
+            "text": "Forces constant re-orientation and keeps your brain scanning for novelty.",
+            "fontPx": 26,
+            "time": 61.853,
+            "seconds": 25.609
+          },
+          {
+            "selector": "#e4-m2 > p:nth-of-type(1)",
+            "text": "Drifting clouds, gentle rain, or a warm lamp give your eyes a soft resting point.",
+            "fontPx": 26,
+            "time": 67.279,
+            "seconds": 20.183
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.56 s (62.50–67.06 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 62.504,
+        "seconds": 4.558,
+        "floorSeconds": 3,
+        "until": 67.062
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 19.10 s (67.93–87.03 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 67.93,
+        "seconds": 19.098,
+        "floorSeconds": 3,
+        "until": 87.028
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"03 · EVENING CUE\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "03 · EVENING CUE",
+        "selector": "#e4-s4-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4_cue.html",
+        "bbox": {
+          "x": 196,
+          "y": 362.29,
+          "width": 256,
+          "height": 26
+        },
+        "time": 88.548,
+        "times": [
+          88.548,
+          92.237,
+          92.237,
+          95.275,
+          95.275,
+          98.314,
+          98.314
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 23.005,
+        "elements": [
+          {
+            "selector": "#e4-s4-k",
+            "text": "03 · EVENING CUE",
+            "fontPx": 20,
+            "time": 88.548,
+            "seconds": 23.005
+          },
+          {
+            "selector": "#e4-st1 > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 22,
+            "time": 92.237,
+            "seconds": 19.316
+          },
+          {
+            "selector": "#e4-st2 > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 22,
+            "time": 95.275,
+            "seconds": 16.278
+          },
+          {
+            "selector": "#e4-st3 > div:nth-of-type(1)",
+            "text": "03",
+            "fontPx": 22,
+            "time": 98.314,
+            "seconds": 13.239
+          },
+          {
+            "selector": "#e4-st1 > p:nth-of-type(1)",
+            "text": "Dim overhead lights to warm lamp glow.",
+            "fontPx": 26,
+            "time": 92.237,
+            "seconds": 19.316
+          },
+          {
+            "selector": "#e4-st2 > p:nth-of-type(1)",
+            "text": "Play a calm rain soundscape at low volume.",
+            "fontPx": 26,
+            "time": 95.275,
+            "seconds": 16.278
+          },
+          {
+            "selector": "#e4-st3 > p:nth-of-type(1)",
+            "text": "Read, journal, or finish one quiet task.",
+            "fontPx": 26,
+            "time": 98.314,
+            "seconds": 13.239
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 12.37 s (98.75–111.12 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 98.748,
+        "seconds": 12.371,
+        "floorSeconds": 3,
+        "until": 111.119
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.25 s (113.72–116.98 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 113.723,
+        "seconds": 3.255,
+        "floorSeconds": 3,
+        "until": 116.978
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"EVENING SOUNDSCAPES ON THE ORDINARY\" renders at 24 px for 11.94 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "EVENING SOUNDSCAPES ON THE ORDINARY",
+        "selector": "#e4-s5-s",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5_outro.html",
+        "bbox": {
+          "x": 640.8,
+          "y": 622.63,
+          "width": 638.4,
+          "height": 31
+        },
+        "time": 117.412,
+        "times": [
+          117.412
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 11.937,
+        "elements": [
+          {
+            "selector": "#e4-s5-s",
+            "text": "EVENING SOUNDSCAPES ON THE ORDINARY",
+            "fontPx": 24,
+            "time": 117.412,
+            "seconds": 11.937
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 9.15 s (117.85–127.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 117.846,
+        "seconds": 9.154,
+        "floorSeconds": 3,
+        "until": 127
+      }
+    ],
+    "enabled": true,
+    "step": 0.21699999999999875,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

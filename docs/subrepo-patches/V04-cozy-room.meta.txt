@@ -1,0 +1,3 @@
+﻿repo=V04-cozy-room
+origin=https://github.com/Anuj0720/anuj-room-folio.git
+base_commit=8f480d093fad75db9f42b7b0866d477474644777

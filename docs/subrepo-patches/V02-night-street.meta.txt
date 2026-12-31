@@ -1,0 +1,3 @@
+﻿repo=V02-night-street
+origin=https://github.com/StarKnightt/night-street.git
+base_commit=15685fe5011d4645e27b68e68547912ae7f0f327

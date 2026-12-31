@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 30px; color: var(--ink); font-family: var(--font-sans); }
+    .pill { padding: 14px 32px; border-radius: 999px; border: 1px solid var(--accent); font-family: var(--font-mono); font-size: 22px; color: var(--accent); letter-spacing: 0.16em; }
+    .title { font-family: var(--font-display); font-size: 74px; max-width: 1120px; line-height: 1.12; }
+    .sub { font-family: var(--font-mono); font-size: 24px; letter-spacing: 0.16em; color: var(--muted); }
+  </style>
+  <div id="root" data-composition-id="s5_outro" data-start="0" data-duration="16.42" data-width="1920" data-height="1080">
+    <div id="e4-s5-p" class="pill">SOFTER LANDING · WARM AMBIENCE</div>
+    <h2 id="e4-s5-t" class="title">Warm light and gentle rain become a signal to unwind.</h2>
+    <p id="e4-s5-s" class="sub">EVENING SOUNDSCAPES ON THE ORDINARY</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e4-s5-p", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7 }, 0.3)
+      .fromTo("#e4-s5-t", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.85 }, 0.9)
+      .fromTo("#e4-s5-s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 5.911)
+      .to("#root", { opacity: 0, duration: 0.6 }, 15.77);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s5_outro"] = tl;
+  </script>
+</template>

@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; align-items: center; justify-content: space-between; gap: 56px; color: var(--ink); font-family: var(--font-sans); }
+    .left { flex: 1; display: flex; flex-direction: column; gap: 26px; }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 74px; line-height: 1.08; }
+    .sub { font-size: 29px; color: var(--muted); line-height: 1.48; }
+    .panel { width: 610px; padding: 36px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); }
+  </style>
+  <div id="root" data-composition-id="s1_cliff" data-start="0" data-duration="14.46" data-width="1920" data-height="1080">
+    <div class="left">
+      <div id="e5-s1-k" class="kicker">01 · PRACTICAL HABITS</div>
+      <h1 id="e5-s1-t" class="title">5 Simple Habits to Beat Afternoon Burnout</h1>
+      <p id="e5-s1-s" class="sub">Before reaching for another cup of coffee at 2 PM, try five clean resets that restore clarity.</p>
+    </div>
+    <div class="panel">
+      <svg viewBox="0 0 520 300" width="520" height="300">
+        <line x1="30" y1="240" x2="490" y2="240" stroke="var(--muted)" stroke-opacity="0.32" stroke-width="2" />
+        <path id="slump-curve" d="M 30 78 Q 175 72 258 148 T 480 220" fill="none" stroke="var(--cool)" stroke-width="6" stroke-linecap="round" />
+        <path id="reset-curve" d="M 258 148 Q 345 96 480 98" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round" />
+        <text x="34" y="274" fill="#a6a096" font-family="monospace" font-size="18">9 AM</text>
+        <text x="200" y="274" fill="var(--cool)" font-family="monospace" font-size="18">2–3 PM SLUMP</text>
+        <text x="372" y="82" fill="var(--accent)" font-family="monospace" font-size="18">RESET FLOW</text>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e5-s1-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.25)
+      .fromTo("#e5-s1-t", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.85 }, 0.6)
+      .fromTo("#slump-curve", { strokeDasharray: 720, strokeDashoffset: 720 }, { strokeDashoffset: 0, duration: 1.8, ease: "power2.out" }, 1.2)
+      .fromTo("#reset-curve", { opacity: 0 }, { opacity: 1, duration: 1.0 }, 4.916)
+      .fromTo("#e5-s1-s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 6.073)
+      .to("#root", { opacity: 0, duration: 0.55 }, 13.81);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s1_cliff"] = tl;
+  </script>
+</template>

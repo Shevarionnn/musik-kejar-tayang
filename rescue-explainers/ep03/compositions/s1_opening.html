@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 32px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 80px; line-height: 1.07; max-width: 1180px; }
+    .badges { display: flex; gap: 20px; }
+    .badge { padding: 16px 28px; border-radius: 16px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); font-family: var(--font-mono); font-size: 24px; }
+    .sub { font-size: 30px; color: var(--muted); max-width: 980px; line-height: 1.45; }
+  </style>
+  <div id="root" data-composition-id="s1_opening" data-start="0" data-duration="15.08" data-width="1920" data-height="1080">
+    <div id="e3-s1-k" class="kicker">01 · TIMING YOUR FOCUS</div>
+    <h1 id="e3-s1-t" class="title">25/5 vs 50/10 Pomodoro:<br />Which rhythm fits your work?</h1>
+    <div id="e3-s1-b" class="badges">
+      <div class="badge" style="border-color: var(--cool); color: var(--cool);">25 / 5 · IGNITION SWITCH</div>
+      <div class="badge" style="border-color: var(--accent); color: var(--accent);">50 / 10 · DEEP MOMENTUM</div>
+    </div>
+    <p id="e3-s1-s" class="sub">Twenty-five minutes works wonders for starting — yet can interrupt deep momentum right as flow begins.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e3-s1-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.25)
+      .fromTo("#e3-s1-t", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.6)
+      .fromTo("#e3-s1-b > div", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.2 }, 1.4)
+      .fromTo("#e3-s1-s", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 5.278)
+      .to("#root", { opacity: 0, duration: 0.55 }, 14.43);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s1_opening"] = tl;
+  </script>
+</template>

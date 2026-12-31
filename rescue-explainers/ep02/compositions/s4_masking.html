@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 30px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 62px; }
+    .panel { padding: 38px 42px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); }
+    .sub { font-size: 28px; color: var(--muted); max-width: 1180px; line-height: 1.45; }
+  </style>
+  <div id="root" data-composition-id="s4_masking" data-start="0" data-duration="15.6" data-width="1920" data-height="1080">
+    <div id="e2-s4-k" class="kicker">04 · ACOUSTIC MASKING</div>
+    <h2 id="e2-s4-t" class="title">Raise the room baseline, shrink the contrast.</h2>
+    <div class="panel">
+      <svg viewBox="0 0 1380 260" width="1380" height="260">
+        <rect id="mask-band" x="20" y="118" width="1340" height="94" rx="10" fill="var(--accent)" fill-opacity="0.22" />
+        <line id="mask-line" x1="20" y1="118" x2="1360" y2="118" stroke="var(--accent)" stroke-width="4" />
+        <path d="M 20 208 L 350 208 L 380 54 L 410 208 L 910 208 L 940 62 L 970 208 L 1360 208" fill="none" stroke="var(--cool)" stroke-width="5" opacity="0.85" />
+        <text x="38" y="102" fill="var(--accent)" font-family="monospace" font-size="20">STEADY RAIN FLOOR · REDUCED SPIKE DELTA</text>
+      </svg>
+    </div>
+    <p id="e2-s4-s" class="sub">With a smaller gap between silence and sudden noise, your brain stops flinching and stays locked in.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e2-s4-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e2-s4-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5)
+      .fromTo("#mask-band", { scaleY: 0, transformOrigin: "bottom center" }, { scaleY: 1, duration: 1.5, ease: "power3.out" }, 3.12)
+      .fromTo("#mask-line", { opacity: 0 }, { opacity: 1, duration: 0.9 }, 3.744)
+      .fromTo("#e2-s4-s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 7.02)
+      .to("#root", { opacity: 0, duration: 0.55 }, 14.95);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4_masking"] = tl;
+  </script>
+</template>

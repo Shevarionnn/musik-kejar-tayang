@@ -1,0 +1,112 @@
+{
+  "meadow_wind": {
+    "baseWorld": "meadow_wind",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "pomodoro",
+    "title": "Golden Meadow Wind · 25/5 Focus",
+    "subtitle": "35,000 Wind-Driven Blades & Sunset Fireflies"
+  },
+  "rain_glass_city": {
+    "baseWorld": "rain_glass_city",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "window",
+    "title": "Rainy Window Bokeh · 60-Min Virtual Window",
+    "subtitle": "Refracted City Lights & Storm Shift"
+  },
+  "ocean_clouds": {
+    "baseWorld": "ocean_clouds",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "breathing",
+    "title": "Endless Horizon & Clouds · 4-7-8 Calm Pacer",
+    "subtitle": "Volumetric Sunset Clouds & Ocean Specular",
+    "barLabel": "SUNSET CLOUDS TO MOONLIT OCEAN · BREATHING GUIDE"
+  },
+  "aurora_lake": {
+    "baseWorld": "aurora_lake",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "reading",
+    "quoteOffset": 0,
+    "tagLabel": "AURORA LAKE",
+    "title": "Northern Lights Mirror Lake · 60-Min Reading",
+    "subtitle": "Alpine Ridges & Flowing Aurora Reflection",
+    "barLabel": "60-MIN MINDFUL READING & NORTHERN LIGHTS"
+  },
+  "misty_forest": {
+    "baseWorld": "misty_forest",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "pomodoro",
+    "title": "Misty Pine Valley & River · 25/5 Focus",
+    "subtitle": "2,200 3D Pines, Sunbeams & Winding Mountain River"
+  },
+  "canyon_dusk": {
+    "baseWorld": "canyon_dusk",
+    "cameraArc": "aerial_sweep",
+    "colorShift": 0.0,
+    "hudMode": "pomodoro",
+    "title": "Red Rock Canyon & Mesas · 25/5 Focus",
+    "subtitle": "Terraced Sandstone Cliffs & Reflective Canyon River"
+  },
+  "desert_cosmos": {
+    "baseWorld": "desert_cosmos",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "breathing",
+    "title": "Desert Dunes & Milky Way · 4-7-8 Calm Pacer",
+    "subtitle": "Sculpted Dunes, Galactic Band & Starry Twilight",
+    "barLabel": "SAHARA TWILIGHT TO MILKY WAY · BREATHING GUIDE"
+  },
+  "nebula_drift": {
+    "baseWorld": "nebula_drift",
+    "cameraArc": "intimate_drift",
+    "colorShift": 0.0,
+    "hudMode": "breathing",
+    "title": "Deep Space Nebula & Exoplanet · 4-7-8 Calm Pacer",
+    "subtitle": "Volumetric 3D Nebula Pillars & Ringed Gas Giant",
+    "barLabel": "VOLUMETRIC NEBULA JOURNEY · BREATHING GUIDE"
+  },
+  "neon_transit": {
+    "baseWorld": "neon_transit",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "window",
+    "title": "Cyberpunk Rainy Harbor · 60-Min Virtual Window",
+    "subtitle": "Skyline Reflections, Bridge Traffic & Falling Rain",
+    "barLabel": "60-MIN CYBERPUNK HARBOR · VIRTUAL WINDOW"
+  },
+  "snow_cabin": {
+    "baseWorld": "snow_cabin",
+    "cameraArc": "reverse_arc",
+    "colorShift": 0.0,
+    "hudMode": "window",
+    "title": "Snowy Alpine Lake & Cabin · 60-Min Virtual Window",
+    "subtitle": "Glowing Timber Cabin, Snowfall & Alpine Peaks",
+    "barLabel": "60-MIN ALPINE SNOW CABIN · VIRTUAL WINDOW"
+  },
+  "deep_caustics": {
+    "baseWorld": "deep_caustics",
+    "cameraArc": "intimate_drift",
+    "colorShift": 0.0,
+    "hudMode": "reading",
+    "quoteOffset": 3,
+    "tagLabel": "CORAL SANCTUARY",
+    "title": "Underwater Reef & Caustics · 60-Min Reading",
+    "subtitle": "Voronoi Seabed Caustics, God-Rays & Schooling Fish",
+    "barLabel": "60-MIN MINDFUL READING & DEEP SEA SANCTUARY"
+  },
+  "sakura_lantern": {
+    "baseWorld": "sakura_lantern",
+    "cameraArc": "cinematic_4act",
+    "colorShift": 0.0,
+    "hudMode": "reading",
+    "quoteOffset": 7,
+    "tagLabel": "KYOTO SHRINE POND",
+    "title": "Kyoto Torii & Sakura Lanterns · 60-Min Reading",
+    "subtitle": "Reflective Shrine Pond, Torii Gate & Floating Lanterns",
+    "barLabel": "60-MIN MINDFUL READING & SAKURA LANTERN POND"
+  }
+}

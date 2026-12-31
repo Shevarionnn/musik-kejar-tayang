@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 30px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 62px; }
+    .grid { display: flex; gap: 36px; align-items: stretch; }
+    .chart { flex: 1.25; padding: 36px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; justify-content: space-between; }
+    .cards { flex: 1; display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+    .card { padding: 24px 28px; border-radius: 18px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); border-left: 6px solid var(--muted); }
+    .card h3 { font-family: var(--font-mono); font-size: 22px; margin-bottom: 6px; }
+    .card p { font-size: 23px; color: var(--muted); line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="s3_spectrum" data-start="0" data-duration="26.56" data-width="1920" data-height="1080">
+    <div id="e2-s3-k" class="kicker">03 · FREQUENCY COMPARISON</div>
+    <h2 id="e2-s3-t" class="title">White vs Pink vs Brown Noise</h2>
+    <div class="grid">
+      <div class="chart">
+        <svg viewBox="0 0 700 330" width="700" height="330">
+          <line x1="40" y1="285" x2="660" y2="285" stroke="var(--muted)" stroke-opacity="0.35" stroke-width="2" />
+          <line x1="40" y1="45" x2="40" y2="285" stroke="var(--muted)" stroke-opacity="0.35" stroke-width="2" />
+          <path id="c-white" d="M 40 92 L 660 92" fill="none" stroke="#a6a096" stroke-width="4" stroke-dasharray="12 8" />
+          <path id="c-pink" d="M 40 72 Q 290 142 660 205" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" />
+          <path id="c-brown" d="M 40 52 Q 220 198 660 272" fill="none" stroke="var(--cool)" stroke-width="5" stroke-linecap="round" />
+          <text x="44" y="318" fill="#a6a096" font-family="monospace" font-size="18">20 Hz · LOW BASS</text>
+          <text x="485" y="318" fill="#a6a096" font-family="monospace" font-size="18">20 kHz · HIGH TREBLE</text>
+        </svg>
+      </div>
+      <div class="cards">
+        <div id="card-w" class="card"><h3>WHITE NOISE · 0 dB/OCT</h3><p>Equal energy everywhere — sounds sharp like static.</p></div>
+        <div id="card-p" class="card" style="border-left-color: var(--accent);"><h3 style="color: var(--accent);">PINK NOISE · -3 dB/OCT</h3><p>Softer treble — matches steady rain &amp; ocean waves.</p></div>
+        <div id="card-b" class="card" style="border-left-color: var(--cool);"><h3 style="color: var(--cool);">BROWN NOISE · -6 dB/OCT</h3><p>Deep bass emphasis — like distant rolling thunder.</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e2-s3-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e2-s3-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5)
+      .fromTo("#card-w", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.75 }, 3.718)
+      .fromTo("#c-white", { opacity: 0 }, { opacity: 0.85, duration: 0.75 }, 4.25)
+      .fromTo("#card-p", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.75 }, 10.624)
+      .fromTo("#c-pink", { strokeDasharray: 720, strokeDashoffset: 720 }, { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 11.155)
+      .fromTo("#card-b", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.75 }, 19.123)
+      .fromTo("#c-brown", { strokeDasharray: 720, strokeDashoffset: 720 }, { strokeDashoffset: 0, duration: 1.5, ease: "power2.out" }, 19.654)
+      .to("#root", { opacity: 0, duration: 0.55 }, 25.91);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s3_spectrum"] = tl;
+  </script>
+</template>

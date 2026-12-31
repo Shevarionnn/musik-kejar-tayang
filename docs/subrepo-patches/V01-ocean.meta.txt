@@ -1,0 +1,3 @@
+﻿repo=V01-ocean
+origin=https://github.com/achrefelouafi/WaterThreeJS.git
+base_commit=4f85f4a557da80a1dd24b9243869177f30c604c7

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teleprompter V1 — CH-E BTS Anchor</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --text: #f3f1ea;
+    --muted: #98a2b3;
+    --accent: #f5b971;
+    --facecam: #4ade80;
+    --screen: #60a5fa;
+    --audio: #c084fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .controls {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(15, 17, 21, 0.94);
+    border-bottom: 1px solid #262b36;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  button {
+    background: var(--accent);
+    color: #161616;
+    border: 0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button.sec { background: #262b36; color: var(--text); }
+  label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  input[type=range] { width: 95px; }
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 110px 28px 60vh;
+    font-size: var(--fs, 34px);
+    line-height: 1.55;
+  }
+  .mirror { transform: scaleX(-1); }
+  .section { margin-bottom: 52px; }
+  .tag {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    vertical-align: middle;
+  }
+  .tag.facecam { background: rgba(74, 222, 128, .15); color: var(--facecam); border: 1px solid rgba(74, 222, 128, .35); }
+  .tag.screen { background: rgba(96, 165, 250, .15); color: var(--screen); border: 1px solid rgba(96, 165, 250, .35); }
+  .tag.audio { background: rgba(192, 132, 252, .15); color: var(--audio); border: 1px solid rgba(192, 132, 252, .35); }
+  .cue {
+    font-size: 0.56em;
+    color: var(--accent);
+    background: rgba(245, 185, 113, .1);
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 14px 0;
+  }
+  p { margin: 0 0 22px; }
+  .guide {
+    position: fixed;
+    top: 34%; left: 0; right: 0;
+    height: 2px;
+    background: rgba(245, 185, 113, 0.25);
+    pointer-events: none;
+  }
+  .hint { font-size: 12px; color: var(--muted); margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="controls">
+  <button id="toggle">▶ Mulai Scroll</button>
+  <button class="sec" id="reset">↺ Awal</button>
+  <button class="sec" id="mirrorBtn">↔ Mirror</button>
+  <label>Kecepatan <input id="speed" type="range" min="10" max="90" value="32" /></label>
+  <label>Font <input id="fsize" type="range" min="22" max="54" value="34" /></label>
+  <span class="hint">Spasi = Play/Pause · R = Reset</span>
+</div>
+<div class="guide"></div>
+
+<main id="script">
+  <div class="section">
+    <span class="tag facecam">00:00 – 00:40 · FACECAM FULL</span>
+    <p>Halo teman-teman! Buat kamu yang baru lihat wajah di balik channel ini — salam kenal ya.</p>
+    <p>Selama ini banyak yang mampir ke sini buat cari suasana tenang, kerja, atau sekadar istirahat sore.</p>
+    <p>Dan mulai video ini, saya mau ajak kalian lihat arah baru channel ini: semua visual 3D dan musik latar ke depannya bakal saya racik sendiri dari nol — lebih orisinal, lebih hidup, dan pastinya nyaman di mata maupun telinga.</p>
+    <p>Di video ini saya tunjukkan singkat proses di baliknya, mulai dari ngebangun dunia 3D sampai ngeracik musik tenangnya.</p>
+  </div>
+
+  <div class="section">
+    <span class="tag screen">00:40 – 02:15 · FACECAM ↔ B-ROLL 3D</span>
+    <p>Awalnya proyek ini saya buat dari kode 3D — <em>Living Worlds</em> namanya. Ini beberapa suasana yang sudah pernah saya bangun pakai Three.js: ada hutan bambu berkabut, mercusuar senja, sampai sungai lentera.</p>
+    <div class="cue">[Editor: selipkan 00_ALL_6_WORLDS_MONTAGE_36s.mp4 + screen-record worlds-3d.js]</div>
+    <p>Jujur, bagian paling seru itu waktu ngatur cahaya dan atmosfer — gimana caranya bikin layar yang nggak bikin mata capek, tetap pelan, hangat, dan bikin betah.</p>
+  </div>
+
+  <div class="section">
+    <span class="tag screen">02:15 – 04:15 · SCREEN-RECORD ASTRA 6.3 + PiP FACECAM</span>
+    <p>Nah, untuk video-video ke depan, saya mulai naik level buat bikin scene 3D yang lebih detail dengan bantuan Astra 6.3 medium.</p>
+    <div class="cue">[Editor: tampilkan screen-record saat preview/buat scene baru, ganti sudut kamera, sore → malam]</div>
+    <p>Di sini saya nggak cuma taruh satu gambar diam. Saya atur beberapa sudut kamera, gradasi cahaya dari sore ke malam, sampai pergerakan kecil seperti kabut, air, atau lampu hangat.</p>
+    <p>Jadi kalau kamu putar sambil kerja atau santai, suasananya terasa hidup dan nggak monoton.</p>
+  </div>
+
+  <div class="section">
+    <span class="tag audio">04:15 – 05:50 · EDITOR TIMELINE + SAMPLE LYRIA 4</span>
+    <p>Selain visual, bagian yang paling penting tentu saja suaranya.</p>
+    <p>Biar channel ini aman jangka panjang dan punya warna musik sendiri, untuk audio latar ke depan saya meracik musik instrumental orisinal dengan bantuan Google Lyria 4, lalu saya layer lagi dengan suara alam asli — kayak angin, hujan tipis, atau riak air — dan saya atur EQ supaya lembut di kuping, nggak menusuk.</p>
+    <div class="cue">[Diam 10–15 detik — putar full volume v1_bts_bed_plus_wind_mix.m4a + visual 3D full-screen]</div>
+    <p>Gimana, adem kan?</p>
+  </div>
+
+  <div class="section">
+    <span class="tag facecam">05:50 – 06:45 · FACECAM FULL</span>
+    <p>Ke depannya, saya bakal rutin rilis pengalaman visual 3D plus musik tenang yang beda-beda tiap episode — selalu saya buka dengan sapaan singkat di awal supaya kita tetap terhubung.</p>
+    <p>Kalau kamu lagi butuh suasana tertentu — misalnya teras kayu waktu hujan, pantai senja sepi, atau kamar hangat malam hari — tulis di kolom komentar ya, biar scene itu yang saya bangun berikutnya.</p>
+  </div>
+
+  <div class="section">
+    <span class="tag facecam">06:45 – 07:10 · OUTRO + END SCREEN</span>
+    <p>Terima kasih sudah mampir dan nemenin perjalanan baru channel ini.</p>
+    <p>Kalau suka konsepnya, boleh klik subscribe biar nggak ketinggalan episode perdana Pengalaman 3D Orisinal akhir pekan ini. Sampai ketemu di video berikutnya!</p>
+  </div>
+</main>
+
+<script>
+  const btn = document.getElementById('toggle');
+  const reset = document.getElementById('reset');
+  const mirrorBtn = document.getElementById('mirrorBtn');
+  const speed = document.getElementById('speed');
+  const fsize = document.getElementById('fsize');
+  const script = document.getElementById('script');
+  let running = false, last = 0, acc = 0;
+
+  function tick(ts) {
+    if (!running) return;
+    if (!last) last = ts;
+    const dt = (ts - last) / 1000;
+    last = ts;
+    acc += Number(speed.value) * dt;
+    if (acc >= 1) {
+      const px = Math.floor(acc);
+      acc -= px;
+      window.scrollBy(0, px);
+    }
+    requestAnimationFrame(tick);
+  }
+  function toggleRun() {
+    running = !running;
+    btn.textContent = running ? '⏸ Jeda' : '▶ Mulai Scroll';
+    last = 0;
+    if (running) requestAnimationFrame(tick);
+  }
+  btn.onclick = toggleRun;
+  reset.onclick = () => { running = false; btn.textContent = '▶ Mulai Scroll'; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  mirrorBtn.onclick = () => script.classList.toggle('mirror');
+  fsize.oninput = () => script.style.setProperty('--fs', fsize.value + 'px');
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); toggleRun(); }
+    if (e.key.toLowerCase() === 'r') reset.click();
+  });
+</script>
+</body>
+</html>

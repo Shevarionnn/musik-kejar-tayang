@@ -1,0 +1,2902 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Living Worlds — Creator Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg: #090A0E;
+      --aside: #0D0F15;
+      --surface: #12151D;
+      --surface-2: #181C27;
+      --surface-3: #202635;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --ink: #F4F6FA;
+      --ink-2: #9CA6BA;
+      --ink-3: #68738A;
+      --blue: #38BDF8;
+      --blue-hover: #0EA5E9;
+      --cyan: #38BDF8;
+      --green: #10B981;
+      --gold: #F59E0B;
+      --amber: #F59E0B;
+      --orange: #F97316;
+      --rose: #F43F5E;
+      --red: #FB7185;
+      --violet: #A78BFA;
+      --font: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --r: 14px;
+      --r-sm: 9px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: var(--font);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 68% 36% at 14% 0%, rgba(16, 185, 129, 0.09), transparent 62%),
+        radial-gradient(ellipse 56% 32% at 86% 0%, rgba(245, 158, 11, 0.07), transparent 58%),
+        radial-gradient(ellipse 50% 28% at 50% 0%, rgba(56, 189, 248, 0.05), transparent 60%),
+        var(--bg);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
+
+    button, input, textarea, select { font: inherit; color: inherit; }
+    input, textarea, select {
+      background: #0B0F17;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      min-width: 0;
+      transition: border-color .14s, box-shadow .14s;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16); }
+    textarea { width: 100%; resize: vertical; line-height: 1.5; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--r-sm);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .14s, border-color .14s, box-shadow .14s;
+    }
+    .btn:hover { background: var(--surface-3); border-color: rgba(148, 163, 184, 0.35); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.pri { background: linear-gradient(135deg, #10B981, #0EA5E9); border-color: rgba(56, 189, 248, 0.5); color: #041014; font-weight: 700; box-shadow: 0 0 18px rgba(16, 185, 129, 0.25); }
+    .btn.pri:hover { filter: brightness(1.08); }
+    .btn.accent { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.42); color: #7DD3FC; }
+    .btn.accent:hover { background: rgba(56, 189, 248, 0.22); }
+    .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+    .btn.ghost:hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
+    .btn.danger { color: var(--rose); }
+    .btn.sm { padding: 4px 9px; font-size: 11px; }
+    .btn.pill { border-radius: 999px; padding: 6px 13px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      background: rgba(148, 163, 184, 0.08);
+      white-space: nowrap;
+    }
+    .tag.up { color: #34D399; border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.12); }
+    .tag.mail { color: #60A5FA; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
+    .tag.warn { color: #FBBF24; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+    .tag.risk { color: #FB7185; border-color: rgba(244, 63, 94, 0.38); background: rgba(244, 63, 94, 0.12); }
+
+    /* Opsi 2 Top-Nav Shell (Compact 22" Desktop Scale) */
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 10, 15, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-in {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 9px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-mark { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 13.5px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
+    .brand-dots { width: 24px; height: 24px; border-radius: 7px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(56, 189, 248, 0.28); display: grid; place-items: center; }
+
+    .pill-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .pill-item {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .14s;
+    }
+    .pill-item:hover { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
+    .pill-item.on { background: var(--surface-2); color: var(--ink); border-color: rgba(56, 189, 248, 0.35); font-weight: 600; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+    .pill-cnt { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); color: var(--ink-2); }
+    .pill-item.on .pill-cnt { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; }
+    .pill-cnt.ok { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+
+    .top-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .av-f { background: var(--surface-3); border: 1px solid var(--line-strong); display: grid; place-items: center; font-weight: 700; font-size: 11px; color: var(--ink-2); border-radius: 50%; }
+    .filter-strip { display: flex; gap: 4px; flex-wrap: wrap; }
+    .fchip { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--ink-3); cursor: pointer; }
+    .fchip.on { background: var(--surface-3); color: var(--ink); border-color: var(--line-strong); }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt-card { border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; background: var(--bg); cursor: pointer; padding: 0; text-align: left; }
+    .opt-card.on { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+    .batch-row { display: grid; grid-template-columns: minmax(120px, 1.3fr) 80px 80px 68px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+    /* Main Content Stage */
+    main.stage {
+      padding: 16px 22px 32px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Editorial Broadcast Control Overview (KPI Strip + Bento Analytics + 2-Zone Matrix) */
+    .ov-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ov-kpi {
+      background: linear-gradient(180deg, rgba(22, 26, 36, 0.94), rgba(15, 18, 25, 0.98));
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      transition: border-color .15s;
+    }
+    .ov-kpi:hover { border-color: var(--line-strong); }
+    .ov-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ov-kpi-lbl { font-size: 11px; font-weight: 600; color: var(--ink-2); }
+    .ov-kpi-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .ov-kpi-num { font-family: var(--mono); font-size: 25px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); }
+    .ov-kpi-sub { font-size: 11px; color: var(--ink-3); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ov-kpi-pill { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .ov-kpi-pill.up { background: rgba(16, 185, 129, 0.14); color: #34D399; }
+    .ov-kpi-pill.sky { background: rgba(56, 189, 248, 0.14); color: #38BDF8; }
+    .ov-kpi-pill.amber { background: rgba(245, 158, 11, 0.14); color: #FBBF24; }
+    .ov-kpi-pill.rose { background: rgba(244, 63, 94, 0.16); color: #FB7185; }
+
+    .p2-hero { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 14px; align-items: stretch; }
+    .p2-chart-card {
+      background: linear-gradient(180deg, rgba(22, 26, 36, 0.94), rgba(15, 18, 25, 0.98));
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 15px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .ec-box { width: 100%; height: 262px; min-height: 240px; }
+    .mode-tabs { display: inline-flex; background: rgba(9, 10, 14, 0.78); border: 1px solid var(--line); border-radius: 9px; padding: 2px; gap: 2px; }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .14s;
+    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab.on { background: var(--surface-3); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+
+    /* Right Spotlight: Leaderboard & Action Desk */
+    .ov-desk {
+      background: linear-gradient(180deg, rgba(22, 26, 36, 0.94), rgba(15, 18, 25, 0.98));
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+    .desk-list { display: flex; flex-direction: column; gap: 9px; }
+    .desk-row {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: border-color .14s, background .14s;
+    }
+    .desk-row:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--line-strong); }
+    .desk-rank { font-family: var(--mono); font-size: 11px; font-weight: 700; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: rgba(255,255,255,0.06); color: var(--ink-2); }
+    .desk-rank.r1 { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+    .desk-rank.r2 { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .desk-rank.r3 { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+    .desk-actions { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .desk-act-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--ink-2);
+      cursor: pointer;
+      text-align: left;
+      transition: all .14s;
+    }
+    .desk-act-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--ink); border-color: var(--line-strong); }
+    .desk-act-btn.cut { border-color: rgba(244, 63, 94, 0.34); background: rgba(244, 63, 94, 0.08); color: #FDA4AF; }
+    .desk-act-btn.warn { border-color: rgba(245, 158, 11, 0.32); background: rgba(245, 158, 11, 0.07); color: #FCD34D; }
+
+    .p2-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981; display: inline-block; }
+    .tier-bar { display: flex; height: 6px; border-radius: 999px; overflow: hidden; gap: 2px; background: rgba(255, 255, 255, 0.06); }
+    .tier-bar span { height: 100%; border-radius: 999px; }
+
+    .ov-legend { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--ink-2); flex-wrap: wrap; }
+    .ov-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+    .ov-search-wrap { position: relative; display: flex; align-items: center; }
+    .ov-search-wrap svg { position: absolute; left: 9px; width: 13px; height: 13px; color: var(--ink-3); pointer-events: none; }
+    .ov-search { padding: 5px 10px 5px 28px; width: 215px; background: var(--surface); border-color: var(--line); }
+
+    /* Two-Zone Channel Matrix: Featured 2-col (Winners/Potential) + Compact 3-col (Testing/Cut-Loss) */
+    .p2-sec-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .p2-sec-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+    .zone-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; margin-bottom: -4px; }
+    .zone-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-2); display: inline-flex; align-items: center; gap: 7px; }
+    .zone-grid-featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .zone-grid-compact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .p2-matrix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    .p2-ch-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 24, 34, 0.96), rgba(14, 17, 24, 0.99));
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 13px 15px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color .16s, transform .15s, box-shadow .16s, opacity .16s;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .p2-ch-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2.5px; background: var(--tier-col, rgba(148,163,184,0.2)); }
+    .p2-ch-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); border-color: var(--line-strong); }
+
+    .p2-ch-card.featured { padding: 15px 17px 13px; gap: 11px; }
+    .p2-ch-card.tier-winner {
+      --tier-col: linear-gradient(90deg, #10B981, #F59E0B);
+      border-color: rgba(16, 185, 129, 0.36);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.09), rgba(17, 20, 28, 0.98) 44%, rgba(245, 158, 11, 0.04));
+    }
+    .p2-ch-card.tier-winner:hover { border-color: rgba(52, 211, 153, 0.72); box-shadow: 0 0 24px rgba(16, 185, 129, 0.16), 0 14px 30px rgba(0, 0, 0, 0.46); }
+
+    .p2-ch-card.tier-potential {
+      --tier-col: linear-gradient(90deg, #38BDF8, #6366F1);
+      border-color: rgba(56, 189, 248, 0.30);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.07), rgba(17, 20, 28, 0.98) 46%);
+    }
+    .p2-ch-card.tier-potential:hover { border-color: rgba(56, 189, 248, 0.62); }
+
+    .p2-ch-card.tier-watch { --tier-col: #F59E0B; border-color: rgba(245, 158, 11, 0.28); }
+    .p2-ch-card.tier-ready { --tier-col: #F59E0B; border-color: rgba(245, 158, 11, 0.36); }
+    .p2-ch-card.tier-cutloss {
+      --tier-col: #F43F5E;
+      border: 1px dashed rgba(244, 63, 94, 0.44);
+      background: linear-gradient(160deg, rgba(244, 63, 94, 0.08), rgba(13, 14, 19, 0.96) 50%);
+      opacity: 0.66;
+    }
+    .p2-ch-card.tier-cutloss:hover { opacity: 0.98; border-color: rgba(251, 113, 133, 0.75); }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tier-badge.winner { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.36); }
+    .tier-badge.potential { background: rgba(56, 189, 248, 0.14); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.34); }
+    .tier-badge.watch { background: rgba(245, 158, 11, 0.13); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.32); }
+    .tier-badge.testing { background: rgba(148, 163, 184, 0.10); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.20); }
+    .tier-badge.ready { background: rgba(245, 158, 11, 0.15); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.38); }
+    .tier-badge.cutloss { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.45); }
+
+    .p2-ch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+    .p2-ch-id { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .p2-ch-av { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1.5px solid var(--line-strong); }
+    .p2-ch-av-f { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: var(--surface-3); color: var(--ink); flex-shrink: 0; }
+    .p2-ch-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
+    .p2-ch-handle { font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .p2-prog-row { display: flex; align-items: center; gap: 8px; }
+    .p2-prog-track { flex: 1; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; display: flex; gap: 2px; }
+    .p2-prog-seg { flex: 1; height: 100%; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
+    .p2-prog-seg.pub { background: #10B981; }
+    .p2-prog-seg.sch { background: #38BDF8; }
+    .p2-prog-seg.rdy { background: #F59E0B; }
+
+    .p2-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .p2-th-box { position: relative; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden; background: #07090D; border: 1px solid rgba(255, 255, 255, 0.10); transition: border-color .12s; }
+    .p2-th-box:hover { border-color: var(--cyan); }
+    .p2-th-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p2-th-more { position: absolute; right: 4px; bottom: 4px; background: rgba(8, 10, 15, 0.88); color: #FAFAFA; font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.18); }
+
+    .ypp-micro { display: flex; align-items: center; gap: 9px; font-size: 11px; color: var(--ink-2); }
+    .ypp-micro-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .ypp-micro-fill { height: 100%; border-radius: 999px; }
+
+    .p2-ch-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 11.5px; }
+    .ch-stat-num { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--ink); }
+    .ch-delta-pill { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: rgba(16, 185, 129, 0.15); color: #34D399; }
+    .ch-spark { width: 68px; height: 22px; flex-shrink: 0; display: block; }
+
+    /* Compact Channel Strip inside Channel Focus */
+    .studio-strip { display: flex; gap: 6px; flex-wrap: wrap; }
+    .studio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: all .12s;
+    }
+    .studio-chip:hover { background: var(--surface-2); color: var(--ink); }
+    .studio-chip.on { background: var(--surface-2); border-color: rgba(56, 189, 248, 0.5); color: var(--ink); font-weight: 600; box-shadow: 0 0 12px rgba(56, 189, 248, 0.14); }
+    .studio-chip img, .studio-chip .av-f { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex-shrink: 0; font-size: 9px; }
+
+    /* Accounts & Schedule Helpers */
+    .acc-list-it {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color .14s, background .14s;
+    }
+    .acc-list-it:hover { background: var(--surface-3); border-color: var(--line-strong); }
+    .acc-list-it.on { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
+    .unlinked-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
+    .unlinked-card { padding: 9px 11px; border-radius: 10px; border: 1px dashed rgba(245, 158, 11, 0.42); background: rgba(245, 158, 11, 0.05); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+    .acc-vcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 15px; display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+    .acc-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .acc-slot {
+      border-radius: 9px;
+      padding: 9px 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 78px;
+      min-width: 0;
+      cursor: pointer;
+      transition: border-color .14s, background .14s;
+    }
+    .acc-slot:hover { border-color: rgba(56, 189, 248, 0.45); background: var(--surface-3); }
+    .acc-slot.empty { border-style: dashed; background: rgba(148, 163, 184, 0.03); border-color: rgba(148, 163, 184, 0.22); align-items: center; justify-content: center; text-align: center; color: var(--ink-3); }
+    .acc-slot.extra { border-color: rgba(139, 92, 246, 0.32); background: rgba(139, 92, 246, 0.06); cursor: default; }
+    .acc-slot-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .acc-slot-head img, .acc-slot-head .av-f { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; font-size: 9.5px; }
+    .tl-sticky { position: sticky; left: 0; z-index: 3; background: #10141D !important; box-shadow: 6px 0 12px rgba(8, 10, 15, 0.55); }
+    .tl-pill.rdy { background: rgba(245, 158, 11, 0.12); border: 1px dashed rgba(245, 158, 11, 0.5); color: #FBBF24; }
+    .tl-pill.rem { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.45); color: #FB7185; }
+    .tl-load-bar { width: 10px; margin: 0 auto; border-radius: 3px; background: linear-gradient(180deg, #38BDF8, #10B981); }
+
+    .yt-step-box { background: #0B1019; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+    .yt-step-box ol { margin: 6px 0 0; padding-left: 18px; }
+    .yt-step-box li { margin-bottom: 4px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin .9s linear infinite; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .muted { color: var(--ink-2); font-size: 12px; }
+    .dim { color: var(--ink-3); font-size: 11.5px; }
+
+    .hero-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .avatar-lg { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); cursor: zoom-in; flex-shrink: 0; }
+    .av-f.lg { width: 46px; height: 46px; font-size: 16px; }
+    .h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .notice-bar { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; color: var(--ink-2); }
+    .notice-bar.warn { border-color: rgba(251, 191, 36, 0.28); background: rgba(251, 191, 36, 0.06); color: var(--amber); }
+
+    /* Hairline 4-Column Visual KPI Strip */
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .kpi { background: var(--surface); padding: 12px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .kpi-l { font-size: 11.5px; color: var(--ink-2); font-weight: 500; }
+    .kpi-v { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; line-height: 1.15; }
+    .kpi-s { font-size: 11px; color: var(--cyan); margin-top: 2px; }
+    .kpi-bar { height: 3px; border-radius: 999px; background: #1C1C22; overflow: hidden; display: flex; gap: 2px; }
+    .kpi-fill { height: 100%; border-radius: 999px; }
+
+    .panel { border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; background: var(--surface); min-width: 0; }
+    .chart-svg { width: 100%; height: auto; max-height: 200px; display: block; }
+
+    /* Visual Video Cards (unlimited v1..v8+) */
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .vcard {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .14s, transform .14s;
+    }
+    .vcard:hover { border-color: #3F3F46; transform: translateY(-2px); }
+    .vcard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #050507; }
+    .vbody { padding: 11px 13px 12px; display: flex; flex-direction: column; gap: 5px; }
+    .v-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 2px; }
+    .v-bar { height: 3px; border-radius: 99px; background: #1F1F24; }
+    .v-bar.on { background: var(--green); }
+    .v-acts { display: flex; gap: 6px; margin-top: 5px; }
+    .v-acts .btn { flex: 1; justify-content: center; padding: 4px 7px; font-size: 11px; }
+
+    /* Bottom Clean Tables */
+    .two-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .tbl td { padding: 9px 6px; border-bottom: 1px solid #16161A; vertical-align: middle; }
+    .tbl tr:last-child td { border-bottom: none; }
+    .tbl tr.click-row { cursor: pointer; }
+    .tbl tr.click-row:hover td { background: var(--surface-2); }
+    .mini-track { width: 64px; height: 4px; border-radius: 99px; background: #1F1F24; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .mini-fill { height: 100%; border-radius: 99px; }
+
+    /* Email Database & Schedule Views */
+    .email-split { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .asset-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #101014; }
+    .sched-row {
+      display: grid;
+      grid-template-columns: minmax(210px, 1.4fr) 174px 146px minmax(200px, 1.1fr) 76px;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px solid #18181B;
+    }
+    .sched-hdr { border-top: none; padding-top: 0; font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+    .tl-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .tl-table { width: 100%; min-width: 980px; border-collapse: separate; border-spacing: 0 6px; }
+    .tl-th { font-size: 11px; color: var(--ink-3); font-weight: 600; text-align: center; padding: 4px 2px 8px; }
+    .tl-th.today { color: var(--cyan); background: rgba(56, 189, 248, 0.08); border-radius: 7px 7px 0 0; }
+    .tl-lane td { background: #101015; border-top: 1px solid #1B1B22; border-bottom: 1px solid #1B1B22; padding: 7px 3px; text-align: center; vertical-align: middle; }
+    .tl-lane td:first-child { border-left: 3px solid var(--lane-col, var(--cyan)); border-radius: 9px 0 0 9px; padding: 8px 12px; text-align: left; min-width: 215px; max-width: 235px; }
+    .tl-lane td:last-child { border-right: 1px solid #1B1B22; border-radius: 0 9px 9px 0; padding: 7px 10px; min-width: 116px; }
+    .tl-lane:hover td { background: #15151C; }
+    .tl-lane td.today-col { background: rgba(56, 189, 248, 0.06); }
+    .tl-ch { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .tl-ch img, .tl-ch .av-f { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .tl-pill { display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--line-strong); cursor: pointer; white-space: nowrap; }
+    .tl-pill.pub { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: var(--green); }
+    .tl-pill.sch { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: var(--cyan); }
+    .tl-pill.today { background: #38BDF8; border-color: #7DD3FC; color: #09090B; box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
+    .tl-pill.unl { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+    .tl-pill.que { background: #16161C; border-style: dashed; color: var(--ink-2); }
+
+    /* Slide-over Drawer & Dialogs */
+    dialog.drawer {
+      margin: 0 0 0 auto;
+      width: min(560px, 96vw);
+      height: 100vh;
+      max-height: 100vh;
+      border: none;
+      border-left: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 0;
+      background: var(--aside);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+    dialog.drawer:not([open]) { display: none; }
+    dialog.drawer::backdrop, dialog.modal::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
+    .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer-body { padding: 18px 20px 28px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    dialog.modal { border: 1px solid var(--line-strong); border-radius: var(--r); padding: 18px 20px; width: min(520px, 94vw); background: var(--aside); color: var(--ink); }
+    dialog#lightboxDialog { width: min(1060px, 94vw); text-align: center; }
+    dialog#lightboxDialog img { max-width: 100%; max-height: 76vh; border-radius: 8px; object-fit: contain; }
+    .field-lbl { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 90; background: #FAFAFA; color: #09090B; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; display: none; }
+
+    @media (max-width: 1220px) {
+      .ov-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .zone-grid-compact, .p2-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .p2-hero { grid-template-columns: 1fr; }
+      .zone-grid-featured, .zone-grid-compact, .p2-matrix { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-panel, .email-split { grid-template-columns: 1fr; }
+      .agenda-row { grid-template-columns: 96px minmax(140px, 1fr) auto; }
+      .agenda-row > :nth-child(4), .agenda-row > :nth-child(5) { display: none; }
+      .sched-hdr { display: none; }
+      .sched-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      main.stage { padding: 14px 14px 32px; }
+      .topbar-in { padding: 9px 14px; }
+      .ov-kpi-strip, .two-col, .vids, .acc-grid { grid-template-columns: 1fr; }
+      .acc-slots { grid-template-columns: 1fr; }
+      .ov-search { width: 100%; }
+    }
+    @media (max-width: 520px) {
+      .kpis, .sched-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="topNavEl"></header>
+    <main class="stage" id="appMain"></main>
+  </div>
+
+  <dialog class="drawer" id="detailDrawer">
+    <div class="drawer-head">
+      <strong id="drawerTitle" style="font-size:14.5px;">Detail</strong>
+      <button class="btn sm ghost" onclick="closeDrawer()">Tutup</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </dialog>
+
+  <dialog class="modal" id="globalModal">
+    <div class="between" style="margin-bottom:10px;">
+      <strong>Catatan Workspace</strong>
+      <button class="btn sm ghost" onclick="document.getElementById('globalModal').close()">Tutup</button>
+    </div>
+    <textarea id="globalNotesInput" style="min-height:150px;"></textarea>
+    <div class="row" style="justify-content:flex-end; margin-top:10px;">
+      <button class="btn pri sm" onclick="saveGlobalNotes()">Simpan</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="lightboxDialog">
+    <div class="between" style="margin-bottom:10px;">
+      <strong id="lightboxTitle">Preview</strong>
+      <div class="row">
+        <div class="row" id="lightboxSwitch" style="display:none;">
+          <button class="btn sm" id="lbBtn0" onclick="switchLightbox(0)">3D</button>
+          <button class="btn sm" id="lbBtn1" onclick="switchLightbox(1)">Original</button>
+          <button class="btn sm" id="lbBtn2" onclick="switchLightbox(2)">Remake</button>
+        </div>
+        <button class="btn sm" id="closeLightbox">Tutup</button>
+      </div>
+    </div>
+    <img id="lightboxImg" alt="Preview" />
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PAGE_KEY = 'lw_obsidian_page_v2';
+    const VALID_PAGES = ['overview', 'channels', 'accounts', 'schedule'];
+    const CH_COLORS = { 'CH-A': '#F59E0B', 'CH-B': '#38BDF8', 'CH-C': '#3B82F6', 'CH-D': '#10B981', 'CH-E': '#F97316', 'CH-F': '#8B5CF6' };
+    const PIPE_STEPS = [
+      { key: 'rendered', label: 'Render 3D' },
+      { key: 'audioDownloaded', label: 'Audio' },
+      { key: 'muxed', label: 'Gabung MP4' },
+      { key: 'thumbRemade', label: 'Thumbnail' },
+      { key: 'uploaded', label: 'Upload' },
+    ];
+    const ACC_STATUSES = ['Aman', 'Cadangan', 'Penuh', 'Rawan Strike', 'Nonaktif'];
+    const ACC_TAG = { Aman: 'up', Cadangan: 'mail', Penuh: 'warn', 'Rawan Strike': 'risk', Nonaktif: 'risk' };
+    const WORLD_PREVIEW = {
+      meadow_wind: '/media/exports/previews/preview_0_meadow_wind.png',
+      misty_forest: '/media/exports/previews/preview_1_misty_forest.png',
+      canyon_dusk: '/media/exports/previews/preview_2_canyon_dusk.png',
+      ocean_clouds: '/media/exports/previews/preview_9_ocean_clouds.png',
+      desert_cosmos: '/media/exports/previews/preview_3_desert_cosmos.png',
+      nebula_drift: '/media/exports/previews/preview_4_nebula_drift.png',
+      rain_glass_city: '/media/exports/previews/preview_10_rain_glass.png',
+      neon_transit: '/media/exports/previews/preview_5_neon_transit.png',
+      snow_cabin: '/media/exports/previews/preview_6_snow_cabin.png',
+      aurora_lake: '/media/exports/previews/preview_11_aurora_lake.png',
+      deep_caustics: '/media/exports/previews/preview_7_deep_caustics.png',
+      sakura_lantern: '/media/exports/previews/preview_8_sakura_lantern.png',
+      bamboo_mist: '/media/exports/previews/preview_12_bamboo_mist.png',
+      biolum_shore: '/media/exports/previews/preview_13_biolum_shore.png',
+      autumn_temple: '/media/exports/previews/preview_14_autumn_temple.png',
+      golden_lighthouse: '/media/exports/previews/preview_new_1_golden_lighthouse.png',
+      misty_terraces: '/media/exports/previews/preview_new_2_misty_terraces.png',
+      lantern_river: '/media/exports/previews/preview_new_3_lantern_river.png',
+      midnight_pier: '/media/exports/previews/preview_new_4_midnight_pier.png',
+      alpine_starlight: '/media/exports/previews/preview_new_1_alpine_starlight.png',
+      cliff_waterfall: '/media/exports/previews/preview_new_2_cliff_waterfall.png',
+    };
+
+    let state = null;
+    let currentPage = 'overview';
+    let activeChannelId = 'CH-C';
+    let activeAccountId = null;
+    let channelQuery = '';
+    let channelFilter = 'all';
+    let overviewQuery = '';
+    let overviewFilter = 'all';
+    let overviewChartMetric = 'views';
+    let overviewChartMode = 'trend';
+    let ovEChart = null;
+    const EST_HRS_PER_VIEW = 0.22; // User benchmark: 10k views ~= 2.2k watch hours (~13m AVD)
+    let ytConfig = { configured: false, masked: '' };
+    let ytSyncing = false;
+    let ytLastResults = [];
+    let chartMetric = 'watchHours';
+    let chartRange = 'all';
+    let chartCompareAll = false;
+    let accountQuery = '';
+    let scheduleFilter = 'ALL';
+    let drawerState = null;
+    let cacheBust = Date.now();
+    let lbItems = [];
+
+    const svgRing = (pct, col, lbl, sz = 42) => {
+      const r = 16, c = 2 * Math.PI * r, d = (Math.max(0, Math.min(100, pct)) / 100) * c;
+      return `<svg width="${sz}" height="${sz}" viewBox="0 0 42 42" style="flex-shrink:0;">
+        <circle cx="21" cy="21" r="${r}" fill="none" stroke="#1C1C22" stroke-width="3.5" />
+        <circle cx="21" cy="21" r="${r}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${d.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 21 21)" />
+        <text x="21" y="24.5" text-anchor="middle" fill="#FAFAFA" font-size="9.5" font-weight="700">${lbl}</text>
+      </svg>`;
+    };
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const getAcc = (ch) => (state?.accounts || []).find((a) => a.id === ch?.accountId) || null;
+    const chColor = (id, i = 0) => CH_COLORS[id] || ['#38BDF8', '#34D399', '#FBBF24', '#A78BFA', '#FB7185'][i % 5];
+    const isRiskText = (s) => /(potensi|klaim|strike|pembatasan|copyright|hapus)/i.test(String(s || ''));
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.background = isErr ? '#FB7185' : '#FAFAFA';
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function getNowWIB() {
+      const iso = new Date(Date.now() + 7 * 3600000).toISOString();
+      return { date: iso.slice(0, 10), datetime: iso.slice(0, 10) + ' ' + iso.slice(11, 16) };
+    }
+
+    function normExtra(ex) {
+      if (typeof ex === 'string') {
+        const s = ex.trim();
+        return { category: 'YouTube', name: s, handle: s.startsWith('@') ? s : '', note: '' };
+      }
+      return { category: ex?.category || 'YouTube', name: ex?.name || ex?.handle || '-', handle: ex?.handle || '', note: ex?.note || '' };
+    }
+
+    function inferAccStatus(acc, count) {
+      if (acc?.status && ACC_STATUSES.includes(acc.status)) return acc.status;
+      if (acc?.status === 'Rawan / Strike') return 'Rawan Strike';
+      return count >= 3 ? 'Penuh' : count === 0 ? 'Cadangan' : 'Aman';
+    }
+
+    function getChannelHealth(ch) {
+      const goal = state?.yppGoal || { targetHoursPerChannel: 4000, deadline: '2027-02-01' };
+      const target = Number(goal.targetHoursPerChannel || 4000);
+      const daysLeft = Math.max(1, Math.ceil((new Date(goal.deadline || '2027-02-01') - new Date()) / 86400000));
+      const m = ch.metrics || {};
+      const hrs = Number(m.watchHours || 0);
+      const views = Number(m.views || 0);
+      const subs = Number(m.subs || 0);
+      const vids = ch.videos || [];
+      const uploaded = vids.filter((v) => v.status?.uploaded).length;
+      const ready = vids.filter((v) => v.status?.muxed && v.status?.thumbRemade).length;
+      const pub = vids.filter((v) => v.publish?.visibility === 'Public').length;
+      const sched = vids.filter((v) => v.publish?.visibility === 'Scheduled').length;
+      const total = vids.length;
+      const reqPerDay = Math.max(1, Math.ceil((target - hrs) / daysLeft));
+      const logs = (state?.dailyLogs || []).filter((l) => l.channelId === ch.id);
+      const daysLogged = Math.max(1, new Set(logs.map((l) => l.date)).size);
+      const pace = Math.round(hrs / daysLogged);
+      const pct = Math.min(100, Math.round((hrs / target) * 1000) / 10);
+
+      let badge = { label: 'Antrean', cls: '', key: 'queue' };
+      if (hrs >= target && subs >= 1000) badge = { label: 'Lolos YPP', cls: 'up', key: 'potensial' };
+      else if (hrs >= 150 || (pace >= reqPerDay && hrs > 0)) badge = { label: 'Potensial', cls: 'up', key: 'potensial' };
+      else if (hrs > 0 || views > 20) badge = { label: 'Dorong', cls: 'warn', key: 'push' };
+      else if (uploaded > 0 && pub === 0 && sched > 0) badge = { label: 'Terjadwal', cls: 'mail', key: 'sched' };
+      else if (uploaded > 0) badge = { label: 'Tidak Publik', cls: 'warn', key: 'push' };
+
+      return { hrs, views, subs, target, pct, pace, reqPerDay, daysLeft, uploaded, ready, pub, sched, total, badge };
+    }
+
+    function getChannelStageTags(ch, acc, h) {
+      const tags = [];
+      if (h.uploaded > 0) {
+        tags.push({ text: `${h.uploaded}/${h.total} Upload`, cls: h.uploaded >= h.total ? 'cyan' : 'amber' });
+        if (h.pub > 0) tags.push({ text: `${h.pub} Tayang`, cls: 'green' });
+        else if (h.sched > 0) tags.push({ text: `${h.sched} Jadwal`, cls: 'cyan' });
+        else tags.push({ text: 'Unlisted', cls: 'amber' });
+      } else if (h.ready >= h.total && h.total > 0) {
+        tags.push({ text: `Siap Upload ${h.total}v`, cls: 'green' });
+      } else if (h.ready > 0) {
+        tags.push({ text: `${h.ready}/${h.total} Siap`, cls: '' });
+      } else {
+        tags.push({ text: 'Butuh Aset', cls: 'red' });
+      }
+
+      if (!acc) tags.push({ text: 'Butuh Akun', cls: 'amber' });
+      else if (h.uploaded < h.ready) tags.push({ text: 'Tinggal Upload', cls: 'amber' });
+      else if (h.pub >= h.total && h.hrs < h.target) tags.push({ text: 'Lanjut v4+', cls: 'cyan' });
+      return tags.slice(0, 3);
+    }
+
+    function getActiveThumb(v) {
+      const d = v?.disk || {};
+      const useOrig = v?.activeThumb === 'orig' && d.origThumbExists;
+      if (useOrig) return { kind: 'orig', path: v.origThumbPath, src: `/media/${v.origThumbPath}?v=${cacheBust}` };
+      if (d.remadeThumbExists) return { kind: 'remade', path: v.remadeThumbPath, src: `/media/${v.remadeThumbPath}?v=${cacheBust}` };
+      if (d.origThumbExists) return { kind: 'orig', path: v.origThumbPath, src: `/media/${v.origThumbPath}?v=${cacheBust}` };
+      const world = WORLD_PREVIEW[v?.world];
+      return { kind: 'world', path: '', src: world ? `${world}?v=${cacheBust}` : '' };
+    }
+
+    function resolveInitialPage() {
+      const h = (location.hash || '').replace(/^#\/?/, '').trim();
+      if (h === 'dashboard') return 'overview';
+      if (VALID_PAGES.includes(h)) return h;
+      const saved = localStorage.getItem(PAGE_KEY);
+      return VALID_PAGES.includes(saved) ? saved : 'overview';
+    }
+
+    window.goPage = (page, chId = null, accId = null) => {
+      if (!VALID_PAGES.includes(page)) page = 'overview';
+      currentPage = page;
+      if (chId) activeChannelId = chId;
+      if (accId) activeAccountId = accId;
+      localStorage.setItem(PAGE_KEY, page);
+      if (location.hash !== `#/${page}`) history.replaceState(null, '', `#/${page}`);
+      render();
+    };
+
+    window.addEventListener('hashchange', () => {
+      const h = (location.hash || '').replace(/^#\/?/, '').trim();
+      const target = h === 'dashboard' ? 'overview' : h;
+      if (VALID_PAGES.includes(target) && target !== currentPage) { currentPage = target; render(); }
+    });
+
+    // Smooth cubic path builder from real points
+    function buildSmoothPath(pts) {
+      if (!pts.length) return '';
+      if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const cx = ((p0.x + p1.x) / 2).toFixed(1);
+        d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function buildCurveChartSVG(selCh) {
+      const logs = state.dailyLogs || [];
+      let dates = [...new Set(logs.map((l) => l.date))].sort();
+      if (chartRange !== 'all' && dates.length) {
+        const days = chartRange === '7d' ? 7 : 30;
+        const cut = new Date(new Date(getNowWIB().date + 'T00:00:00Z').getTime() - days * 86400000).toISOString().slice(0, 10);
+        const sub = dates.filter((d) => d >= cut);
+        if (sub.length) dates = sub;
+      }
+      if (!dates.length) dates.push(getNowWIB().date);
+      const W = 1140, H = 178, padL = 46, padR = 26, padT = 24, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const allChs = state.channels || [];
+      const seriesList = chartCompareAll ? allChs : [selCh];
+      const field = chartMetric;
+      const getVal = (ch, dt) => {
+        const hit = [...logs].reverse().find((l) => l.channelId === ch.id && l.date === dt);
+        return hit ? Number(hit[field] || 0) : (dt === dates[dates.length - 1] ? Number(ch.metrics?.[field] || 0) : 0);
+      };
+      const allVals = seriesList.flatMap((c) => dates.map((dt) => getVal(c, dt)));
+      const maxY = Math.ceil(Math.max(...allVals, 100) * 1.18);
+      const xPos = (i) => dates.length === 1 ? padL + plotW * 0.5 : padL + (i / (dates.length - 1)) * plotW;
+      const yPos = (v) => padT + plotH - (v / Math.max(1, maxY)) * plotH;
+
+      const grid = [0, 0.5, 1].map((t) => {
+        const y = padT + plotH * (1 - t);
+        const val = Math.round(maxY * t);
+        const lbl = field === 'watchHours' ? `${val}j` : val.toLocaleString('id-ID');
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${t === 0 ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.05)'}" ${t === 0 ? '' : 'stroke-dasharray="3 4"'} />
+                <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#71717A" font-size="11">${lbl}</text>`;
+      }).join('');
+
+      const paths = seriesList.map((c, idx) => {
+        const col = chartCompareAll ? chColor(c.id, idx) : '#38BDF8';
+        const isFocus = c.id === selCh.id;
+        const pts = dates.map((dt, i) => ({ x: xPos(i), y: yPos(getVal(c, dt)), dt, v: getVal(c, dt) }));
+        const hasVal = pts.some((p) => p.v > 0);
+        const lineD = buildSmoothPath(pts);
+        const area = (isFocus || !chartCompareAll) && pts.length > 1
+          ? `<path d="${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${padT + plotH} L ${pts[0].x.toFixed(1)} ${padT + plotH} Z" fill="url(#obsArea)" />`
+          : '';
+        const stroke = pts.length > 1
+          ? `<path d="${lineD}" fill="none" stroke="${col}" stroke-width="${isFocus ? 2.4 : 1.4}" stroke-opacity="${hasVal || isFocus ? 1 : 0.3}" stroke-linecap="round" />`
+          : '';
+        const dots = pts.map((p, pi) => {
+          const isLastFocus = isFocus && pi === pts.length - 1;
+          return `<circle cx="${p.x}" cy="${p.y}" r="${isLastFocus ? 4.5 : 3}" fill="${col}" fill-opacity="${hasVal || isFocus ? 1 : 0.4}" stroke="#09090B" stroke-width="1.5"><title>${c.channelKit?.displayName || c.id} (${p.dt}): ${p.v}</title></circle>`;
+        }).join('');
+        const last = pts[pts.length - 1];
+        const valText = field === 'watchHours' ? `${last.v} jam` : `${last.v.toLocaleString('id-ID')} views`;
+        const callout = isFocus && last ? `
+          <rect x="${Math.min(W - padR - 84, last.x - 42)}" y="${Math.max(2, last.y - 28)}" width="84" height="20" rx="5" fill="#0F172A" stroke="${col}" stroke-opacity="0.55" />
+          <text x="${Math.min(W - padR - 42, last.x)}" y="${Math.max(15, last.y - 14)}" text-anchor="middle" fill="#FAFAFA" font-size="11" font-weight="600">${valText}</text>
+        ` : '';
+        return area + stroke + dots + callout;
+      }).join('');
+
+      const xLabels = dates.map((dt, i) => `<text x="${xPos(i)}" y="${H - 6}" text-anchor="middle" fill="#71717A" font-size="11">${dt.slice(5)}</text>`).join('');
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+          <defs>
+            <linearGradient id="obsArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          ${grid}${paths}${xLabels}
+        </svg>
+      `;
+    }
+
+    function getDailySeriesForChannel(ch, dates) {
+      const logs = state.dailyLogs || [];
+      return dates.map((dt, idx) => {
+        const hits = logs.filter((l) => l.channelId === ch.id && l.date <= dt);
+        if (hits.length) return Number(hits[hits.length - 1].views || 0);
+        return idx === dates.length - 1 ? Number(ch.metrics?.views || 0) : 0;
+      });
+    }
+
+    function getOverviewDates() {
+      const logs = state.dailyLogs || [];
+      let dates = [...new Set(logs.map((l) => l.date))].sort();
+      const today = getNowWIB().date;
+      if (!dates.length) dates = [today];
+      else if (dates[dates.length - 1] < today) dates.push(today);
+      if (dates.length === 1) {
+        const prev = new Date(new Date(dates[0] + 'T00:00:00Z').getTime() - 86400000).toISOString().slice(0, 10);
+        dates = [prev, dates[0]];
+      }
+      return dates;
+    }
+
+    function classifyChannel(ch, health) {
+      const acc = getAcc(ch);
+      const views = Number(health.views || 0);
+      const pub = Number(health.pub || 0);
+      const uploaded = Number(health.uploaded || 0);
+      if (views >= 1000) return { key: 'winner', rank: 1, label: 'Juara · Gas v4+', color: '#10B981' };
+      if (views >= 200) return { key: 'potential', rank: 2, label: 'Potensial · Scale', color: '#38BDF8' };
+      if (pub >= 3 && views <= 20) return { key: 'cutloss', rank: 6, label: 'Cut-Loss · Hapus', color: '#F43F5E' };
+      if (pub >= 2 && views <= 20) return { key: 'watch', rank: 5, label: 'Awasi · Uji v3', color: '#F59E0B' };
+      if (!acc || uploaded === 0) return { key: 'ready', rank: 4, label: !acc ? 'Butuh Akun' : 'Siap Upload', color: '#F59E0B' };
+      return { key: 'testing', rank: 3, label: 'Tahap Uji', color: '#94A3B8' };
+    }
+
+    function buildMiniSparkline(vals, color) {
+      const arr = vals.slice(-7);
+      if (arr.length < 2) return '';
+      const maxV = Math.max(1, ...arr);
+      const minV = Math.min(...arr);
+      const span = Math.max(1, maxV - minV);
+      const W = 58, H = 20, pad = 2;
+      const pts = arr.map((v, i) => [
+        pad + (i / (arr.length - 1)) * (W - pad * 2),
+        H - pad - ((v - minV) / span) * (H - pad * 2),
+      ]);
+      const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const last = pts[pts.length - 1];
+      return `<svg class="ch-spark" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.2" fill="${color}" /></svg>`;
+    }
+
+    function mountOverviewEChart() {
+      const dom = document.getElementById('ovEChart');
+      if (!dom) return;
+      if (ovEChart) { try { ovEChart.dispose(); } catch {} ovEChart = null; }
+      if (!window.echarts) {
+        dom.innerHTML = '<div class="muted" style="padding:40px 12px;text-align:center;">ECharts CDN offline — periksa koneksi internet untuk grafik interaktif.</div>';
+        return;
+      }
+
+      const chs = state.channels || [];
+      const dates = getOverviewDates();
+      const isHrs = overviewChartMetric === 'watchHours';
+      const toVal = (v, realH = 0) => (isHrs ? (realH > 0 ? realH : Math.round(v * EST_HRS_PER_VIEW)) : v);
+
+      ovEChart = echarts.init(dom, null, { renderer: 'canvas' });
+
+      if (overviewChartMode === 'trend') {
+        const ranked = [...chs].sort((a, b) => Number(b.metrics?.views || 0) - Number(a.metrics?.views || 0));
+        const topList = ranked.slice(0, 4).filter((c) => Number(c.metrics?.views || 0) > 0);
+        const totalArr = dates.map((dt, idx) => chs.reduce((s, c) => s + toVal(getDailySeriesForChannel(c, dates)[idx], Number(c.metrics?.watchHours || 0)), 0));
+        const palette = ['#10B981', '#F59E0B', '#38BDF8', '#A78BFA'];
+
+        const series = [
+          {
+            name: 'Total Portfolio',
+            type: 'line',
+            smooth: 0.35,
+            symbol: 'circle',
+            symbolSize: 6,
+            lineStyle: { width: 2.6, color: '#F4F6FA' },
+            itemStyle: { color: '#F4F6FA' },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: 'rgba(244, 246, 250, 0.16)' },
+                { offset: 1, color: 'rgba(244, 246, 250, 0.00)' },
+              ]),
+            },
+            data: totalArr,
+          },
+          ...topList.map((c, ci) => {
+            const col = palette[ci % palette.length];
+            const raw = getDailySeriesForChannel(c, dates);
+            const vals = raw.map((v) => toVal(v, Number(c.metrics?.watchHours || 0)));
+            return {
+              name: `${c.id} · ${c.channelKit?.displayName || c.name}`,
+              type: 'line',
+              smooth: 0.35,
+              symbol: 'circle',
+              symbolSize: 5,
+              lineStyle: { width: 2, color: col },
+              itemStyle: { color: col },
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: col + '33' },
+                  { offset: 1, color: col + '00' },
+                ]),
+              },
+              data: vals,
+            };
+          }),
+        ];
+
+        ovEChart.setOption({
+          backgroundColor: 'transparent',
+          animationDuration: 500,
+          grid: { left: 48, right: 16, top: 32, bottom: 26 },
+          legend: {
+            top: 0, left: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, itemGap: 14,
+            textStyle: { color: '#9CA6BA', fontSize: 11, fontFamily: 'Plus Jakarta Sans, sans-serif' },
+          },
+          tooltip: {
+            trigger: 'axis',
+            backgroundColor: 'rgba(13, 15, 21, 0.96)',
+            borderColor: 'rgba(255,255,255,0.14)',
+            textStyle: { color: '#F4F6FA', fontSize: 11.5, fontFamily: 'Plus Jakarta Sans, sans-serif' },
+            axisPointer: { type: 'line', lineStyle: { color: 'rgba(255,255,255,0.22)', type: 'dashed' } },
+            formatter: (params) => {
+              const i = params[0]?.dataIndex ?? 0;
+              const dt = dates[i] || '';
+              const unit = isHrs ? ' j (est.)' : ' views';
+              const rows = params.map((p) => {
+                const prev = i > 0 ? Number(series[p.seriesIndex]?.data?.[i - 1] || 0) : 0;
+                const diff = Number(p.value || 0) - prev;
+                const dTxt = i > 0 && diff > 0 ? ` <span style="color:#34D399;font-family:JetBrains Mono,monospace;">+${diff.toLocaleString('id-ID')}</span>` : '';
+                return `<div style="display:flex;justify-content:space-between;gap:14px;margin-top:3px;"><span>${p.marker}${p.seriesName}</span><strong style="font-family:JetBrains Mono,monospace;">${Number(p.value || 0).toLocaleString('id-ID')}${unit}${dTxt}</strong></div>`;
+              }).join('');
+              return `<div style="font-weight:700;margin-bottom:4px;color:#9CA6BA;">${dt}</div>${rows}`;
+            },
+          },
+          xAxis: {
+            type: 'category',
+            data: dates.map((d) => d.slice(5)),
+            axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+            axisLabel: { color: '#68738A', fontSize: 10.5, fontFamily: 'JetBrains Mono, monospace' },
+          },
+          yAxis: {
+            type: 'value',
+            splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)', type: 'dashed' } },
+            axisLabel: { color: '#68738A', fontSize: 10.5, fontFamily: 'JetBrains Mono, monospace', formatter: (v) => (isHrs ? `${v}j` : v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v) },
+          },
+          series,
+        });
+      } else if (overviewChartMode === 'rank') {
+        const sorted = [...chs].map((c) => {
+          const h = getChannelHealth(c);
+          const t = classifyChannel(c, h);
+          return { c, h, t, val: toVal(h.views, h.hrs) };
+        }).sort((a, b) => a.val - b.val);
+
+        ovEChart.setOption({
+          backgroundColor: 'transparent',
+          animationDuration: 450,
+          grid: { left: 132, right: 56, top: 10, bottom: 20 },
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'shadow' },
+            backgroundColor: 'rgba(13, 15, 21, 0.96)',
+            borderColor: 'rgba(255,255,255,0.14)',
+            textStyle: { color: '#F4F6FA', fontSize: 11.5 },
+            formatter: (params) => {
+              const p = params[0];
+              const item = sorted[p.dataIndex];
+              return `<strong>${item.c.id} · ${item.c.channelKit?.displayName || item.c.name}</strong><br/>Status: <span style="color:${item.t.color};font-weight:700;">${item.t.label}</span><br/>Views: <strong>${item.h.views.toLocaleString('id-ID')}</strong> · Est. Jam: <strong>${Math.round(item.h.views * EST_HRS_PER_VIEW).toLocaleString('id-ID')}j</strong>`;
+            },
+          },
+          xAxis: {
+            type: 'value',
+            splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)', type: 'dashed' } },
+            axisLabel: { color: '#68738A', fontSize: 10, fontFamily: 'JetBrains Mono, monospace' },
+          },
+          yAxis: {
+            type: 'category',
+            data: sorted.map((x) => `${x.c.id} ${(x.c.channelKit?.displayName || '').slice(0, 14)}`),
+            axisLine: { show: false },
+            axisTick: { show: false },
+            axisLabel: { color: '#CBD5E1', fontSize: 10.5 },
+          },
+          series: [{
+            type: 'bar',
+            barMaxWidth: 14,
+            data: sorted.map((x) => ({
+              value: x.val,
+              itemStyle: { color: x.t.color, borderRadius: [0, 6, 6, 0] },
+            })),
+            label: {
+              show: true,
+              position: 'right',
+              color: '#E2E8F0',
+              fontSize: 10.5,
+              fontFamily: 'JetBrains Mono, monospace',
+              formatter: (p) => `${Number(p.value).toLocaleString('id-ID')}${isHrs ? 'j' : ''}`,
+            },
+          }],
+        });
+      } else {
+        // YPP Target Race (progress % toward 4,000 watch hours / ~18,182 views)
+        const goalHrs = Number(state.yppGoal?.targetHoursPerChannel || 4000);
+        const contenders = [...chs].map((c) => {
+          const h = getChannelHealth(c);
+          const t = classifyChannel(c, h);
+          const estH = h.hrs > 0 ? h.hrs : Math.round(h.views * EST_HRS_PER_VIEW);
+          const pct = Math.min(100, Math.round((estH / goalHrs) * 1000) / 10);
+          return { c, h, t, estH, pct };
+        }).filter((x) => x.h.views >= 10 || x.t.key === 'winner' || x.t.key === 'potential')
+          .sort((a, b) => a.pct - b.pct);
+
+        ovEChart.setOption({
+          backgroundColor: 'transparent',
+          animationDuration: 450,
+          grid: { left: 138, right: 74, top: 18, bottom: 24 },
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'shadow' },
+            backgroundColor: 'rgba(13, 15, 21, 0.96)',
+            borderColor: 'rgba(255,255,255,0.14)',
+            textStyle: { color: '#F4F6FA', fontSize: 11.5 },
+            formatter: (params) => {
+              const item = contenders[params[0].dataIndex];
+              const needV = Math.max(0, Math.round((goalHrs - item.estH) / EST_HRS_PER_VIEW));
+              return `<strong>${item.c.id} · ${item.c.channelKit?.displayName || item.c.name}</strong><br/>Progres YPP: <strong>${item.estH.toLocaleString('id-ID')} / ${goalHrs.toLocaleString('id-ID')} jam (${item.pct}%)</strong><br/>Perkiraan sisa: <strong>~${needV.toLocaleString('id-ID')} views</strong> · Subs: <strong>${item.h.subs}/1.000</strong>`;
+            },
+          },
+          xAxis: {
+            type: 'value',
+            max: 100,
+            splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)', type: 'dashed' } },
+            axisLabel: { color: '#68738A', fontSize: 10, fontFamily: 'JetBrains Mono, monospace', formatter: '{value}%' },
+          },
+          yAxis: {
+            type: 'category',
+            data: contenders.map((x) => `${x.c.id} ${(x.c.channelKit?.displayName || '').slice(0, 14)}`),
+            axisLine: { show: false },
+            axisTick: { show: false },
+            axisLabel: { color: '#E2E8F0', fontSize: 11, fontWeight: 600 },
+          },
+          series: [{
+            type: 'bar',
+            barMaxWidth: 20,
+            showBackground: true,
+            backgroundStyle: { color: 'rgba(255,255,255,0.05)', borderRadius: 8 },
+            data: contenders.map((x) => ({
+              value: x.pct,
+              itemStyle: {
+                borderRadius: 8,
+                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                  { offset: 0, color: x.t.color },
+                  { offset: 1, color: x.t.key === 'winner' ? '#F59E0B' : '#818CF8' },
+                ]),
+              },
+            })),
+            label: {
+              show: true,
+              position: 'right',
+              color: '#F4F6FA',
+              fontSize: 10.5,
+              fontFamily: 'JetBrains Mono, monospace',
+              formatter: (p) => {
+                const it = contenders[p.dataIndex];
+                return `${it.pct}% (${it.estH}j)`;
+              },
+            },
+          }],
+        });
+      }
+    }
+
+    function renderOverviewCard(item, featured = false) {
+      const { c, h, tier, series, delta, estHrs, yppPct } = item;
+      const kit = c.channelKit || {};
+      const prof = kit.profileExists ? `/media/${kit.profilePath}?v=${cacheBust}` : '';
+      const vids = c.videos || [];
+      const col = tier.color;
+      const previewVids = vids.slice(0, 3);
+      const extraCount = Math.max(0, vids.length - 3);
+      const showSpark = tier.key === 'winner' || tier.key === 'potential';
+
+      return `
+        <div class="p2-ch-card ${featured ? 'featured' : ''} tier-${tier.key}" onclick="goPage('channels','${esc(c.id)}')">
+          <div class="p2-ch-head">
+            <div class="p2-ch-id">
+              ${prof ? `<img class="p2-ch-av" src="${esc(prof)}" alt="" style="border-color:${col};" />` : `<div class="p2-ch-av-f" style="border:1.5px solid ${col};">${esc(c.id.slice(-1))}</div>`}
+              <div style="min-width:0;">
+                <div class="p2-ch-name">${esc(kit.displayName || c.name)}</div>
+                <div class="p2-ch-handle">${esc(c.id)} · ${esc(c.youtubeHandle || kit.handle || '@handle')} · ${h.uploaded}/${h.total} video</div>
+              </div>
+            </div>
+            <span class="tier-badge ${tier.key}">${esc(tier.label)}</span>
+          </div>
+
+          <div class="p2-thumbs">
+            ${previewVids.map((v, vi) => {
+              const th = getActiveThumb(v);
+              return `
+                <div class="p2-th-box" title="Buka ${esc(v.id)} · ${esc(v.publish?.visibility || 'Not Uploaded')}" onclick="event.stopPropagation(); openVideoDrawer('${esc(c.id)}','${esc(v.id)}')">
+                  ${th.src ? `<img src="${esc(th.src)}" alt="${esc(v.id)}" loading="lazy" />` : ''}
+                  ${vi === 2 && extraCount > 0 ? `<span class="p2-th-more">+${extraCount}</span>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${featured ? `
+            <div class="ypp-micro">
+              <div class="ypp-micro-track">
+                <div class="ypp-micro-fill" style="width:${Math.max(4, yppPct)}%;background:${tier.key === 'winner' ? 'linear-gradient(90deg,#10B981,#F59E0B)' : '#38BDF8'};"></div>
+              </div>
+              <span style="font-family:var(--mono);font-weight:700;color:${tier.key === 'winner' ? '#34D399' : '#38BDF8'};">${yppPct}% YPP (${estHrs}j)</span>
+            </div>
+          ` : `
+            <div class="p2-prog-row">
+              <div class="p2-prog-track">
+                ${vids.map((v) => {
+                  const vis = v.publish?.visibility || 'Not Uploaded';
+                  const cls = vis === 'Public' ? 'pub' : vis === 'Scheduled' ? 'sch' : (v.status?.muxed && v.status?.thumbRemade) ? 'rdy' : '';
+                  return `<span class="p2-prog-seg ${cls}" title="${esc(v.id)}: ${esc(vis)}"></span>`;
+                }).join('')}
+              </div>
+              <span class="dim" style="font-family:var(--mono);font-size:10px;font-weight:600;">${h.pub} live · ${h.sched} sch</span>
+            </div>
+          `}
+
+          <div class="p2-ch-foot">
+            <div class="row" style="gap:6px;flex-wrap:nowrap;">
+              <span class="ch-stat-num">${h.views.toLocaleString('id-ID')}</span>
+              <span class="dim" style="font-size:11px;">views · ${h.subs} subs</span>
+              ${showSpark && delta > 0 ? `<span class="ch-delta-pill">+${delta.toLocaleString('id-ID')}</span>` : ''}
+            </div>
+            ${showSpark ? buildMiniSparkline(series, col) : `<span class="dim" style="font-family:var(--mono);font-size:10.5px;">${h.uploaded < h.total ? 'Perlu Upload ↗' : 'Buka Studio ↗'}</span>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOverviewPage() {
+      const chs = state.channels || [];
+      const allVids = chs.flatMap((c) => c.videos || []);
+      const nowWib = getNowWIB();
+      const dates = getOverviewDates();
+      const totalViews = chs.reduce((s, c) => s + Number(c.metrics?.views || 0), 0);
+      const prevTotalViews = dates.length > 1
+        ? chs.reduce((s, c) => s + getDailySeriesForChannel(c, dates)[dates.length - 2], 0)
+        : totalViews;
+      const totalDeltaToday = Math.max(0, totalViews - prevTotalViews);
+
+      const realTotalHrs = chs.reduce((s, c) => s + Number(c.metrics?.watchHours || 0), 0);
+      const usingEstHrs = realTotalHrs === 0 && totalViews > 0;
+
+      const totalSubs = chs.reduce((s, c) => s + Number(c.metrics?.subs || 0), 0);
+      const pubVids = allVids.filter((v) => v.publish?.visibility === 'Public').length;
+      const schedVids = allVids.filter((v) => v.publish?.visibility === 'Scheduled').length;
+      const upVids = allVids.filter((v) => v.status?.uploaded).length;
+      const todayReleaseCnt = allVids.filter((v) => String(v.publish?.scheduledAt || '').slice(0, 10) === nowWib.date && v.status?.uploaded).length;
+
+      const goalHrs = Number(state.yppGoal?.targetHoursPerChannel || 4000);
+      const daysLeft = Math.max(1, Math.ceil((new Date(state.yppGoal?.deadline || '2027-02-01') - new Date()) / 86400000));
+
+      const enriched = chs.map((c, idx) => {
+        const h = getChannelHealth(c);
+        const tier = classifyChannel(c, h);
+        const series = getDailySeriesForChannel(c, dates);
+        const prevV = series.length > 1 ? series[series.length - 2] : h.views;
+        const delta = Math.max(0, h.views - prevV);
+        const estHrs = h.hrs > 0 ? h.hrs : Math.round(h.views * EST_HRS_PER_VIEW);
+        const yppPct = Math.min(100, Math.round((estHrs / goalHrs) * 1000) / 10);
+        return { c, idx, h, tier, series, delta, estHrs, yppPct };
+      }).sort((a, b) => (a.tier.rank - b.tier.rank) || (b.h.views - a.h.views));
+
+      const estTotalHrs = enriched.reduce((s, x) => s + x.estHrs, 0);
+      const shownHrs = realTotalHrs > 0 ? Math.round(realTotalHrs * 10) / 10 : Math.round(estTotalHrs);
+
+      const lead = enriched[0];
+      const topContenders = enriched.filter((x) => x.tier.key === 'winner' || x.tier.key === 'potential').slice(0, 4);
+
+      const cntWin = enriched.filter((x) => x.tier.key === 'winner').length;
+      const cntPot = enriched.filter((x) => x.tier.key === 'potential').length;
+      const cntWatch = enriched.filter((x) => x.tier.key === 'watch').length;
+      const cntTest = enriched.filter((x) => x.tier.key === 'testing').length;
+      const cntReady = enriched.filter((x) => x.tier.key === 'ready' || x.h.uploaded < x.h.total).length;
+      const cntCut = enriched.filter((x) => x.tier.key === 'cutloss').length;
+
+      const cutIds = enriched.filter((x) => x.tier.key === 'cutloss').map((x) => x.c.id).join(', ');
+      const readyIds = enriched.filter((x) => x.h.uploaded < x.h.total).map((x) => x.c.id).join(', ');
+      const watchIds = enriched.filter((x) => x.tier.key === 'watch').map((x) => x.c.id).join(', ');
+
+      const q = overviewQuery.trim().toLowerCase();
+      const filtered = enriched.filter((x) => {
+        if (overviewFilter === 'top' && !['winner', 'potential'].includes(x.tier.key)) return false;
+        if (overviewFilter === 'testing' && !['testing', 'watch'].includes(x.tier.key)) return false;
+        if (overviewFilter === 'cutloss' && x.tier.key !== 'cutloss') return false;
+        if (overviewFilter === 'ready' && x.h.uploaded >= x.h.total) return false;
+        if (!q) return true;
+        const acc = getAcc(x.c);
+        return `${x.c.id} ${x.c.name} ${x.c.channelKit?.displayName || ''} ${x.c.youtubeHandle || ''} ${acc?.email || ''}`.toLowerCase().includes(q);
+      });
+
+      const isDefaultSplit = overviewFilter === 'all' && !q;
+      const featuredItems = isDefaultSplit ? filtered.filter((x) => x.tier.key === 'winner' || x.tier.key === 'potential') : [];
+      const secondaryItems = isDefaultSplit ? filtered.filter((x) => x.tier.key !== 'winner' && x.tier.key !== 'potential') : filtered;
+
+      return `
+        <div class="ov-kpi-strip">
+          <div class="ov-kpi">
+            <div class="ov-kpi-top">
+              <span class="ov-kpi-lbl">Total Portfolio Views</span>
+              ${totalDeltaToday > 0 ? `<span class="ov-kpi-pill up">+${totalDeltaToday.toLocaleString('id-ID')} hari ini</span>` : `<span class="ov-kpi-pill sky">${upVids}/${allVids.length}</span>`}
+            </div>
+            <div class="ov-kpi-main">
+              <span class="ov-kpi-num">${totalViews.toLocaleString('id-ID')}</span>
+              <span class="dim" style="font-family:var(--mono);">${pubVids} live · ${schedVids} sch</span>
+            </div>
+            <div class="tier-bar">
+              <span style="flex:${Math.max(1, pubVids)};background:#10B981;"></span>
+              <span style="flex:${Math.max(0, schedVids)};background:#38BDF8;"></span>
+              <span style="flex:${Math.max(0, allVids.length - upVids)};background:#F59E0B;"></span>
+            </div>
+          </div>
+
+          <div class="ov-kpi">
+            <div class="ov-kpi-top">
+              <span class="ov-kpi-lbl">${usingEstHrs ? 'Est. Jam Tayang YPP' : 'Jam Tayang YPP'}</span>
+              <button class="btn sm ghost" style="padding:1px 6px;font-size:10.5px;color:#38BDF8;" onclick="openStatsDrawer('${esc(lead?.c?.id || activeChannelId)}', 'batch')">Input Jam ↗</button>
+            </div>
+            <div class="ov-kpi-main">
+              <div>
+                <span class="ov-kpi-num">${shownHrs.toLocaleString('id-ID')}</span>
+                <span class="muted" style="font-weight:600;margin-left:3px;">jam</span>
+              </div>
+              ${svgRing(lead ? lead.yppPct : 0, '#10B981', `${Math.round(lead ? lead.yppPct : 0)}%`, 38)}
+            </div>
+            <div class="ov-kpi-sub">
+              <span>Terdepan: <strong style="color:var(--ink);">${esc(lead?.c?.id || '-')}</strong> (${lead?.estHrs || 0}j / 4.000j)</span>
+              <span>${totalSubs} subs</span>
+            </div>
+          </div>
+
+          <div class="ov-kpi">
+            <div class="ov-kpi-top">
+              <span class="ov-kpi-lbl">Komposisi Channel (${chs.length})</span>
+              <span class="ov-kpi-pill up">${cntWin + cntPot} Potensial</span>
+            </div>
+            <div class="ov-kpi-main">
+              <span class="ov-kpi-num">${cntWin}<span class="dim" style="font-size:14px;font-weight:600;margin-left:4px;">juara · ${cntPot} potensial</span></span>
+            </div>
+            <div class="tier-bar">
+              ${cntWin ? `<span style="flex:${cntWin};background:#10B981;" title="Juara"></span>` : ''}
+              ${cntPot ? `<span style="flex:${cntPot};background:#38BDF8;" title="Potensial"></span>` : ''}
+              ${(cntTest + cntWatch) ? `<span style="flex:${cntTest + cntWatch};background:#64748B;" title="Uji Coba"></span>` : ''}
+              ${cntReady ? `<span style="flex:${cntReady};background:#F59E0B;" title="Stok"></span>` : ''}
+              ${cntCut ? `<span style="flex:${cntCut};background:#F43F5E;" title="Cut-Loss"></span>` : ''}
+            </div>
+          </div>
+
+          <div class="ov-kpi">
+            <div class="ov-kpi-top">
+              <span class="ov-kpi-lbl">Target Deadline YPP</span>
+              <span class="p2-live-dot"></span>
+            </div>
+            <div class="ov-kpi-main">
+              <span class="ov-kpi-num">${daysLeft} <span class="muted" style="font-size:13px;font-weight:600;">hari lagi</span></span>
+              <span class="ov-kpi-pill sky" style="cursor:pointer;" onclick="goPage('schedule')">${todayReleaseCnt} tayang</span>
+            </div>
+            <div class="ov-kpi-sub">
+              <span>Batas 1 Feb 2027</span>
+              <span>${cntCut} ampas · ${cntReady} stok</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p2-hero">
+          <div class="p2-chart-card">
+            <div class="between" style="margin-bottom:6px;gap:8px;">
+              <div class="row" style="gap:10px;">
+                <strong style="font-size:14px;color:var(--ink);letter-spacing:-0.01em;">Analitik Performa</strong>
+                <div class="mode-tabs">
+                  <button type="button" class="mode-tab ${overviewChartMode === 'trend' ? 'on' : ''}" onclick="setOverviewChartMode('trend')">Tren</button>
+                  <button type="button" class="mode-tab ${overviewChartMode === 'rank' ? 'on' : ''}" onclick="setOverviewChartMode('rank')">Ranking</button>
+                  <button type="button" class="mode-tab ${overviewChartMode === 'ypp' ? 'on' : ''}" onclick="setOverviewChartMode('ypp')">Target YPP</button>
+                </div>
+              </div>
+              ${overviewChartMode !== 'ypp' ? `
+                <div class="mode-tabs">
+                  <button type="button" class="mode-tab ${overviewChartMetric === 'views' ? 'on' : ''}" onclick="setOverviewChartMetric('views')">Views</button>
+                  <button type="button" class="mode-tab ${overviewChartMetric === 'watchHours' ? 'on' : ''}" onclick="setOverviewChartMetric('watchHours')">Est. Jam</button>
+                </div>
+              ` : `<span class="dim" style="font-size:11px;">Patokan 10k views ≈ 2.200 jam</span>`}
+            </div>
+            <div id="ovEChart" class="ec-box"></div>
+          </div>
+
+          <div class="ov-desk">
+            <div>
+              <div class="between" style="margin-bottom:10px;">
+                <strong style="font-size:13.5px;color:var(--ink);">Peringkat Menuju YPP</strong>
+                <span class="dim" style="font-size:10.5px;">Target 4.000 jam</span>
+              </div>
+              <div class="desk-list">
+                ${topContenders.map((x, ri) => `
+                  <div class="desk-row" onclick="goPage('channels','${esc(x.c.id)}')">
+                    <span class="desk-rank ${ri === 0 ? 'r1' : ri === 1 ? 'r2' : 'r3'}">#${ri + 1}</span>
+                    <div style="min-width:0;">
+                      <div class="between" style="gap:6px;flex-wrap:nowrap;">
+                        <strong style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(x.c.channelKit?.displayName || x.c.id)}</strong>
+                        <span style="font-family:var(--mono);font-size:11px;color:${x.tier.color};font-weight:700;">${x.yppPct}%</span>
+                      </div>
+                      <div class="ypp-micro-track" style="margin-top:4px;height:4px;">
+                        <div class="ypp-micro-fill" style="width:${Math.max(4, x.yppPct)}%;background:${x.tier.color};"></div>
+                      </div>
+                    </div>
+                    <div style="text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700;">
+                      ${x.h.views.toLocaleString('id-ID')}
+                      <div class="dim" style="font-size:9.5px;font-weight:500;">${x.estHrs}j est</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="desk-actions">
+              <span class="dim" style="font-size:10.5px;font-weight:700;letter-spacing:0.04em;">AKSI PRIORITAS</span>
+              ${cntCut > 0 ? `<button type="button" class="desk-act-btn cut" onclick="setOverviewFilter('cutloss')"><span>💀 Hapus Cut-Loss: <strong>${esc(cutIds)}</strong></span><span>Lihat →</span></button>` : ''}
+              ${cntReady > 0 ? `<button type="button" class="desk-act-btn warn" onclick="setOverviewFilter('ready')"><span>📤 Siap Upload: <strong>${esc(readyIds)}</strong></span><span>Buka →</span></button>` : ''}
+              ${cntWatch > 0 ? `<button type="button" class="desk-act-btn" onclick="setOverviewFilter('testing')"><span>⚠️ Awasi Evaluasi v3: <strong>${esc(watchIds)}</strong></span><span>Cek →</span></button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="p2-sec-hdr">
+          <div class="row" style="gap:10px;">
+            <span class="p2-sec-title">Channel Portfolio (${filtered.length})</span>
+            <div class="filter-strip">
+              ${[
+                ['all', `Semua (${chs.length})`],
+                ['top', `Juara & Potensial (${cntWin + cntPot})`],
+                ['testing', `Uji Coba (${cntTest + cntWatch})`],
+                ['cutloss', `Cut-Loss (${cntCut})`],
+                ['ready', `Perlu Upload (${cntReady})`],
+              ].map(([k, lbl]) => `
+                <button type="button" class="fchip ${overviewFilter === k ? 'on' : ''}" onclick="setOverviewFilter('${k}')">${lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="ov-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="ovSearch" class="ov-search" value="${esc(overviewQuery)}" placeholder="Cari channel / email..." oninput="setOverviewQuery(this.value)" />
+          </div>
+        </div>
+
+        ${isDefaultSplit ? `
+          ${featuredItems.length ? `
+            <div class="zone-hdr">
+              <span class="zone-lbl"><i class="ov-dot" style="background:#10B981;margin:0;"></i> Fokus Scale — Juara & Potensial (${featuredItems.length})</span>
+              <span class="dim" style="font-size:11px;">Prioritas video v4+ unik & persiapan YPP</span>
+            </div>
+            <div class="zone-grid-featured">
+              ${featuredItems.map((it) => renderOverviewCard(it, true)).join('')}
+            </div>
+          ` : ''}
+
+          ${secondaryItems.length ? `
+            <div class="zone-hdr" style="margin-top:8px;">
+              <span class="zone-lbl"><i class="ov-dot" style="background:#64748B;margin:0;"></i> Tahap Uji, Stok & Cut-Loss (${secondaryItems.length})</span>
+              <span class="dim" style="font-size:11px;">Channel ampas diredupkan otomatis di paling kanan/bawah</span>
+            </div>
+            <div class="zone-grid-compact">
+              ${secondaryItems.map((it) => renderOverviewCard(it, false)).join('')}
+            </div>
+          ` : ''}
+        ` : `
+          <div class="p2-matrix">
+            ${filtered.map((it) => renderOverviewCard(it, it.tier.key === 'winner' || it.tier.key === 'potential')).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function renderSidebar() {
+      const chs = state.channels || [];
+      const accs = state.accounts || [];
+      const vidsCount = chs.reduce((s, c) => s + (c.videos?.length || 0), 0);
+
+      document.getElementById('topNavEl').innerHTML = `
+        <div class="topbar-in">
+          <div class="brand-mark" onclick="goPage('overview')">
+            <span class="brand-dots">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <circle cx="7" cy="7" r="2.2" fill="#10B981"/><circle cx="17" cy="7" r="2.2" fill="#38BDF8"/>
+                <circle cx="7" cy="17" r="2.2" fill="#38BDF8"/><circle cx="17" cy="17" r="2.2" fill="#10B981"/>
+              </svg>
+            </span>
+            <span>Living Worlds</span>
+          </div>
+
+          <nav class="pill-nav">
+            <button type="button" class="pill-item ${currentPage === 'overview' ? 'on' : ''}" onclick="goPage('overview')">Overview</button>
+            <button type="button" class="pill-item ${currentPage === 'channels' ? 'on' : ''}" onclick="goPage('channels')">Studio <span class="pill-cnt">${chs.length}</span></button>
+            <button type="button" class="pill-item ${currentPage === 'schedule' ? 'on' : ''}" onclick="goPage('schedule')">Jadwal <span class="pill-cnt">${vidsCount}</span></button>
+            <button type="button" class="pill-item ${currentPage === 'accounts' ? 'on' : ''}" onclick="goPage('accounts')">Emails <span class="pill-cnt">${accs.length}</span></button>
+            <button type="button" class="pill-item" onclick="openYtConfigDrawer()">YT API <span class="pill-cnt ${ytConfig.configured ? 'ok' : ''}">${ytConfig.configured ? 'On' : 'Set'}</span></button>
+          </nav>
+
+          <div class="top-acts">
+            <button type="button" class="btn sm ghost" onclick="openGlobalModal()">Catatan</button>
+            <button type="button" class="btn sm ghost" onclick="downloadBackup()">Backup</button>
+            <button type="button" class="btn sm" onclick="openAddChannelDrawer()">+ Channel</button>
+            <button type="button" class="btn pill pri" onclick="${ytConfig.configured ? 'syncYouTube()' : 'openYtConfigDrawer()'}" ${ytSyncing ? 'disabled' : ''}>
+              <svg class="${ytSyncing ? 'spin' : ''}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              ${ytSyncing ? 'Sync...' : (ytConfig.configured ? 'Sync YT' : 'Setup API')}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChannelsHome() {
+      const chs = state.channels || [];
+      const accs = state.accounts || [];
+      if (!chs.some((c) => c.id === activeChannelId)) activeChannelId = chs[0]?.id;
+      const ch = chs.find((c) => c.id === activeChannelId) || chs[0];
+      if (!ch) return '';
+      const acc = getAcc(ch);
+      const kit = ch.channelKit || {};
+      const profSrc = kit.profileExists ? `/media/${kit.profilePath}?v=${cacheBust}` : '';
+      const health = getChannelHealth(ch);
+      const vids = ch.videos || [];
+
+      const totalHrs = chs.reduce((s, c) => s + Number(c.metrics?.watchHours || 0), 0);
+      const totalViews = chs.reduce((s, c) => s + Number(c.metrics?.views || 0), 0);
+      const totalSubs = chs.reduce((s, c) => s + Number(c.metrics?.subs || 0), 0);
+      const upTotal = chs.flatMap((c) => c.videos || []).filter((v) => v.status?.uploaded).length;
+      const vidTotal = chs.reduce((s, c) => s + (c.videos?.length || 0), 0);
+      const recentLogs = [...(state.dailyLogs || [])].reverse().slice(0, 7);
+
+      return `
+        <div class="studio-strip">
+          ${chs.map((c, idx) => {
+            const cKit = c.channelKit || {};
+            const cProf = cKit.profileExists ? `/media/${cKit.profilePath}?v=${cacheBust}` : '';
+            const isCur = c.id === ch.id;
+            const col = chColor(c.id, idx);
+            return `
+              <button type="button" class="studio-chip ${isCur ? 'on' : ''}" onclick="selectChannel('${esc(c.id)}')">
+                ${cProf ? `<img src="${esc(cProf)}" alt="" />` : `<div class="av-f" style="border-color:${col};">${esc(c.id.slice(-1))}</div>`}
+                <span><strong>${esc(c.id)}</strong> · ${esc(cKit.displayName || c.name)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="hero-head">
+          <div class="row" style="gap:14px;">
+            ${profSrc ? `<img class="avatar-lg" src="${esc(profSrc)}" alt="" onclick="openKitZoom('${esc(ch.id)}')" />` : `<div class="av-f lg">${esc(ch.id.slice(-1))}</div>`}
+            <div>
+              <div class="row" style="gap:8px;">
+                <h1 class="h1">${esc(kit.displayName || ch.name)}</h1>
+                <span class="tag ${health.badge.cls}">${esc(health.badge.label)}</span>
+                <span class="tag">${esc(ch.id)}</span>
+              </div>
+              <div class="row" style="gap:10px; margin-top:4px;">
+                <span class="muted">${esc(ch.youtubeHandle || kit.handle || '@handle')}</span>
+                ${acc
+                  ? `<button class="tag mail" style="cursor:pointer;" onclick="openLinkEmailDrawer('${esc(ch.id)}')">${esc(acc.email)}</button>`
+                  : `<button class="tag warn" style="cursor:pointer;" onclick="openLinkEmailDrawer('${esc(ch.id)}')">+ Kaitkan Email</button>`}
+                <span class="dim">${ch.metrics?.lastUpdated ? `Update ${esc(ch.metrics.lastUpdated)}` : ''}</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn accent" onclick="syncYouTube('${esc(ch.id)}')" ${ytSyncing ? 'disabled' : ''}>${ytSyncing ? 'Sync...' : 'Sync YT'}</button>
+            <button class="btn" onclick="openKitDrawer('${esc(ch.id)}')">Branding Kit</button>
+            <button class="btn pri" onclick="openStatsDrawer('${esc(ch.id)}')">Update Statistik</button>
+          </div>
+        </div>
+
+        ${ch.metrics?.claimNotice ? `<div class="notice-bar ${isRiskText(ch.metrics.claimNotice) ? 'warn' : ''}">${esc(ch.metrics.claimNotice)}</div>` : ''}
+
+        ${(() => {
+          const ring = (pct, col, lbl) => {
+            const r = 16, c = 2 * Math.PI * r, d = (Math.max(0, Math.min(100, pct)) / 100) * c;
+            return `<svg width="42" height="42" viewBox="0 0 42 42" style="flex-shrink:0;">
+              <circle cx="21" cy="21" r="${r}" fill="none" stroke="#1C1C22" stroke-width="3.5" />
+              <circle cx="21" cy="21" r="${r}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${d.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 21 21)" />
+              <text x="21" y="24.5" text-anchor="middle" fill="#FAFAFA" font-size="9.5" font-weight="700">${lbl}</text>
+            </svg>`;
+          };
+          const subPct = Math.min(100, Math.round((health.subs / 1000) * 100));
+          const upPct = Math.round((upTotal / Math.max(1, vidTotal)) * 100);
+          const vidCount = Math.max(1, vids.length);
+          const viewBars = [18, 32, 46, 72, health.views > 0 ? 100 : 18];
+          return `
+            <div class="kpis">
+              <div class="kpi">
+                <div class="kpi-top">
+                  <div>
+                    <div class="kpi-l">Jam Tayang</div>
+                    <div class="kpi-v">${health.hrs.toLocaleString('id-ID')} j</div>
+                    <div class="kpi-s">${health.hrs > 0 ? `${health.pace} j/hari · ` : ''}target 4.000j</div>
+                  </div>
+                  ${ring(health.pct, '#38BDF8', `${Math.round(health.pct)}%`)}
+                </div>
+                <div class="kpi-bar"><div class="kpi-fill" style="width:${health.pct}%;background:#38BDF8;"></div></div>
+              </div>
+
+              <div class="kpi">
+                <div class="kpi-top">
+                  <div>
+                    <div class="kpi-l">Penayangan</div>
+                    <div class="kpi-v">${health.views.toLocaleString('id-ID')}</div>
+                    <div class="kpi-s">${health.uploaded}/${vids.length} video terupload</div>
+                  </div>
+                  <svg width="44" height="30" viewBox="0 0 44 30" style="flex-shrink:0;">
+                    ${viewBars.map((h, i) => `<rect x="${i * 9}" y="${30 - Math.round((h / 100) * 26)}" width="6" height="${Math.round((h / 100) * 26)}" rx="2.5" fill="${i === 4 && health.views > 0 ? '#34D399' : '#27272A'}" />`).join('')}
+                  </svg>
+                </div>
+                <div class="kpi-bar"><div class="kpi-fill" style="width:${Math.round((health.uploaded / vidCount) * 100)}%;background:#34D399;"></div></div>
+              </div>
+
+              <div class="kpi">
+                <div class="kpi-top">
+                  <div>
+                    <div class="kpi-l">Subscriber</div>
+                    <div class="kpi-v">${health.subs.toLocaleString('id-ID')}</div>
+                    <div class="kpi-s">Target 1.000 subs</div>
+                  </div>
+                  ${ring(subPct, '#A78BFA', `${subPct}%`)}
+                </div>
+                <div class="kpi-bar"><div class="kpi-fill" style="width:${Math.max(subPct, health.subs > 0 ? 4 : 0)}%;background:#A78BFA;"></div></div>
+              </div>
+
+              <div class="kpi">
+                <div class="kpi-top">
+                  <div>
+                    <div class="kpi-l">Portfolio (${chs.length} CH · ${accs.length} Gmail)</div>
+                    <div class="kpi-v">${totalHrs.toLocaleString('id-ID')} j · ${totalViews.toLocaleString('id-ID')} v</div>
+                    <div class="kpi-s">${upTotal}/${vidTotal} video uploaded (${upPct}%)</div>
+                  </div>
+                </div>
+                <div class="kpi-bar">
+                  ${chs.map((c, idx) => `<div class="kpi-fill" style="flex:1;background:${chColor(c.id, idx)};opacity:${(c.videos || []).some((v) => v.status?.uploaded) ? 1 : 0.25};" title="${esc(c.id)}"></div>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        })()}
+
+        <div class="panel">
+          <div class="between" style="margin-bottom:8px;">
+            <div>
+              <strong style="font-size:13.5px;">Kurva Performa — ${chartCompareAll ? 'Semua Channel' : esc(kit.displayName || ch.name)}</strong>
+              <span class="dim" style="margin-left:8px;">Butuh ~${health.reqPerDay} jam/hari (${health.daysLeft} hari ke Feb 2027)</span>
+            </div>
+            <div class="row" style="gap:6px;">
+              ${[['7d', '7H'], ['30d', '30H'], ['all', 'Semua']].map(([r, lbl]) => `
+                <button class="btn sm ${chartRange === r ? 'accent' : ''}" onclick="setChartRange('${r}')">${lbl}</button>
+              `).join('')}
+              <span style="width:1px;height:16px;background:var(--line-strong);margin:0 2px;"></span>
+              <button class="btn sm ${chartMetric === 'watchHours' ? 'accent' : ''}" onclick="setChartMetric('watchHours')">Jam</button>
+              <button class="btn sm ${chartMetric === 'views' ? 'accent' : ''}" onclick="setChartMetric('views')">Views</button>
+              <button class="btn sm ${chartCompareAll ? 'accent' : ''}" onclick="toggleChartCompare()">Bandingkan Semua</button>
+            </div>
+          </div>
+          ${buildCurveChartSVG(ch)}
+          ${chartCompareAll ? `
+            <div class="row" style="margin-top:8px; gap:12px;">
+              ${chs.map((c, i) => `<span class="dim" style="cursor:pointer;" onclick="selectChannel('${esc(c.id)}')"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${chColor(c.id, i)};margin-right:5px;"></span>${esc(c.id)} (${Number(c.metrics?.[chartMetric] || 0).toLocaleString('id-ID')})</span>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="between">
+          <strong style="font-size:13.5px;">Video ${esc(kit.displayName || ch.id)} (${vids.length})</strong>
+          <div class="row" style="gap:6px;">
+            <span class="dim" style="margin-right:4px;">Mulai 3 video, lanjut v4–v8+ hingga meledak</span>
+            <button class="btn sm" onclick="openFolder('exports/${esc(ch.id)}/final')">Folder Final</button>
+            <button class="btn sm" onclick="openFolder('exports/${esc(ch.id)}/thumbs')">Folder Thumb</button>
+            <button class="btn sm accent" onclick="openAddVideoDrawer('${esc(ch.id)}')">+ Tambah Video</button>
+          </div>
+        </div>
+
+        <div class="vids">
+          ${vids.map((v) => {
+            const d = v.disk || {};
+            const tInfo = getActiveThumb(v);
+            const thumb = tInfo.src;
+            const vis = v.publish?.visibility || 'Not Uploaded';
+            const visCls = vis === 'Public' ? 'up' : vis === 'Scheduled' ? 'mail' : isRiskText(v.publish?.claimStatus) ? 'warn' : '';
+            const vViews = Number(v.stats?.views || 0);
+            return `
+              <div class="vcard" onclick="openVideoDrawer('${esc(ch.id)}','${esc(v.id)}')">
+                ${thumb ? `<img src="${esc(thumb)}" alt="" />` : ''}
+                <div class="vbody">
+                  <div class="between" style="flex-wrap:nowrap;">
+                    <strong style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(v.titleLabel || v.world)}</strong>
+                    <span class="tag ${visCls}">${esc(vis)}</span>
+                  </div>
+                  <div class="dim" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(v.publish?.scheduledAt || 'Antrean')} · ${d.finalSizeMB ? d.finalSizeMB + ' MB' : 'Belum mux'}${vViews > 0 ? ` · ${vViews.toLocaleString('id-ID')} v` : ''}${tInfo.kind === 'orig' ? ' · Asli' : ''}</div>
+                  <div class="v-bars">${PIPE_STEPS.map((s) => `<span class="v-bar ${v.status?.[s.key] ? 'on' : ''}"></span>`).join('')}</div>
+                  <div class="v-acts">
+                    <button type="button" class="btn sm" onclick="event.stopPropagation(); openVideoFolder('${esc(ch.id)}','${esc(v.id)}','final')">Buka File MP4</button>
+                    <button type="button" class="btn sm" onclick="event.stopPropagation(); openVideoFolder('${esc(ch.id)}','${esc(v.id)}','thumb')">${tInfo.kind === 'orig' ? 'Buka Asli' : 'Buka Thumb'}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAccountsPage() {
+      const accs = state.accounts || [];
+      const chs = state.channels || [];
+      const q = accountQuery.trim().toLowerCase();
+      const filtered = accs.filter((a) => {
+        if (!q) return true;
+        const owned = chs.filter((c) => c.accountId === a.id);
+        const extras = (a.extraChannels || []).map(normExtra);
+        return `${a.email} ${a.accountName} ${a.notes} ${owned.map((c) => `${c.id} ${c.channelKit?.displayName || ''} ${c.youtubeHandle || ''}`).join(' ')} ${extras.map((x) => `${x.name} ${x.category} ${x.note}`).join(' ')}`.toLowerCase().includes(q);
+      });
+
+      const unlinked = chs.filter((c) => !c.accountId);
+      const totalProjLinked = chs.length - unlinked.length;
+      const totalExtra = accs.reduce((s, a) => s + (a.extraChannels?.length || 0), 0);
+      const usedSlots = totalProjLinked + totalExtra;
+      const safeCap = accs.length * 3;
+      const slotPct = Math.min(100, Math.round((usedSlots / Math.max(1, safeCap)) * 100));
+      const linkPct = Math.round((totalProjLinked / Math.max(1, chs.length)) * 100);
+
+      return `
+        <div class="hero-head">
+          <div>
+            <h1 class="h1">Kapasitas Akun & Slot Gmail</h1>
+            <div class="muted">${accs.length} Gmail aktif · ${usedSlots}/${safeCap} slot terpakai · klik slot atau channel untuk kelola</div>
+          </div>
+          <div class="row">
+            <div class="ov-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="accSearch" class="ov-search" value="${esc(accountQuery)}" placeholder="Filter email / channel..." oninput="setAccountQuery(this.value)" />
+            </div>
+            <button class="btn pri" onclick="openAddAccDrawer()">+ Tambah Email</button>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-top">
+              <div><div class="kpi-l">Slot Gmail Aman</div><div class="kpi-v">${usedSlots} / ${safeCap}</div><div class="kpi-s">${Math.max(0, safeCap - usedSlots)} slot kosong</div></div>
+              ${svgRing(slotPct, '#38BDF8', `${slotPct}%`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:${slotPct}%;background:#38BDF8;"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div><div class="kpi-l">Channel Tertaut</div><div class="kpi-v">${totalProjLinked} / ${chs.length}</div><div class="kpi-s">Proyek aktif</div></div>
+              ${svgRing(linkPct, '#10B981', `${linkPct}%`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:${linkPct}%;background:#10B981;"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div><div class="kpi-l">Gmail Tersimpan</div><div class="kpi-v">${accs.length} akun</div><div class="kpi-s">Isolasi maks 3 CH/email</div></div>
+              ${svgRing(100, '#8B5CF6', `${accs.length}`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:100%;background:#8B5CF6;"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div><div class="kpi-l">Butuh Akun Baru</div><div class="kpi-v" style="color:${unlinked.length ? 'var(--amber)' : 'var(--green)'};">${unlinked.length} CH</div><div class="kpi-s">${unlinked.length ? unlinked.map((x) => x.id).join(', ') : 'Semua tertaut'}</div></div>
+              ${svgRing(Math.round((unlinked.length / Math.max(1, chs.length)) * 100), unlinked.length ? '#F59E0B' : '#10B981', `${unlinked.length}`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:${Math.round((unlinked.length / Math.max(1, chs.length)) * 100)}%;background:#F59E0B;"></div></div>
+          </div>
+        </div>
+
+        ${unlinked.length ? `
+          <div class="panel">
+            <div class="between" style="margin-bottom:8px;">
+              <strong style="font-size:13px;color:var(--amber);">Siap Upload — Belum Punya Akun (${unlinked.length})</strong>
+              <span class="dim">Klik + Kaitkan pada channel</span>
+            </div>
+            <div class="unlinked-grid">
+              ${unlinked.map((u) => {
+                const prof = u.channelKit?.profileExists ? `/media/${u.channelKit.profilePath}?v=${cacheBust}` : '';
+                return `
+                  <div class="unlinked-card">
+                    <div class="row" style="gap:9px;min-width:0;flex-wrap:nowrap;">
+                      ${prof ? `<img src="${esc(prof)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;" alt="" />` : `<div class="av-f" style="width:28px;height:28px;">${esc(u.id.slice(-1))}</div>`}
+                      <div style="min-width:0;">
+                        <div style="font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(u.channelKit?.displayName || u.name)}</div>
+                        <div class="dim">${esc(u.id)} · ${(u.videos || []).length}v</div>
+                      </div>
+                    </div>
+                    <button class="btn sm accent" onclick="openLinkEmailDrawer('${esc(u.id)}')">+ Kaitkan</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="acc-grid">
+          ${filtered.map((a) => {
+            const owned = chs.filter((c) => c.accountId === a.id);
+            const extras = (a.extraChannels || []).map(normExtra);
+            const cnt = owned.length + extras.length;
+            const st = inferAccStatus(a, cnt);
+            const slots = [];
+            owned.forEach((c) => slots.push({ kind: 'proj', c }));
+            extras.forEach((ex, idx) => slots.push({ kind: 'extra', ex, idx }));
+            while (slots.length < 3) slots.push({ kind: 'empty' });
+            const stColor = st === 'Penuh' ? '#F59E0B' : st === 'Rawan Strike' ? '#FB7185' : '#10B981';
+
+            return `
+              <div class="acc-vcard">
+                <div class="between" style="flex-wrap:nowrap;">
+                  <div style="min-width:0;">
+                    <div class="row" style="gap:6px;flex-wrap:nowrap;">
+                      <strong style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(a.email)}</strong>
+                      <span class="tag ${ACC_TAG[st] || ''}">${esc(st)}</span>
+                    </div>
+                    <div class="dim">${esc(a.accountName || '-')} · ${cnt}/3 slot</div>
+                  </div>
+                  <div class="row" style="gap:4px;flex-shrink:0;">
+                    <button class="btn sm ghost" onclick="copyText('${esc(a.email)}', 'Email')" title="Salin Email">Salin</button>
+                    <button class="btn sm" onclick="openEditAccDrawer('${esc(a.id)}')">Edit</button>
+                  </div>
+                </div>
+
+                <div class="kpi-bar" style="height:5px;">
+                  ${[0, 1, 2].map((si) => `<div class="kpi-fill" style="flex:1;background:${si < cnt ? stColor : '#1E293B'};"></div>`).join('')}
+                </div>
+
+                <div class="acc-slots">
+                  ${slots.map((sl) => {
+                    if (sl.kind === 'proj') {
+                      const c = sl.c;
+                      const h = getChannelHealth(c);
+                      const prof = c.channelKit?.profileExists ? `/media/${c.channelKit.profilePath}?v=${cacheBust}` : '';
+                      return `
+                        <div class="acc-slot" onclick="goPage('channels','${esc(c.id)}')" title="Buka Studio ${esc(c.id)}">
+                          <div class="acc-slot-head">
+                            ${prof ? `<img src="${esc(prof)}" alt="" />` : `<div class="av-f">${esc(c.id.slice(-1))}</div>`}
+                            <strong style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.id)}</strong>
+                          </div>
+                          <div>
+                            <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.channelKit?.displayName || c.name)}</div>
+                            <div class="dim" style="font-size:10px;">${h.views.toLocaleString('id-ID')}v · ${h.uploaded}/${h.total}</div>
+                          </div>
+                        </div>
+                      `;
+                    }
+                    if (sl.kind === 'extra') {
+                      return `
+                        <div class="acc-slot extra">
+                          <div class="between" style="flex-wrap:nowrap;">
+                            <span class="tag mail" style="font-size:9.5px;padding:1px 5px;">${esc(sl.ex.category)}</span>
+                            <button type="button" class="btn sm ghost danger" style="padding:0 4px;font-size:11px;" onclick="removeExtraItem('${esc(a.id)}', ${sl.idx})" title="Hapus">×</button>
+                          </div>
+                          <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(sl.ex.name)}</div>
+                        </div>
+                      `;
+                    }
+                    return `
+                      <div class="acc-slot empty" onclick="openAddAssetDrawer('${esc(a.id)}')">
+                        <span style="font-size:14px;font-weight:700;">+</span>
+                        <span style="font-size:10.5px;">Slot Kosong</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function buildTimelineMatrix(shownChs) {
+      const chs = shownChs || state.channels || [];
+      const allChs = state.channels || [];
+      const now = getNowWIB();
+      const allDates = allChs.flatMap((c) => (c.videos || []).map((v) => String(v.publish?.scheduledAt || '').slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)));
+      const minTs = Math.min(new Date('2026-12-03T00:00:00Z').getTime(), ...allDates.map((d) => new Date(d + 'T00:00:00Z').getTime()));
+      const maxTs = Math.max(new Date('2026-12-22T00:00:00Z').getTime(), ...allDates.map((d) => new Date(d + 'T00:00:00Z').getTime()));
+      const dayList = [];
+      for (let t = minTs; t <= maxTs; t += 86400000) dayList.push(new Date(t).toISOString().slice(0, 10));
+      const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      const dayLoad = dayList.map((dt) => chs.reduce((s, c) => s + (c.videos || []).filter((v) => String(v.publish?.scheduledAt || '').slice(0, 10) === dt).length, 0));
+      const maxLoad = Math.max(1, ...dayLoad);
+
+      return `
+        <div class="tl-scroll">
+          <table class="tl-table">
+            <thead>
+              <tr>
+                <th class="tl-th tl-sticky" style="text-align:left;padding-left:12px;">Channel</th>
+                ${dayList.map((dt) => {
+                  const isToday = dt === now.date;
+                  const dn = dayNames[new Date(dt + 'T00:00:00Z').getUTCDay()];
+                  return `<th class="tl-th ${isToday ? 'today' : ''}">${isToday ? '<div style="font-size:9px;letter-spacing:0.3px;">HARI INI</div>' : `<div style="font-size:9px;opacity:0.65;">${dn}</div>`}${dt.slice(8)}</th>`;
+                }).join('')}
+                <th class="tl-th">Antrean</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${chs.map((c, idx) => {
+                const col = chColor(c.id, idx);
+                const kit = c.channelKit || {};
+                const prof = kit.profileExists ? `/media/${kit.profilePath}?v=${cacheBust}` : '';
+                const vids = [...(c.videos || [])].sort((a, b) => String(a.publish?.scheduledAt || a.id).localeCompare(String(b.publish?.scheduledAt || b.id)));
+                const pubCnt = vids.filter((v) => v.publish?.visibility === 'Public').length;
+                const schCnt = vids.filter((v) => v.publish?.visibility === 'Scheduled').length;
+                const queued = vids.filter((v) => !/^\d{4}-\d{2}-\d{2}/.test(String(v.publish?.scheduledAt || '')));
+                return `
+                  <tr class="tl-lane" style="--lane-col:${col}">
+                    <td class="tl-sticky">
+                      <div class="tl-ch" onclick="goPage('channels','${esc(c.id)}')" title="Buka Studio ${esc(c.id)}">
+                        ${prof ? `<img src="${esc(prof)}" alt="" />` : `<div class="av-f">${esc(c.id.slice(-1))}</div>`}
+                        <div style="min-width:0;flex:1;">
+                          <div style="font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(kit.displayName || c.name)}</div>
+                          <div class="dim" style="font-size:10.5px;">${esc(c.id)} · ${pubCnt}/${vids.length} tayang${schCnt ? ` · ${schCnt} jdw` : ''}</div>
+                        </div>
+                      </div>
+                    </td>
+                    ${dayList.map((dt) => {
+                      const isToday = dt === now.date;
+                      const hits = vids.filter((v) => String(v.publish?.scheduledAt || '').slice(0, 10) === dt);
+                      return `
+                        <td class="${isToday ? 'today-col' : ''}">
+                          ${hits.map((v) => {
+                            const vis = v.publish?.visibility || 'Not Uploaded';
+                            const at = String(v.publish?.scheduledAt || '');
+                            const time = at.slice(11, 16);
+                            const isPast = at <= now.datetime && vis !== 'Not Uploaded';
+                            const isTodayHit = dt === now.date && vis !== 'Not Uploaded';
+                            const cls = vis === 'Removed' ? 'rem' : isTodayHit ? 'today' : (vis === 'Public' || isPast) ? 'pub' : vis === 'Scheduled' ? 'sch' : vis === 'Unlisted' ? 'unl' : 'rdy';
+                            const lbl = isTodayHit ? `${v.id} · ${time}` : `${vis === 'Public' ? '✓ ' : ''}${v.id}`;
+                            return `<span class="tl-pill ${cls}" title="${esc(c.id)} ${esc(v.titleLabel)} · ${esc(at)} (${esc(vis)}) — Klik untuk edit" onclick="openVideoDrawer('${esc(c.id)}','${esc(v.id)}')">${esc(lbl)}</span>`;
+                          }).join(' ')}
+                        </td>
+                      `;
+                    }).join('')}
+                    <td>
+                      ${queued.length ? `<div class="row" style="justify-content:center;gap:4px;">${queued.map((v) => `<span class="tl-pill rdy" onclick="openVideoDrawer('${esc(c.id)}','${esc(v.id)}')">${esc(v.id)}</span>`).join('')}</div>` : `<span class="dim">-</span>`}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr>
+                <td class="tl-sticky dim" style="padding:8px 12px;font-size:10.5px;font-weight:600;">Beban Rilis / Hari</td>
+                ${dayLoad.map((cnt, di) => `
+                  <td style="text-align:center;vertical-align:bottom;padding:6px 2px;">
+                    ${cnt > 0 ? `<div class="tl-load-bar" style="height:${Math.max(5, Math.round((cnt / maxLoad) * 20))}px;" title="${dayList[di]}: ${cnt} rilis"></div><div class="dim" style="font-size:9px;margin-top:2px;">${cnt}</div>` : `<span class="dim" style="opacity:0.25;">·</span>`}
+                  </td>
+                `).join('')}
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSchedulePage() {
+      const chs = state.channels || [];
+      const shown = scheduleFilter === 'ALL' ? chs : chs.filter((c) => c.id === scheduleFilter);
+      const nowWib = getNowWIB();
+      const allItems = chs.flatMap((c) => (c.videos || []).map((v) => ({ c, v })));
+      const todayItems = allItems.filter(({ v }) => String(v.publish?.scheduledAt || '').slice(0, 10) === nowWib.date && (v.publish?.visibility || 'Not Uploaded') !== 'Not Uploaded');
+      const pubTotal = allItems.filter(({ v }) => v.publish?.visibility === 'Public').length;
+      const schTotal = allItems.filter(({ v }) => v.publish?.visibility === 'Scheduled').length;
+      const unupTotal = allItems.filter(({ v }) => !v.status?.uploaded).length;
+      const pubPct = Math.round((pubTotal / Math.max(1, allItems.length)) * 100);
+      const schPct = Math.round((schTotal / Math.max(1, allItems.length)) * 100);
+      const unupPct = Math.round((unupTotal / Math.max(1, allItems.length)) * 100);
+
+      return `
+        <div class="hero-head">
+          <div>
+            <h1 class="h1">Matrix Jadwal Rilis</h1>
+            <div class="muted">${esc(nowWib.date)} WIB · klik pill video di matriks untuk lihat metadata / ubah jadwal</div>
+          </div>
+          <div class="row">
+            <span class="tag up">Tayang</span>
+            <span class="tag mail">Terjadwal</span>
+            <span class="tag warn">Siap Upload</span>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-l">Tayang Hari Ini</div>
+                <div class="kpi-v">${todayItems.length ? esc(todayItems.map((x) => `${x.c.id} ${x.v.id}`).join(', ')) : 'Kosong'}</div>
+                <div class="kpi-s">${todayItems.length ? esc(todayItems.map((x) => `${String(x.v.publish?.scheduledAt || '').slice(11, 16)} WIB`).join(' · ')) : 'Tidak ada jadwal hari ini'}</div>
+              </div>
+              ${svgRing(todayItems.length ? 100 : 0, '#38BDF8', `${todayItems.length}`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:${todayItems.length ? 100 : 0}%;background:var(--cyan);"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-l">Sudah Tayang</div>
+                <div class="kpi-v">${pubTotal} / ${allItems.length}</div>
+                <div class="kpi-s">Video live Public</div>
+              </div>
+              ${svgRing(pubPct, '#10B981', `${pubPct}%`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:${pubPct}%;background:var(--green);"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-l">Terkunci Terjadwal</div>
+                <div class="kpi-v">${schTotal} video</div>
+                <div class="kpi-s">Antre tayang YT Studio</div>
+              </div>
+              ${svgRing(schPct, '#60A5FA', `${schPct}%`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:${schPct}%;background:#60A5FA;"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-l">Stok Siap Upload</div>
+                <div class="kpi-v" style="color:var(--amber);">${unupTotal} video</div>
+                <div class="kpi-s">${chs.filter((c) => (c.videos || []).some((v) => !v.status?.uploaded)).map((c) => c.id).join(', ') || 'Semua terupload'}</div>
+              </div>
+              ${svgRing(unupPct, '#F59E0B', `${unupTotal}`)}
+            </div>
+            <div class="kpi-bar"><div class="kpi-fill" style="width:${unupPct}%;background:var(--amber);"></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="between" style="margin-bottom:10px;">
+            <div class="filter-strip">
+              <button type="button" class="fchip ${scheduleFilter === 'ALL' ? 'on' : ''}" onclick="setScheduleFilter('ALL')">Semua (${chs.length})</button>
+              ${chs.map((c) => `<button type="button" class="fchip ${scheduleFilter === c.id ? 'on' : ''}" onclick="setScheduleFilter('${esc(c.id)}')">${esc(c.id)}</button>`).join('')}
+            </div>
+            <span class="dim">Klik pill v1..v6 untuk edit jadwal</span>
+          </div>
+          ${buildTimelineMatrix(shown)}
+        </div>
+      `;
+    }
+
+    function renderDrawerContent() {
+      if (!drawerState || !state) return;
+      const body = document.getElementById('drawerBody');
+      const title = document.getElementById('drawerTitle');
+
+      if (drawerState.kind === 'video') {
+        const ch = state.channels.find((c) => c.id === drawerState.chId);
+        const v = ch?.videos?.find((x) => x.id === drawerState.vidId);
+        if (!ch || !v) return closeDrawer();
+        title.textContent = `${v.titleLabel || v.id} — ${ch.channelKit?.displayName || ch.id}`;
+        const d = v.disk || {};
+        const tab = drawerState.phaseTab || (v.activePhase === 'phase2' ? 'phase2' : 'phase1');
+        const curPhase = v.activePhase === 'phase2' ? 'phase2' : 'phase1';
+        const p1 = v.phases?.phase1 || v.metadata || {};
+        const p2 = v.phases?.phase2 || {};
+        const tInfo = getActiveThumb(v);
+        const thumbSrc = tInfo.src;
+
+        const phaseForm = (pId, meta) => `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div><div class="field-lbl"><span>Judul Video</span><button class="btn sm" onclick="copyPhaseField('${esc(ch.id)}','${esc(v.id)}','${pId}','title')">Salin</button></div><input id="m-${pId}-title-${esc(v.id)}" value="${esc(meta.title || '')}" style="width:100%;" /></div>
+            <div><div class="field-lbl"><span>Tags</span><button class="btn sm" onclick="copyPhaseField('${esc(ch.id)}','${esc(v.id)}','${pId}','tags')">Salin</button></div><input id="m-${pId}-tags-${esc(v.id)}" value="${esc(meta.tags || '')}" style="width:100%;" /></div>
+            <div><div class="field-lbl"><span>Deskripsi</span><button class="btn sm" onclick="copyPhaseField('${esc(ch.id)}','${esc(v.id)}','${pId}','description')">Salin</button></div><textarea id="m-${pId}-desc-${esc(v.id)}" style="min-height:95px;">${esc(meta.description || '')}</textarea></div>
+            <div><div class="field-lbl"><span>Chapters</span><button class="btn sm" onclick="copyPhaseField('${esc(ch.id)}','${esc(v.id)}','${pId}','chapters')">Salin</button></div><textarea id="m-${pId}-chap-${esc(v.id)}" style="min-height:85px;">${esc(meta.chapters || '')}</textarea></div>
+            <div class="between">
+              ${curPhase !== pId ? `<button class="btn sm" onclick="setActivePhase('${esc(ch.id)}','${esc(v.id)}','${pId}')">Aktifkan Fase Ini</button>` : `<span class="tag up">Fase Aktif</span>`}
+              <button class="btn pri sm" onclick="savePhaseMeta('${esc(ch.id)}','${esc(v.id)}','${pId}')">Simpan Metadata</button>
+            </div>
+          </div>
+        `;
+
+        body.innerHTML = `
+          ${thumbSrc ? `<img src="${esc(thumbSrc)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line-strong);cursor:zoom-in;" onclick="openVideoZoom('${esc(ch.id)}','${esc(v.id)}','${esc(tInfo.kind)}')" />` : ''}
+          ${(d.origThumbExists || d.remadeThumbExists) ? `
+            <div>
+              <div class="field-lbl"><span>Pilih Thumbnail (Asli vs Remake)</span></div>
+              <div class="opt-grid">
+                ${d.origThumbExists ? `
+                  <button type="button" class="opt-card ${tInfo.kind === 'orig' ? 'on' : ''}" onclick="useThumbKind('${esc(ch.id)}','${esc(v.id)}','orig')">
+                    <img src="/media/${esc(v.origThumbPath)}?v=${cacheBust}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" alt="Original" />
+                    <div class="between" style="padding:5px 8px;">
+                      <strong style="font-size:11.5px;">Asli (Sumber)</strong>
+                      ${tInfo.kind === 'orig' ? `<span class="tag mail">Dipakai</span>` : `<span class="dim">Pilih</span>`}
+                    </div>
+                  </button>
+                ` : ''}
+                ${d.remadeThumbExists ? `
+                  <button type="button" class="opt-card ${tInfo.kind === 'remade' ? 'on' : ''}" onclick="useThumbKind('${esc(ch.id)}','${esc(v.id)}','remade')">
+                    <img src="/media/${esc(v.remadeThumbPath)}?v=${cacheBust}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" alt="Remake" />
+                    <div class="between" style="padding:5px 8px;">
+                      <strong style="font-size:11.5px;">Remake</strong>
+                      ${tInfo.kind === 'remade' ? `<span class="tag mail">Dipakai</span>` : `<span class="dim">Pilih</span>`}
+                    </div>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <div>
+            <div class="field-lbl"><span>Tahap Produksi</span><span>${d.finalSizeMB ? d.finalSizeMB + ' MB' : 'Belum mux'}</span></div>
+            <div class="row" style="gap:6px;">
+              ${PIPE_STEPS.map((s) => {
+                const on = !!v.status?.[s.key];
+                return `<button class="btn sm ${on ? 'accent' : ''}" onclick="toggleStatus('${esc(ch.id)}','${esc(v.id)}','${s.key}',${!on})">${on ? '✓ ' : ''}${s.label}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div style="background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;padding:9px 10px;display:flex;flex-direction:column;gap:7px;">
+            <div class="field-lbl" style="margin-bottom:0;">
+              <span>Jadwal Rilis (WIB)</span>
+              <button class="btn sm" onclick="copyEl('dv-sched-${esc(v.id)}','Jadwal')">Salin</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 134px auto;gap:6px;align-items:center;">
+              <input id="dv-sched-${esc(v.id)}" value="${esc(v.publish?.scheduledAt || '')}" placeholder="YYYY-MM-DD HH:MM" style="min-width:0;" />
+              <select id="dv-vis-${esc(v.id)}">
+                ${['Not Uploaded', 'Unlisted', 'Scheduled', 'Public', 'Removed'].map((o) => `<option value="${esc(o)}" ${v.publish?.visibility === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+              </select>
+              <button class="btn pri sm" onclick="saveDrawerSchedule('${esc(ch.id)}','${esc(v.id)}')">Simpan</button>
+            </div>
+          </div>
+
+          <div class="row" style="border-bottom:1px solid var(--line); padding-bottom:10px;">
+            <button class="btn sm ${tab === 'phase1' ? 'pri' : ''}" onclick="switchDrawerTab('phase1')">Fase Musik</button>
+            <button class="btn sm ${tab === 'phase2' ? 'pri' : ''}" onclick="switchDrawerTab('phase2')">Fase YPP</button>
+            <button class="btn sm ${tab === 'info' ? 'pri' : ''}" onclick="switchDrawerTab('info')">File & Catatan</button>
+          </div>
+
+          ${tab === 'phase1' ? phaseForm('phase1', p1) : tab === 'phase2' ? phaseForm('phase2', p2) : `
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="row">
+                <button class="btn sm" onclick="openVideoFolder('${esc(ch.id)}','${esc(v.id)}','final')">Buka Folder Video</button>
+                <button class="btn sm" onclick="openVideoFolder('${esc(ch.id)}','${esc(v.id)}','thumb')">Buka Folder Thumbnail</button>
+              </div>
+              <div class="dim" style="word-break:break-all;">Video: ${esc(v.finalPath || '-')}<br/>Thumb: ${esc(v.remadeThumbPath || '-')}</div>
+              <div><div class="field-lbl"><span>Catatan Video</span></div><textarea id="v-note-${esc(v.id)}" style="min-height:95px;">${esc(v.notes || '')}</textarea></div>
+              <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="saveVideoNotes('${esc(ch.id)}','${esc(v.id)}')">Simpan Catatan</button></div>
+            </div>
+          `}
+        `;
+      } else if (drawerState.kind === 'kit') {
+        const ch = state.channels.find((c) => c.id === drawerState.chId);
+        if (!ch) return closeDrawer();
+        const kit = ch.channelKit || {};
+        title.textContent = `Branding Kit — ${kit.displayName || ch.id}`;
+        body.innerHTML = `
+          <div><div class="field-lbl"><span>Nama Channel</span><button class="btn sm" onclick="copyEl('kit-name','Nama')">Salin</button></div><input id="kit-name" value="${esc(kit.displayName || '')}" style="width:100%;" /></div>
+          <div><div class="field-lbl"><span>Handle YouTube</span><button class="btn sm" onclick="copyEl('kit-handle','Handle')">Salin</button></div><input id="kit-handle" value="${esc(kit.handle || ch.youtubeHandle || '')}" style="width:100%;" /></div>
+          <div><div class="field-lbl"><span>Deskripsi Channel</span><button class="btn sm" onclick="copyEl('kit-desc','Deskripsi')">Salin</button></div><textarea id="kit-desc" style="min-height:110px;">${esc(kit.description || '')}</textarea></div>
+          <div><div class="field-lbl"><span>Hashtags</span><button class="btn sm" onclick="copyEl('kit-hash','Hashtags')">Salin</button></div><textarea id="kit-hash" style="min-height:58px;">${esc(kit.hashtags || '')}</textarea></div>
+          <div><div class="field-lbl"><span>Tags Channel</span><button class="btn sm" onclick="copyEl('kit-tags','Tags')">Salin</button></div><textarea id="kit-tags" style="min-height:58px;">${esc(kit.channelTags || '')}</textarea></div>
+          <div><div class="field-lbl"><span>Catatan Channel</span></div><textarea id="chNotes" style="min-height:70px;">${esc(ch.notes || '')}</textarea></div>
+          <div class="between">
+            <button class="btn sm" onclick="openFolder('exports/${esc(ch.id)}/branding')">Buka Folder Logo</button>
+            <button class="btn pri sm" onclick="saveChannelKit('${esc(ch.id)}')">Simpan Kit</button>
+          </div>
+        `;
+      } else if (drawerState.kind === 'stats') {
+        const ch = state.channels.find((c) => c.id === drawerState.chId);
+        if (!ch) return closeDrawer();
+        const m = ch.metrics || {};
+        const mode = drawerState.statsTab === 'batch' ? 'batch' : 'single';
+        title.textContent = mode === 'batch' ? 'Input Statistik Harian (Semua Channel)' : `Update Statistik — ${ch.channelKit?.displayName || ch.id}`;
+        body.innerHTML = `
+          <div class="row" style="border-bottom:1px solid var(--line); padding-bottom:10px;">
+            <button class="btn sm ${mode === 'single' ? 'pri' : ''}" onclick="switchStatsTab('single')">Channel Ini</button>
+            <button class="btn sm ${mode === 'batch' ? 'pri' : ''}" onclick="switchStatsTab('batch')">Semua Channel (Batch)</button>
+          </div>
+          ${mode === 'single' ? `
+            <div class="muted">Masukkan angka terbaru dari YT Studio hari ini (${getNowWIB().date}).</div>
+            <div><div class="field-lbl"><span>Jam Tayang</span></div><input id="st-hrs" type="number" step="0.1" value="${Number(m.watchHours || 0)}" style="width:100%;" /></div>
+            <div class="two-col">
+              <div><div class="field-lbl"><span>Total Views</span></div><input id="st-views" type="number" value="${Number(m.views || 0)}" style="width:100%;" /></div>
+              <div><div class="field-lbl"><span>Subscriber</span></div><input id="st-subs" type="number" value="${Number(m.subs || 0)}" style="width:100%;" /></div>
+            </div>
+            ${(ch.videos || []).length ? `
+              <div style="border-top:1px solid var(--line);padding-top:10px;">
+                <div class="field-lbl"><span>Views & Jam Per Video (Opsional)</span></div>
+                ${(ch.videos || []).map((v) => `
+                  <div style="display:grid;grid-template-columns:1fr 82px 76px;gap:6px;align-items:center;margin-bottom:6px;">
+                    <span class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${esc(v.id)}</strong> ${esc(v.titleLabel || v.world)}</span>
+                    <input id="sv-views-${esc(v.id)}" type="number" value="${Number(v.stats?.views || 0)}" placeholder="Views" style="padding:5px 7px;" />
+                    <input id="sv-hrs-${esc(v.id)}" type="number" step="0.1" value="${Number(v.stats?.watchHours || 0)}" placeholder="Jam" style="padding:5px 7px;" />
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+            <div><div class="field-lbl"><span>Catatan Singkat</span></div><input id="st-note" placeholder="Contoh: v1 naik dari Browse" style="width:100%;" /></div>
+            <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="saveChannelStats('${esc(ch.id)}')">Simpan Statistik</button></div>
+          ` : `
+            <div class="muted">Update semua channel sekaligus untuk tanggal ${getNowWIB().date}:</div>
+            <div class="batch-row dim" style="font-weight:600;"><span>Channel</span><span>Jam</span><span>Views</span><span>Subs</span></div>
+            ${(state.channels || []).map((c) => `
+              <div class="batch-row">
+                <div style="min-width:0;"><strong style="font-size:12px;">${esc(c.id)}</strong> <span class="dim" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.channelKit?.displayName || c.name)}</span></div>
+                <input id="bh-${esc(c.id)}" type="number" step="0.1" value="${Number(c.metrics?.watchHours || 0)}" style="padding:5px 7px;" />
+                <input id="bv-${esc(c.id)}" type="number" value="${Number(c.metrics?.views || 0)}" style="padding:5px 7px;" />
+                <input id="bs-${esc(c.id)}" type="number" value="${Number(c.metrics?.subs || 0)}" style="padding:5px 7px;" />
+              </div>
+            `).join('')}
+            <div><div class="field-lbl"><span>Catatan Update Batch</span></div><input id="b-note" placeholder="Update SS harian YT Studio" style="width:100%;" /></div>
+            <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="saveBatchStats()">Simpan Semua</button></div>
+          `}
+        `;
+      } else if (drawerState.kind === 'linkEmail') {
+        const ch = state.channels.find((c) => c.id === drawerState.chId);
+        if (!ch) return closeDrawer();
+        const accs = state.accounts || [];
+        title.textContent = `Tautkan Email — ${ch.channelKit?.displayName || ch.id}`;
+        body.innerHTML = `
+          <div class="muted">Pilih akun Gmail untuk ${esc(ch.id)} atau buat email baru langsung:</div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${accs.map((a) => {
+              const used = (state.channels || []).filter((x) => x.accountId === a.id).length + (a.extraChannels?.length || 0);
+              const isCur = ch.accountId === a.id;
+              return `
+                <div class="asset-row" style="${isCur ? 'border-color:var(--cyan);' : ''}">
+                  <div style="min-width:0;">
+                    <strong style="font-size:12.5px;">${esc(a.email)}</strong>
+                    <div class="dim">${esc(a.accountName || '-')} · ${used}/3 isi</div>
+                  </div>
+                  <div class="row">
+                    ${isCur
+                      ? `<button class="btn sm ghost" onclick="setChEmail('${esc(ch.id)}','')">Lepas</button>`
+                      : `<button class="btn sm accent" onclick="setChEmail('${esc(ch.id)}','${esc(a.id)}')">Pilih</button>`}
+                    <button class="btn sm" onclick="closeDrawer(); goPage('accounts', null, '${esc(a.id)}')">Isi</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div style="border-top:1px solid var(--line); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <strong style="font-size:12.5px;">Atau Tambah Email Baru & Langsung Kaitkan</strong>
+            <input id="ql-email" placeholder="emailbaru@gmail.com" />
+            <input id="ql-name" placeholder="Nama pemilik / alias" />
+            <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="quickCreateAndLink('${esc(ch.id)}')">Simpan & Kaitkan</button></div>
+          </div>
+        `;
+      } else if (drawerState.kind === 'addAcc') {
+        title.textContent = 'Tambah Email Baru';
+        body.innerHTML = `
+          <div><div class="field-lbl"><span>Alamat Email</span></div><input id="newAccEmail" placeholder="contoh@gmail.com" style="width:100%;" /></div>
+          <div class="two-col">
+            <div><div class="field-lbl"><span>Nama Pemilik / Alias</span></div><input id="newAccName" placeholder="Nama akun" style="width:100%;" /></div>
+            <div><div class="field-lbl"><span>Status</span></div><select id="newAccStatus" style="width:100%;">${ACC_STATUSES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></div>
+          </div>
+          <div><div class="field-lbl"><span>Catatan Ringkas</span></div><textarea id="newAccNotes" placeholder="Isi channel / recovery / keterangan..." style="min-height:80px;"></textarea></div>
+          <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="addAccount()">Simpan Email</button></div>
+        `;
+      } else if (drawerState.kind === 'editAcc') {
+        const acc = (state.accounts || []).find((a) => a.id === drawerState.accId);
+        if (!acc) return closeDrawer();
+        const curSt = inferAccStatus(acc, 0);
+        title.textContent = `Edit Email — ${acc.email}`;
+        body.innerHTML = `
+          <div class="two-col">
+            <div><div class="field-lbl"><span>Nama Pemilik</span></div><input id="acc-edit-name" value="${esc(acc.accountName || '')}" style="width:100%;" /></div>
+            <div><div class="field-lbl"><span>Status</span></div><select id="acc-edit-status" style="width:100%;">${ACC_STATUSES.map((s) => `<option value="${esc(s)}" ${curSt === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+          </div>
+          <div><div class="field-lbl"><span>Catatan Ringkas</span></div><textarea id="acc-edit-notes" style="min-height:95px;">${esc(acc.notes || '')}</textarea></div>
+          <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="saveAccountInfo('${esc(acc.id)}')">Simpan Perubahan</button></div>
+        `;
+      } else if (drawerState.kind === 'addAsset') {
+        const acc = (state.accounts || []).find((a) => a.id === drawerState.accId);
+        if (!acc) return closeDrawer();
+        const unassigned = (state.channels || []).filter((c) => !c.accountId);
+        title.textContent = `Tambah Isi — ${acc.email}`;
+        body.innerHTML = `
+          ${unassigned.length ? `
+            <div style="padding-bottom:12px; border-bottom:1px solid var(--line);">
+              <div class="field-lbl"><span>Tautkan Channel Proyek</span></div>
+              <div class="row">
+                <select id="acc-link-ch" style="flex:1;">
+                  <option value="">Pilih channel...</option>
+                  ${unassigned.map((u) => `<option value="${esc(u.id)}">${esc(u.id)} — ${esc(u.channelKit?.displayName || u.name)}</option>`).join('')}
+                </select>
+                <button class="btn pri sm" onclick="linkChannelToAccount('${esc(acc.id)}')">Tautkan</button>
+              </div>
+            </div>
+          ` : ''}
+          <div><div class="field-lbl"><span>Kategori Aset / Channel Lain</span></div>
+            <select id="ext-cat" style="width:100%;">${['YouTube', 'Shorts', 'AdSense', 'Drive/Docs', 'Lainnya'].map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join('')}</select>
+          </div>
+          <div><div class="field-lbl"><span>Nama / @handle / Layanan</span></div><input id="ext-name" placeholder="@namachannel atau layanan" style="width:100%;" /></div>
+          <div><div class="field-lbl"><span>Keterangan Singkat</span></div><input id="ext-note" placeholder="Opsional" style="width:100%;" /></div>
+          <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="addExtraItem('${esc(acc.id)}')">Tambahkan ke Email</button></div>
+        `;
+      } else if (drawerState.kind === 'addVideo') {
+        const ch = state.channels.find((c) => c.id === drawerState.chId);
+        if (!ch) return closeDrawer();
+        const nextNum = (ch.videos?.length || 0) + 1;
+        const worlds = [...new Set((ch.videos || []).map((v) => v.world).filter(Boolean))];
+        title.textContent = `Tambah Video v${nextNum} — ${ch.channelKit?.displayName || ch.id}`;
+        body.innerHTML = `
+          <div class="muted">Tambah slot video lanjutan untuk menampung stok musik baru dari channel referensi (bisa pakai render 3D yang sudah ada atau baru).</div>
+          <div class="two-col">
+            <div><div class="field-lbl"><span>ID Video</span></div><input id="nv-id" value="v${nextNum}" style="width:100%;" /></div>
+            <div><div class="field-lbl"><span>World 3D (Reuse / Baru)</span></div>
+              <input id="nv-world" list="nv-worlds" value="${esc(worlds[0] || '')}" placeholder="nama_world" style="width:100%;" />
+              <datalist id="nv-worlds">${worlds.map((w) => `<option value="${esc(w)}">`).join('')}</datalist>
+            </div>
+          </div>
+          <div><div class="field-lbl"><span>Label / Judul Kerja</span></div><input id="nv-label" value="v${nextNum} - Musik Baru" style="width:100%;" /></div>
+          <div><div class="field-lbl"><span>Jadwal Rilis (WIB, Opsional)</span></div><input id="nv-sched" placeholder="2026-12-18 18:30" style="width:100%;" /></div>
+          <div><div class="field-lbl"><span>Link Audio Sumber (YouTube)</span></div><input id="nv-src" placeholder="https://www.youtube.com/watch?v=..." style="width:100%;" /></div>
+          <div><div class="field-lbl"><span>Catatan Singkat</span></div><textarea id="nv-notes" placeholder="Catatan sumber musik & target..." style="min-height:70px;"></textarea></div>
+          <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="addChannelVideo('${esc(ch.id)}')">Simpan Slot Video</button></div>
+        `;
+      } else if (drawerState.kind === 'addChannel') {
+        const usedIds = new Set((state.channels || []).map((c) => c.id));
+        let nextCode = 'CH-G';
+        for (let i = 65; i <= 90; i++) {
+          const cand = `CH-${String.fromCharCode(i)}`;
+          if (!usedIds.has(cand)) { nextCode = cand; break; }
+        }
+        const accs = state.accounts || [];
+        title.textContent = 'Prepare Channel Baru';
+        body.innerHTML = `
+          <div class="muted">Buat slot channel baru untuk kloning genre atau eksperimen batch berikutnya.</div>
+          <div class="two-col">
+            <div><div class="field-lbl"><span>ID Channel</span></div><input id="nc-id" value="${esc(nextCode)}" style="width:100%;" /></div>
+            <div><div class="field-lbl"><span>Alibi Visual 3D</span></div>
+              <select id="nc-alibi" style="width:100%;">
+                ${['window', 'pomodoro', 'breathing', 'reading', 'zen_timer'].map((a) => `<option value="${a}">${a}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div><div class="field-lbl"><span>Nama Channel (Tampil)</span></div><input id="nc-display" placeholder="Contoh: Senandung Malam ID" style="width:100%;" /></div>
+          <div><div class="field-lbl"><span>Nama Internal / Genre</span></div><input id="nc-name" placeholder="Contoh: Channel G - Spotify 2026 Kloning" style="width:100%;" /></div>
+          <div class="two-col">
+            <div><div class="field-lbl"><span>@Handle</span></div><input id="nc-handle" placeholder="@HandleBaru" style="width:100%;" /></div>
+            <div><div class="field-lbl"><span>Kaitkan Email</span></div>
+              <select id="nc-acc" style="width:100%;">
+                <option value="">Belum ada email</option>
+                ${accs.map((a) => `<option value="${esc(a.id)}">${esc(a.email)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div><div class="field-lbl"><span>Catatan / Sumber Musik Target</span></div><textarea id="nc-notes" placeholder="Sumber audio referensi & konsep..." style="min-height:70px;"></textarea></div>
+          <div class="row" style="justify-content:flex-end;"><button class="btn pri sm" onclick="createChannel()">Buat Channel</button></div>
+        `;
+      } else if (drawerState.kind === 'ytConfig') {
+        title.textContent = 'YouTube Data API v3 (Gratis)';
+        body.innerHTML = `
+          <div class="asset-row">
+            <div>
+              <div style="font-weight:600;">Status Koneksi API</div>
+              <div class="dim">${ytConfig.configured ? `Tersambung (${esc(ytConfig.masked)}) · Disimpan lokal di portal/.yt_api_key` : 'Belum ada API Key tersimpan'}</div>
+            </div>
+            <span class="tag ${ytConfig.configured ? 'up' : 'warn'}">${ytConfig.configured ? 'Aktif' : 'Belum Set'}</span>
+          </div>
+
+          <div>
+            <div class="field-lbl"><span>Google YouTube Data API v3 Key</span></div>
+            <input id="yt-api-key-input" type="password" placeholder="AIzaSy..." style="width:100%;" />
+          </div>
+
+          <div class="between">
+            ${ytConfig.configured ? `<button class="btn sm ghost danger" onclick="clearYtConfig()">Hapus Key</button>` : `<span></span>`}
+            <div class="row">
+              <button class="btn sm" onclick="saveYtConfig()">Simpan Key</button>
+              <button class="btn pri sm" onclick="syncYouTube()" ${ytSyncing ? 'disabled' : ''}>${ytSyncing ? 'Menyinkron...' : 'Sync Semua Channel'}</button>
+            </div>
+          </div>
+
+          ${ytLastResults.length ? `
+            <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+              <strong style="font-size:12.5px;">Hasil Sync Terakhir</strong>
+              ${ytLastResults.map((r) => `
+                <div class="asset-row" style="padding:7px 10px;">
+                  <div><strong>${esc(r.id)}</strong> <span class="dim">${r.status === 'updated' ? `${Number(r.views || 0).toLocaleString('id-ID')} views · ${r.subs || 0} subs · ${r.matchedVideos || 0} video` : esc(r.reason || r.status)}</span></div>
+                  <span class="tag ${r.status === 'updated' ? 'up' : r.status === 'skipped' ? 'warn' : 'risk'}">${esc(r.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="yt-step-box">
+            <strong style="color:var(--ink);">Cara Ambil API Key Gratis (1x Setup · 10.000 unit/hari):</strong>
+            <ol>
+              <li>Buka <strong>console.cloud.google.com</strong> (login pakai 1 Gmail bebas, tidak perlu login ke semua email channel).</li>
+              <li>Buat project baru &rarr; menu <strong>APIs &amp; Services &rarr; Library</strong> &rarr; cari <strong>YouTube Data API v3</strong> &rarr; klik <strong>Enable</strong>.</li>
+              <li>Masuk <strong>Credentials &rarr; + Create Credentials &rarr; API Key</strong> &rarr; salin kuncinya (<code>AIza...</code>) lalu tempel di atas.</li>
+            </ol>
+            <div class="dim" style="margin-top:8px;">Catatan: API gratis otomatis menarik <strong>Views</strong>, <strong>Subscriber</strong>, dan <strong>Views Video Publik</strong> lewat <code>@handle</code> tanpa OAuth. <strong>Jam Tayang (Watch Hours)</strong> &amp; status <strong>Scheduled</strong> tetap privat di YT Studio (update lewat tombol <em>Update Jam Tayang Batch</em>).</div>
+          </div>
+        `;
+      }
+    }
+
+    function openDrawer(st) {
+      drawerState = st;
+      renderDrawerContent();
+      const d = document.getElementById('detailDrawer');
+      if (!d.open) d.showModal();
+    }
+    window.closeDrawer = () => {
+      drawerState = null;
+      const d = document.getElementById('detailDrawer');
+      if (d.open) d.close();
+    };
+    window.switchDrawerTab = (tab) => { if (drawerState) { drawerState.phaseTab = tab; renderDrawerContent(); } };
+
+    function render() {
+      if (!state) return;
+      renderSidebar();
+      const el = document.getElementById('appMain');
+      if (currentPage === 'overview') {
+        el.innerHTML = renderOverviewPage();
+        requestAnimationFrame(() => mountOverviewEChart());
+      } else {
+        if (ovEChart) { try { ovEChart.dispose(); } catch {} ovEChart = null; }
+        if (currentPage === 'accounts') el.innerHTML = renderAccountsPage();
+        else if (currentPage === 'schedule') el.innerHTML = renderSchedulePage();
+        else el.innerHTML = renderChannelsHome();
+      }
+      if (drawerState && document.getElementById('detailDrawer').open) renderDrawerContent();
+    }
+
+    async function loadYtConfig() {
+      try {
+        const r = await fetch('/api/youtube-config');
+        if (r.ok) ytConfig = await r.json();
+      } catch {}
+    }
+
+    async function loadState() {
+      currentPage = resolveInitialPage();
+      const [r] = await Promise.all([fetch('/api/state'), loadYtConfig()]);
+      state = await r.json();
+      cacheBust = Date.now();
+      render();
+    }
+
+    async function persistState(msg = 'Tersimpan') {
+      const r = await fetch('/api/state', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state) });
+      const res = await r.json();
+      if (!r.ok) return showToast(res.error || 'Gagal menyimpan', true);
+      state = res.state;
+      render();
+      showToast(msg);
+    }
+
+    window.selectChannel = (id) => { activeChannelId = id; render(); };
+    window.setChFilter = (f) => { channelFilter = f; renderSidebar(); };
+    window.setChQuery = (v) => { channelQuery = v; renderSidebar(); const i = document.getElementById('chSearch'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } };
+    window.setOverviewQuery = (v) => { overviewQuery = v; render(); const i = document.getElementById('ovSearch'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } };
+    window.setOverviewFilter = (f) => { overviewFilter = f; render(); };
+    window.setOverviewChartMetric = (m) => { overviewChartMetric = m; render(); };
+    window.setOverviewChartMode = (m) => { overviewChartMode = m; render(); };
+    window.addEventListener('resize', () => { if (ovEChart) ovEChart.resize(); });
+    window.setChartMetric = (m) => { chartMetric = m; render(); };
+    window.setChartRange = (r) => { chartRange = r; render(); };
+    window.toggleChartCompare = () => { chartCompareAll = !chartCompareAll; render(); };
+    window.selectAccount = (id) => { activeAccountId = id; render(); };
+    window.setAccountQuery = (v) => { accountQuery = v; render(); const i = document.getElementById('accSearch'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } };
+    window.setScheduleFilter = (id) => { scheduleFilter = id; render(); };
+    window.toggleQueueSchedule = (chId) => { const c = state.channels.find((x) => x.id === chId); if (c) { c._showQueueEdit = !c._showQueueEdit; render(); } };
+
+    window.openVideoDrawer = (chId, vidId) => openDrawer({ kind: 'video', chId, vidId });
+    window.openKitDrawer = (chId) => openDrawer({ kind: 'kit', chId });
+    window.openStatsDrawer = (chId, tab = 'single') => openDrawer({ kind: 'stats', chId: chId || state?.channels?.[0]?.id, statsTab: tab });
+    window.openYtConfigDrawer = () => openDrawer({ kind: 'ytConfig' });
+    window.switchStatsTab = (t) => { if (drawerState) { drawerState.statsTab = t; renderDrawerContent(); } };
+    window.openLinkEmailDrawer = (chId) => openDrawer({ kind: 'linkEmail', chId });
+    window.openAddVideoDrawer = (chId) => openDrawer({ kind: 'addVideo', chId });
+    window.openAddChannelDrawer = () => openDrawer({ kind: 'addChannel' });
+    window.openAddAccDrawer = () => openDrawer({ kind: 'addAcc' });
+    window.openEditAccDrawer = (accId) => openDrawer({ kind: 'editAcc', accId });
+    window.openAddAssetDrawer = (accId) => openDrawer({ kind: 'addAsset', accId });
+
+    window.saveYtConfig = async () => {
+      const apiKey = document.getElementById('yt-api-key-input')?.value?.trim() || '';
+      if (!apiKey) return showToast('Masukkan API Key dulu', true);
+      const r = await fetch('/api/youtube-config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey }) });
+      const res = await r.json();
+      if (!r.ok) return showToast(res.error || 'Gagal simpan API Key', true);
+      ytConfig = { configured: !!res.configured, masked: res.masked || '' };
+      render();
+      showToast('YouTube API Key disimpan');
+    };
+    window.clearYtConfig = async () => {
+      const r = await fetch('/api/youtube-config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey: '' }) });
+      if (r.ok) {
+        ytConfig = { configured: false, masked: '' };
+        ytLastResults = [];
+        render();
+        showToast('API Key dihapus');
+      }
+    };
+    window.syncYouTube = async (channelId = '') => {
+      if (!ytConfig.configured) { openYtConfigDrawer(); return showToast('Set YouTube API Key dulu', true); }
+      ytSyncing = true;
+      render();
+      try {
+        const r = await fetch('/api/youtube-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(channelId ? { channelId } : {}),
+        });
+        const res = await r.json();
+        if (!r.ok) {
+          showToast(res.error || 'Gagal sync YouTube', true);
+        } else {
+          state = res.state;
+          ytLastResults = res.results || [];
+          const okCnt = ytLastResults.filter((x) => x.status === 'updated').length;
+          const errCnt = ytLastResults.filter((x) => x.status === 'error').length;
+          showToast(`Sync selesai: ${okCnt} update${errCnt ? `, ${errCnt} error` : ''}`, errCnt > 0 && okCnt === 0);
+        }
+      } catch (e) {
+        showToast('Server portal tidak merespons', true);
+      } finally {
+        ytSyncing = false;
+        render();
+      }
+    };
+
+    window.copyText = async (txt, lbl = 'Teks') => { await navigator.clipboard.writeText(txt || ''); showToast(`${lbl} disalin`); };
+    window.copyEl = (id, lbl) => { const el = document.getElementById(id); if (el) copyText(el.value, lbl); };
+    window.copyPhaseField = async (chId, vidId, pId, field) => {
+      const map = { title: `m-${pId}-title-${vidId}`, description: `m-${pId}-desc-${vidId}`, chapters: `m-${pId}-chap-${vidId}`, tags: `m-${pId}-tags-${vidId}` };
+      const el = document.getElementById(map[field]);
+      if (el) copyText(el.value, field);
+    };
+
+    window.toggleStatus = async (chId, vidId, key, val) => {
+      state.channels.find((c) => c.id === chId).videos.find((x) => x.id === vidId).status[key] = val;
+      await persistState('Status diperbarui');
+    };
+    window.useThumbKind = async (chId, vidId, kind) => {
+      const v = state.channels.find((c) => c.id === chId)?.videos?.find((x) => x.id === vidId);
+      if (!v) return;
+      v.activeThumb = kind === 'orig' ? 'orig' : 'remade';
+      await persistState(v.activeThumb === 'orig' ? 'Pakai thumbnail asli' : 'Pakai thumbnail remake');
+    };
+    window.setActivePhase = async (chId, vidId, pId) => {
+      const v = state.channels.find((c) => c.id === chId).videos.find((x) => x.id === vidId);
+      v.activePhase = pId;
+      v.metadata = { ...(v.phases?.[pId] || {}) };
+      await persistState('Fase aktif diganti');
+    };
+    window.savePhaseMeta = async (chId, vidId, pId) => {
+      const v = state.channels.find((c) => c.id === chId).videos.find((x) => x.id === vidId);
+      v.phases = v.phases || { phase1: {}, phase2: {} };
+      v.phases[pId] = {
+        title: document.getElementById(`m-${pId}-title-${vidId}`).value,
+        description: document.getElementById(`m-${pId}-desc-${vidId}`).value,
+        chapters: document.getElementById(`m-${pId}-chap-${vidId}`).value,
+        tags: document.getElementById(`m-${pId}-tags-${vidId}`).value,
+      };
+      if ((v.activePhase || 'phase1') === pId) v.metadata = { ...v.phases[pId] };
+      await persistState('Metadata disimpan');
+    };
+    window.saveVideoNotes = async (chId, vidId) => {
+      state.channels.find((c) => c.id === chId).videos.find((x) => x.id === vidId).notes = document.getElementById(`v-note-${vidId}`).value;
+      await persistState('Catatan disimpan');
+    };
+    window.saveChannelKit = async (chId) => {
+      const ch = state.channels.find((c) => c.id === chId);
+      const h = document.getElementById('kit-handle').value.trim();
+      ch.channelKit = {
+        ...(ch.channelKit || {}),
+        displayName: document.getElementById('kit-name').value.trim(),
+        handle: h,
+        description: document.getElementById('kit-desc').value,
+        hashtags: document.getElementById('kit-hash').value.trim(),
+        channelTags: document.getElementById('kit-tags').value.trim(),
+      };
+      ch.youtubeHandle = h || ch.youtubeHandle;
+      ch.notes = document.getElementById('chNotes').value;
+      await persistState('Branding Kit disimpan');
+    };
+    window.saveChannelStats = async (chId) => {
+      const ch = state.channels.find((c) => c.id === chId);
+      const watchHours = Number(document.getElementById('st-hrs').value || 0);
+      const views = Number(document.getElementById('st-views').value || 0);
+      const subs = Number(document.getElementById('st-subs').value || 0);
+      const note = document.getElementById('st-note').value.trim() || 'Update manual';
+      const today = getNowWIB().date;
+      ch.metrics = { ...(ch.metrics || {}), watchHours, views, subs, lastUpdated: today };
+      (ch.videos || []).forEach((v) => {
+        const vv = document.getElementById(`sv-views-${v.id}`);
+        const vh = document.getElementById(`sv-hrs-${v.id}`);
+        if (vv || vh) v.stats = { ...(v.stats || {}), views: Number(vv?.value || 0), watchHours: Number(vh?.value || 0) };
+      });
+      state.dailyLogs = state.dailyLogs || [];
+      state.dailyLogs.push({ date: today, channelId: chId, watchHours, views, subs, note });
+      closeDrawer();
+      await persistState('Statistik diperbarui');
+    };
+    window.saveBatchStats = async () => {
+      const today = getNowWIB().date;
+      const note = document.getElementById('b-note').value.trim() || 'Batch update harian';
+      state.dailyLogs = state.dailyLogs || [];
+      let changed = 0;
+      (state.channels || []).forEach((c) => {
+        const hrs = Number(document.getElementById(`bh-${c.id}`)?.value || 0);
+        const views = Number(document.getElementById(`bv-${c.id}`)?.value || 0);
+        const subs = Number(document.getElementById(`bs-${c.id}`)?.value || 0);
+        const prev = c.metrics || {};
+        if (hrs !== Number(prev.watchHours || 0) || views !== Number(prev.views || 0) || subs !== Number(prev.subs || 0)) {
+          c.metrics = { ...prev, watchHours: hrs, views, subs, lastUpdated: today };
+          state.dailyLogs.push({ date: today, channelId: c.id, watchHours: hrs, views, subs, note });
+          changed++;
+        }
+      });
+      closeDrawer();
+      await persistState(changed ? `${changed} channel diperbarui` : 'Tidak ada perubahan');
+    };
+    window.setChEmail = async (chId, accId) => {
+      const ch = state.channels.find((c) => c.id === chId);
+      if (ch) ch.accountId = accId;
+      closeDrawer();
+      await persistState(accId ? 'Email ditautkan' : 'Email dilepas');
+    };
+    window.quickCreateAndLink = async (chId) => {
+      const email = document.getElementById('ql-email').value.trim();
+      if (!email) return showToast('Isi alamat email dulu', true);
+      const accountName = document.getElementById('ql-name').value.trim() || email.split('@')[0];
+      const id = `acc-${Date.now().toString(36)}`;
+      state.accounts = state.accounts || [];
+      state.accounts.push({ id, accountName, email, status: 'Aman', notes: '', extraChannels: [] });
+      const ch = state.channels.find((c) => c.id === chId);
+      if (ch) ch.accountId = id;
+      closeDrawer();
+      await persistState(`Email dibuat & ditautkan ke ${chId}`);
+    };
+    window.addChannelVideo = async (chId) => {
+      const ch = state.channels.find((c) => c.id === chId);
+      if (!ch) return;
+      const vidId = document.getElementById('nv-id').value.trim() || `v${(ch.videos?.length || 0) + 1}`;
+      const world = document.getElementById('nv-world').value.trim() || (ch.videos?.[0]?.world || 'meadow_wind');
+      const titleLabel = document.getElementById('nv-label').value.trim() || `${vidId} - ${world}`;
+      const scheduledAt = document.getElementById('nv-sched')?.value.trim() || '';
+      const sourceAudioUrl = document.getElementById('nv-src').value.trim();
+      const notes = document.getElementById('nv-notes').value.trim();
+      ch.videos = ch.videos || [];
+      ch.videos.push({
+        id: vidId,
+        world,
+        titleLabel,
+        rawPath: `exports/${chId}/raw/${vidId}_${world}.mp4`,
+        finalPath: `exports/${chId}/final/${vidId}_${world}_FINAL.mp4`,
+        sourceAudioUrl,
+        origThumbPath: `exports/${chId}/thumbs/orig_${vidId}.jpg`,
+        remadeThumbPath: `exports/${chId}/thumbs/remade_${vidId}.jpg`,
+        status: { rendered: false, audioDownloaded: false, muxed: false, thumbRemade: false, uploaded: false },
+        activePhase: 'phase1',
+        phases: { phase1: { title: '', description: '', chapters: '', tags: '' }, phase2: { title: '', description: '', chapters: '', tags: '' } },
+        metadata: { title: '', description: '', chapters: '', tags: '' },
+        notes,
+        publish: { scheduledAt, gapDays: 0, visibility: 'Not Uploaded', claimStatus: 'Menunggu musik baru' },
+        stats: { views: 0, watchHours: 0, comments: 0 },
+      });
+      closeDrawer();
+      await persistState(`${vidId} ditambahkan ke ${chId}`);
+    };
+    window.createChannel = async () => {
+      const id = document.getElementById('nc-id').value.trim().toUpperCase();
+      if (!id) return showToast('Isi ID Channel dulu', true);
+      if ((state.channels || []).some((c) => c.id === id)) return showToast(`${id} sudah ada`, true);
+      const displayName = document.getElementById('nc-display').value.trim() || id;
+      const name = document.getElementById('nc-name').value.trim() || `${id} - ${displayName}`;
+      const handle = document.getElementById('nc-handle').value.trim();
+      const alibi = document.getElementById('nc-alibi').value || 'window';
+      const accountId = document.getElementById('nc-acc').value || '';
+      const notes = document.getElementById('nc-notes').value.trim();
+      state.channels = state.channels || [];
+      state.channels.push({
+        id,
+        name,
+        youtubeHandle: handle,
+        accountId,
+        alibi,
+        notes,
+        channelKit: { displayName, handle, profilePath: `exports/${id}/branding/profile.png`, brandingFolder: `exports/${id}/branding`, description: '', hashtags: '', channelTags: '' },
+        metrics: { subs: 0, views: 0, watchHours: 0, targetHours: 4000, targetSubs: 1000, lastUpdated: getNowWIB().date },
+        videos: [],
+      });
+      activeChannelId = id;
+      currentPage = 'channels';
+      closeDrawer();
+      await persistState(`Channel ${id} dibuat`);
+    };
+    window.downloadBackup = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `living-worlds-backup-${getNowWIB().date}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('Backup JSON diunduh');
+    };
+    window.saveScheduleItem = async (chId, vidId) => {
+      const v = state.channels.find((c) => c.id === chId).videos.find((x) => x.id === vidId);
+      const key = `${chId}-${vidId}`;
+      v.publish = {
+        ...(v.publish || {}),
+        scheduledAt: document.getElementById(`sch-at-${key}`).value.trim(),
+        visibility: document.getElementById(`sch-vis-${key}`).value,
+        claimStatus: document.getElementById(`sch-claim-${key}`).value.trim(),
+      };
+      if (v.publish.visibility !== 'Not Uploaded') v.status.uploaded = true;
+      await persistState('Jadwal disimpan');
+    };
+    window.saveDrawerSchedule = async (chId, vidId) => {
+      const ch = state.channels.find((c) => c.id === chId);
+      const v = ch?.videos?.find((x) => x.id === vidId);
+      if (!v) return;
+      v.status = v.status || {};
+      v.publish = {
+        ...(v.publish || {}),
+        scheduledAt: document.getElementById(`dv-sched-${vidId}`).value.trim(),
+        visibility: document.getElementById(`dv-vis-${vidId}`).value,
+      };
+      if (v.publish.visibility !== 'Not Uploaded') v.status.uploaded = true;
+      else v.status.uploaded = false;
+      await persistState('Jadwal rilis disimpan');
+    };
+    window.addAccount = async () => {
+      const email = document.getElementById('newAccEmail').value.trim();
+      if (!email) return showToast('Isi alamat email dulu', true);
+      const accountName = document.getElementById('newAccName').value.trim() || email.split('@')[0];
+      const status = document.getElementById('newAccStatus').value;
+      const notes = document.getElementById('newAccNotes').value.trim();
+      const id = `acc-${Date.now().toString(36)}`;
+      state.accounts = state.accounts || [];
+      state.accounts.push({ id, accountName, email, status, notes, extraChannels: [] });
+      activeAccountId = id;
+      closeDrawer();
+      await persistState('Email ditambahkan');
+    };
+    window.saveAccountInfo = async (accId) => {
+      const acc = (state.accounts || []).find((a) => a.id === accId);
+      if (!acc) return;
+      acc.accountName = document.getElementById('acc-edit-name').value.trim() || acc.accountName;
+      acc.status = document.getElementById('acc-edit-status').value;
+      acc.notes = document.getElementById('acc-edit-notes').value;
+      closeDrawer();
+      await persistState('Info email disimpan');
+    };
+    window.deleteAccount = async (accId) => {
+      const acc = (state.accounts || []).find((a) => a.id === accId);
+      if (!acc || !confirm(`Hapus catatan email ${acc.email} dari daftar?`)) return;
+      (state.channels || []).forEach((c) => { if (c.accountId === accId) c.accountId = ''; });
+      state.accounts = (state.accounts || []).filter((a) => a.id !== accId);
+      if (activeAccountId === accId) activeAccountId = null;
+      await persistState('Email dihapus');
+    };
+    window.linkChannelToAccount = async (accId) => {
+      const chId = document.getElementById('acc-link-ch')?.value;
+      if (!chId) return showToast('Pilih channel dulu', true);
+      const ch = state.channels.find((c) => c.id === chId);
+      if (ch) ch.accountId = accId;
+      closeDrawer();
+      await persistState(`${chId} ditautkan`);
+    };
+    window.unlinkChannelAccount = async (chId) => {
+      const ch = state.channels.find((c) => c.id === chId);
+      if (ch) ch.accountId = '';
+      await persistState(`${chId} dilepas`);
+    };
+    window.addExtraItem = async (accId) => {
+      const acc = (state.accounts || []).find((a) => a.id === accId);
+      const category = document.getElementById('ext-cat').value;
+      const name = document.getElementById('ext-name').value.trim();
+      const note = document.getElementById('ext-note').value.trim();
+      if (!acc || !name) return showToast('Isi nama atau @handle dulu', true);
+      acc.extraChannels = acc.extraChannels || [];
+      acc.extraChannels.push({ category, name, handle: name.startsWith('@') ? name : '', note });
+      closeDrawer();
+      await persistState('Isi email ditambahkan');
+    };
+    window.removeExtraItem = async (accId, idx) => {
+      const acc = (state.accounts || []).find((a) => a.id === accId);
+      if (!acc || !Array.isArray(acc.extraChannels)) return;
+      acc.extraChannels.splice(idx, 1);
+      await persistState('Item dihapus');
+    };
+
+    window.openGlobalModal = () => {
+      document.getElementById('globalNotesInput').value = state?.globalNotes || '';
+      document.getElementById('globalModal').showModal();
+    };
+    window.saveGlobalNotes = async () => {
+      state.globalNotes = document.getElementById('globalNotesInput').value;
+      document.getElementById('globalModal').close();
+      await persistState('Catatan disimpan');
+    };
+    window.openFolder = async (folder, selectFile = '') => {
+      const r = await fetch('/api/open-folder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ folder, selectFile }) });
+      const res = await r.json();
+      if (!r.ok) showToast(res.error || 'Gagal buka folder', true);
+    };
+    window.openVideoFolder = (chId, vidId, kind) => {
+      const v = state?.channels?.find((c) => c.id === chId)?.videos?.find((x) => x.id === vidId);
+      if (!v) return;
+      const tInfo = getActiveThumb(v);
+      const target = kind === 'final' ? (v.finalPath || '') : (tInfo.path || v.remadeThumbPath || v.origThumbPath || '');
+      const fallback = kind === 'final' ? `exports/${chId}/final` : `exports/${chId}/thumbs`;
+      openFolder((target || fallback).split('/').slice(0, -1).join('/'), target);
+    };
+    function applyLightboxIndex(i) {
+      const item = lbItems[i] || lbItems[0];
+      if (!item) return;
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      [0, 1, 2].forEach((idx) => {
+        const b = document.getElementById(`lbBtn${idx}`);
+        if (!lbItems[idx]) b.style.display = 'none';
+        else { b.style.display = 'inline-flex'; b.textContent = lbItems[idx].btn; b.className = idx === i ? 'btn pri sm' : 'btn sm'; }
+      });
+    }
+    window.switchLightbox = (i) => applyLightboxIndex(i);
+    window.openKitZoom = (chId) => {
+      const p = state?.channels?.find((c) => c.id === chId)?.channelKit?.profilePath;
+      if (!p) return;
+      lbItems = [{ src: `/media/${p}?v=${cacheBust}`, title: `${chId} Profile`, btn: 'Profile' }];
+      document.getElementById('lightboxSwitch').style.display = 'none';
+      applyLightboxIndex(0);
+      document.getElementById('lightboxDialog').showModal();
+    };
+    window.openVideoZoom = (chId, vidId, startKind = 'remade') => {
+      const v = state?.channels?.find((c) => c.id === chId)?.videos?.find((x) => x.id === vidId);
+      if (!v) return;
+      const d = v.disk || {};
+      lbItems = [];
+      if (WORLD_PREVIEW[v.world]) lbItems.push({ kind: 'world', btn: '3D World', src: `${WORLD_PREVIEW[v.world]}?v=${cacheBust}`, title: `${v.titleLabel} · 3D` });
+      if (d.origThumbExists) lbItems.push({ kind: 'orig', btn: 'Original', src: `/media/${v.origThumbPath}?v=${cacheBust}`, title: `${v.titleLabel} · Original` });
+      if (d.remadeThumbExists) lbItems.push({ kind: 'remade', btn: 'Remake', src: `/media/${v.remadeThumbPath}?v=${cacheBust}`, title: `${v.titleLabel} · Remake` });
+      if (!lbItems.length) return;
+      document.getElementById('lightboxSwitch').style.display = lbItems.length > 1 ? 'flex' : 'none';
+      applyLightboxIndex(Math.max(0, lbItems.findIndex((x) => x.kind === startKind)));
+      document.getElementById('lightboxDialog').showModal();
+    };
+
+    const drawerEl = document.getElementById('detailDrawer');
+    drawerEl.addEventListener('click', (e) => { if (e.target === drawerEl) closeDrawer(); });
+    const lbEl = document.getElementById('lightboxDialog');
+    document.getElementById('closeLightbox').onclick = () => lbEl.close();
+    lbEl.addEventListener('click', (e) => { if (e.target === lbEl) lbEl.close(); });
+
+    loadState();
+  </script>
+</body>
+</html>

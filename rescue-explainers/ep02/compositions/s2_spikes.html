@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 30px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 64px; }
+    .box { padding: 38px 42px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); }
+    .legend { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--font-mono); font-size: 20px; color: var(--muted); }
+    .sub { font-size: 28px; color: var(--muted); max-width: 1180px; line-height: 1.45; }
+  </style>
+  <div id="root" data-composition-id="s2_spikes" data-start="0" data-duration="16.13" data-width="1920" data-height="1080">
+    <div id="e2-s2-k" class="kicker">02 · THE THREAT SCANNER</div>
+    <h2 id="e2-s2-t" class="title">Sudden acoustic spikes hijack your attention.</h2>
+    <div id="e2-s2-box" class="box">
+      <svg viewBox="0 0 1380 260" width="1380" height="260">
+        <line x1="20" y1="200" x2="1360" y2="200" stroke="var(--muted)" stroke-opacity="0.32" stroke-width="2" />
+        <path id="e2-s2-line" d="M 20 192 L 245 192 L 270 30 L 295 192 L 660 192 L 690 22 L 720 192 L 1030 192 L 1058 46 L 1086 192 L 1360 192" fill="none" stroke="var(--cool)" stroke-width="5" stroke-linejoin="round" />
+        <circle id="sp-1" cx="270" cy="30" r="12" fill="var(--accent)" opacity="0" />
+        <circle id="sp-2" cx="690" cy="22" r="12" fill="var(--accent)" opacity="0" />
+        <circle id="sp-3" cx="1058" cy="46" r="12" fill="var(--accent)" opacity="0" />
+        <text x="212" y="242" fill="#f4efe6" font-family="monospace" font-size="21">DOOR CLOSING</text>
+        <text x="640" y="242" fill="#f4efe6" font-family="monospace" font-size="21">CAR HORN</text>
+        <text x="1002" y="242" fill="#f4efe6" font-family="monospace" font-size="21">PHONE BUZZ</text>
+      </svg>
+      <div class="legend">
+        <span>BASELINE: SILENCE (HIGH CONTRAST)</span>
+        <span style="color: var(--accent);">EACH SPIKE TRIGGERS INVOLUNTARY ORIENTING REFLEX</span>
+      </div>
+    </div>
+    <p id="e2-s2-s" class="sub">Even if you ignore the noise consciously, part of your focus jumps to check whether the sound matters.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e2-s2-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e2-s2-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5)
+      .fromTo("#e2-s2-box", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 1.2)
+      .fromTo("#e2-s2-line", { strokeDasharray: 2400, strokeDashoffset: 2400 }, { strokeDashoffset: 0, duration: 4.516, ease: "power2.out" }, 1.8)
+      .to("#sp-1", { opacity: 1, duration: 0.25 }, 3.871)
+      .to("#sp-2", { opacity: 1, duration: 0.25 }, 4.839)
+      .to("#sp-3", { opacity: 1, duration: 0.25 }, 5.807)
+      .fromTo("#e2-s2-s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 8.388)
+      .to("#root", { opacity: 0, duration: 0.55 }, 15.48);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2_spikes"] = tl;
+  </script>
+</template>

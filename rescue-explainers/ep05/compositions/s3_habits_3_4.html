@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 34px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .cards { display: flex; gap: 36px; }
+    .card { flex: 1; padding: 46px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 18px; }
+    .num { font-family: var(--font-mono); font-size: 22px; color: var(--accent); }
+    .card h2 { font-family: var(--font-display); font-size: 46px; font-weight: 400; }
+    .card p { font-size: 28px; color: var(--muted); line-height: 1.48; }
+  </style>
+  <div id="root" data-composition-id="s3_habits_3_4" data-start="0" data-duration="19.52" data-width="1920" data-height="1080">
+    <div id="e5-s3-k" class="kicker">HABITS 03 &amp; 04 · ATTENTION BOUNDARIES</div>
+    <div class="cards">
+      <div id="e5-h3" class="card">
+        <div class="num">03 / AUDIO BOUNDARY</div>
+        <h2>Put on steady ambient sound</h2>
+        <p>Headphones with calm rain tell your brain it is time for one focused work block.</p>
+      </div>
+      <div id="e5-h4" class="card" style="border-color: rgba(227, 181, 116, 0.35);">
+        <div class="num" style="color: var(--cool);">04 / SHRINK THE FINISH LINE</div>
+        <h2>Commit to one 25m block</h2>
+        <p>Stop trying to finish everything today — momentum usually kicks in after minute ten.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e5-s3-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e5-h3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 1.562)
+      .fromTo("#e5-h4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 8.589)
+      .to("#root", { opacity: 0, duration: 0.55 }, 18.87);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s3_habits_3_4"] = tl;
+  </script>
+</template>

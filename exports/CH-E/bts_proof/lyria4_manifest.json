@@ -1,0 +1,40 @@
+{
+  "createdAt": "2026-12-28",
+  "channel": "CH-E (@TerapiAlamFokus)",
+  "model": "models/lyria-4 (Gemini API v1beta)",
+  "estimatedCostUSD": 0.30,
+  "note": "3 original instrumental tracks generated for V1-V3 transition episodes (SynthID watermarked). Always layer with natural ambience/foley and spoken voiceover; never upload raw.",
+  "tracks": [
+    {
+      "episode": "V1 (BTS Anchor)",
+      "title": "Studio Calm",
+      "file": "exports/CH-E/transition_v2/audio_lyria/v1_bts_bed_lyria4.mp3",
+      "sizeMB": 4.12,
+      "durationSec": 179.59,
+      "silentIntroFixed": false,
+      "prompt": "Create a 3-minute warm minimalist ambient acoustic background music track for a calm behind-the-scenes creative studio video. Soft nylon guitar plucks, gentle electric piano chords, subtle warm analog pad, 72 BPM, peaceful reflective mood, spacious mix suitable under spoken voiceover, instrumental only, no vocals, no drums."
+    },
+    {
+      "episode": "V2 (Pengalaman 3D #1)",
+      "title": "Danau Kenangan",
+      "rawFile": "exports/CH-E/transition_v2/audio_lyria/v2_nostalgia_senja_lyria4.mp3",
+      "cleanFile": "exports/CH-E/transition_v2/audio_lyria/v2_nostalgia_senja_clean.mp3",
+      "sizeMB": 5.51,
+      "durationSec": 239.47,
+      "silentIntroFixed": true,
+      "trimmedStartSec": 0.75,
+      "prompt": "Create a 4-minute deeply soothing nostalgic 1980s Indonesian ballad inspired soft instrumental track. Warm acoustic guitar fingerpicking, mellow Rhodes electric piano, tender airy strings swell, slow 68 BPM, golden hour peaceful lake atmosphere, emotional yet calming, clean warm analog tone, instrumental only, no vocals, no sharp percussion, no drums."
+    },
+    {
+      "episode": "V3 (Pengalaman 3D #2)",
+      "title": "Misty Window",
+      "rawFile": "exports/CH-E/transition_v2/audio_lyria/v3_hujan_fokus_lyria4.mp3",
+      "cleanFile": "exports/CH-E/transition_v2/audio_lyria/v3_hujan_fokus_clean.mp3",
+      "sizeMB": 5.46,
+      "durationSec": 237.45,
+      "silentIntroFixed": true,
+      "trimmedStartSec": 0.99,
+      "prompt": "Create a 4-minute original atmospheric instrumental soundscape in D major pentatonic for quiet evening reading beside a misty window. Blend delicate wooden harp harmonics, warm muted upright piano chords, airy bamboo flute swells, and subtle soft analog synth drones at 66 BPM, organic spacious studio mix, gentle relaxing cadence, instrumental only, no vocals, no percussion."
+    }
+  ]
+}

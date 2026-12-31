@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 32px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 64px; }
+    .panel { padding: 38px 42px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 22px; }
+    .scale-bar { height: 84px; border-radius: 14px; background: linear-gradient(90deg, #7cc6e8 0%, #f4efe6 46%, #eb9448 100%); position: relative; overflow: hidden; }
+    .marker { position: absolute; top: -6px; bottom: -6px; width: 10px; border-radius: 6px; background: #ffffff; box-shadow: 0 0 22px #ffffff; left: 96px; }
+    .labels { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 24px; }
+    .sub { font-size: 28px; color: var(--muted); max-width: 1140px; }
+  </style>
+  <div id="root" data-composition-id="s2_kelvin" data-start="0" data-duration="24.84" data-width="1920" data-height="1080">
+    <div id="e4-s2-k" class="kicker">02 · COLOR TEMPERATURE CUES</div>
+    <h2 id="e4-s2-t" class="title">6500K signals noon. 2400K signals rest.</h2>
+    <div class="panel">
+      <div id="e4-s2-bar" class="scale-bar"><div id="k-marker" class="marker"></div></div>
+      <div class="labels">
+        <span style="color: var(--cool);">6500K · COOL SCREEN ALERTNESS</span>
+        <span style="color: var(--accent);">2000–3000K · WARM AMBER LANDING</span>
+      </div>
+    </div>
+    <p id="e4-s2-s" class="sub">Warm amber tones signal your nervous system that urgent daytime work has ended.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e4-s2-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e4-s2-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5)
+      .fromTo("#e4-s2-bar", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 1.2, ease: "power3.out" }, 3.478)
+      .fromTo("#k-marker", { x: 0 }, { x: 1180, duration: 2.2, ease: "power2.inOut" }, 9.439)
+      .fromTo("#e4-s2-s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 12.42)
+      .to("#root", { opacity: 0, duration: 0.55 }, 24.19);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2_kelvin"] = tl;
+  </script>
+</template>

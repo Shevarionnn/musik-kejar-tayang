@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js 60m YPP-Safe Visuals</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #05070b;
+      color: #f3f5f8;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    canvas#webgl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 52%, rgba(4, 6, 10, 0.58) 100%);
+    }
+    .hud-layer { position: absolute; inset: 0; pointer-events: none; }
+    .glass {
+      background: rgba(10, 14, 22, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    }
+    .mono { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* Corner HUDs — Center 100% clean! */
+    .corner-tl { position: absolute; top: 44px; left: 52px; padding: 20px 24px; border-radius: 18px; }
+    .corner-tr { position: absolute; top: 44px; right: 52px; padding: 20px 24px; border-radius: 18px; }
+    .corner-bl { position: absolute; bottom: 88px; left: 52px; padding: 20px 26px; border-radius: 18px; max-width: 640px; }
+
+    .timer-lg { font-size: 54px; font-weight: 700; line-height: 1; margin-top: 10px; color: #fff; }
+    .sub-row { margin-top: 8px; font-size: 13px; color: rgba(243, 245, 248, 0.68); display: flex; gap: 16px; }
+
+    /* Compact breathing ring in corner */
+    .breath-row { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+    .breath-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 2.5px solid rgba(94, 234, 212, 0.8);
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.28), transparent 72%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; color: #ccfbf1;
+    }
+
+    /* Compact quote strip in bottom-left */
+    .quote-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px; line-height: 1.42; color: #f8fafc;
+      margin: 12px 0 10px;
+    }
+
+    /* Thin bottom progress bar */
+    .bottom-bar {
+      position: absolute; bottom: 32px; left: 52px; right: 52px;
+      padding: 12px 20px; border-radius: 14px;
+    }
+    .bottom-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; color: rgba(243, 245, 248, 0.72); margin-bottom: 7px;
+    }
+    .track { width: 100%; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl" width="1920" height="1080"></canvas>
+    <div class="vignette"></div>
+    <div id="hud" class="hud-layer"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from '../V01-ocean/node_modules/three/build/three.module.js';
+
+    const canvas = document.getElementById('webgl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(1920, 1080, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    let scene, camera;
+    const hud = document.getElementById('hud');
+
+    function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+    function fmtMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${pad(s / 60)}:${pad(s % 60)}`;
+    }
+
+    function buildScene(mode, t) {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(48, 1920 / 1080, 0.1, 400);
+      const norm = Math.max(0, Math.min(1, t / 3600));
+
+      if (mode === 'pomodoro') {
+        // 3D Sunset-to-Twilight Ocean + Glowing Sun + Volumetric Shader Plane
+        scene.fog = new THREE.FogExp2(0x131828, 0.012);
+        scene.background = new THREE.Color(0x0b1020);
+        camera.position.set(0, 3.2, 16);
+        camera.lookAt(0, 1.2, -30);
+
+        // Sky dome gradient shader
+        const skyGeo = new THREE.PlaneGeometry(240, 110);
+        const skyMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTop: { value: new THREE.Color(0x090d1a) },
+            uMid: { value: new THREE.Color(0x281e3e) },
+            uBot: { value: new THREE.Color(0xd97706) },
+          },
+          vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+          fragmentShader: `
+            uniform vec3 uTop, uMid, uBot; varying vec2 vUv;
+            void main(){
+              vec3 c = mix(uBot, uMid, smoothstep(0.0, 0.35, vUv.y));
+              c = mix(c, uTop, smoothstep(0.32, 0.9, vUv.y));
+              gl_FragColor = vec4(c, 1.0);
+            }
+          `,
+          depthWrite: false
+        });
+        const sky = new THREE.Mesh(skyGeo, skyMat);
+        sky.position.set(0, 26, -90);
+        scene.add(sky);
+
+        // Glowing Horizon Sun
+        const sun = new THREE.Mesh(
+          new THREE.CircleGeometry(7.5, 48),
+          new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+        );
+        sun.position.set(0, 6.5 - norm * 2.5, -75);
+        scene.add(sun);
+
+        // Displaced 3D Ocean Wave Mesh
+        const oceanGeo = new THREE.PlaneGeometry(160, 130, 120, 100);
+        oceanGeo.rotateX(-Math.PI / 2);
+        const pos = oceanGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), z = pos.getZ(i);
+          const y = Math.sin(x * 0.18 + t * 0.6) * 0.45 + Math.cos(z * 0.24 + t * 0.45) * 0.38;
+          pos.setY(i, y);
+        }
+        oceanGeo.computeVertexNormals();
+        const oceanMat = new THREE.MeshStandardMaterial({
+          color: 0x0f1f38,
+          roughness: 0.18,
+          metalness: 0.85,
+        });
+        const ocean = new THREE.Mesh(oceanGeo, oceanMat);
+        ocean.position.set(0, 0, -40);
+        scene.add(ocean);
+
+        const sunLight = new THREE.DirectionalLight(0xf59e0b, 3.2);
+        sunLight.position.set(0, 12, -60);
+        scene.add(sunLight);
+        scene.add(new THREE.AmbientLight(0x334155, 1.4));
+      }
+
+      if (mode === 'breathing') {
+        // 3D Bioluminescent Aurora Wave Ribbons + Starfield
+        scene.background = new THREE.Color(0x040911);
+        scene.fog = new THREE.FogExp2(0x040911, 0.018);
+        camera.position.set(0, 2.5, 18);
+        camera.lookAt(0, 1.5, -10);
+
+        // 3D Ribbon Terrain
+        for (let r = 0; r < 3; r++) {
+          const geo = new THREE.PlaneGeometry(75, 28, 90, 28);
+          geo.rotateX(-Math.PI / 2.6);
+          const pos = geo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i), z = pos.getZ(i);
+            const y = Math.sin(x * 0.14 + t * 0.35 + r * 1.4) * 2.2 + Math.cos(z * 0.22 + t * 0.25) * 1.1;
+            pos.setY(i, y);
+          }
+          geo.computeVertexNormals();
+          const mat = new THREE.MeshStandardMaterial({
+            color: r === 0 ? 0x0d9488 : (r === 1 ? 0x0284c7 : 0x14b8a6),
+            emissive: r === 1 ? 0x0369a1 : 0x0f766e,
+            emissiveIntensity: 0.55,
+            wireframe: r === 2,
+            transparent: true,
+            opacity: r === 2 ? 0.25 : 0.72,
+            roughness: 0.3,
+            metalness: 0.5,
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(0, -1 + r * 1.6, -18 - r * 7);
+          scene.add(mesh);
+        }
+
+        // Floating 3D Luminous Orbs
+        const orbGeo = new THREE.SphereGeometry(0.18, 16, 16);
+        const orbMat = new THREE.MeshBasicMaterial({ color: 0x99f6e4 });
+        for (let i = 0; i < 45; i++) {
+          const m = new THREE.Mesh(orbGeo, orbMat);
+          m.position.set(
+            Math.sin(i * 1.7 + t * 0.12) * 22,
+            Math.cos(i * 2.3 + t * 0.18) * 7 + 2,
+            -8 - (i % 10) * 3.5
+          );
+          const s = 0.4 + (i % 4) * 0.35;
+          m.scale.setScalar(s);
+          scene.add(m);
+        }
+        scene.add(new THREE.PointLight(0x5eead4, 60, 50));
+        scene.add(new THREE.AmbientLight(0x0f172a, 1.5));
+      }
+
+      if (mode === 'window') {
+        // 3D Rainy Neon City Avenue with Wet Reflective Road
+        scene.background = new THREE.Color(0x050811);
+        scene.fog = new THREE.FogExp2(0x070d1a, 0.028);
+        camera.position.set(0, 2.4, 15);
+        camera.lookAt(0, 2.2, -30);
+
+        const road = new THREE.Mesh(
+          new THREE.PlaneGeometry(40, 120),
+          new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.14, metalness: 0.88 })
+        );
+        road.rotation.x = -Math.PI / 2;
+        road.position.z = -35;
+        scene.add(road);
+
+        // 3D City Buildings with Glowing Neon Windows
+        const bMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6, metalness: 0.3 });
+        for (let z = -5; z > -85; z -= 9) {
+          for (const side of [-1, 1]) {
+            const h = 10 + ((Math.abs(z) * 7) % 16);
+            const b = new THREE.Mesh(new THREE.BoxGeometry(5.5, h, 6.5), bMat);
+            b.position.set(side * 9.5, h / 2, z);
+            scene.add(b);
+
+            const neonColor = (Math.abs(z) % 18 === 0) ? 0x38bdf8 : 0xf59e0b;
+            const strip = new THREE.Mesh(
+              new THREE.BoxGeometry(0.18, h * 0.65, 0.25),
+              new THREE.MeshBasicMaterial({ color: neonColor })
+            );
+            strip.position.set(side * 6.65, h * 0.45, z);
+            scene.add(strip);
+
+            const pl = new THREE.PointLight(neonColor, 18, 22);
+            pl.position.set(side * 5.8, 4.2, z);
+            scene.add(pl);
+          }
+        }
+
+        // 3D Rain Streaks
+        const rainGeo = new THREE.BufferGeometry();
+        const pts = [];
+        for (let i = 0; i < 650; i++) {
+          const rx = ((i * 37) % 36) - 18;
+          const ry = ((i * 19 + t * 18) % 18);
+          const rz = -((i * 13) % 70) + 10;
+          pts.push(rx, ry, rz, rx - 0.08, ry - 0.65, rz);
+        }
+        rainGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+        const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.38 }));
+        scene.add(rain);
+        scene.add(new THREE.AmbientLight(0x1e293b, 1.2));
+      }
+
+      if (mode === 'reading') {
+        // 3D Serene Mountain & Mirror Lake at Golden Dusk
+        scene.background = new THREE.Color(0x091315);
+        scene.fog = new THREE.FogExp2(0x0b191c, 0.015);
+        camera.position.set(0, 2.2, 16);
+        camera.lookAt(0, 1.4, -30);
+
+        const lake = new THREE.Mesh(
+          new THREE.PlaneGeometry(160, 120),
+          new THREE.MeshStandardMaterial({ color: 0x0c1f24, roughness: 0.1, metalness: 0.92 })
+        );
+        lake.rotation.x = -Math.PI / 2;
+        lake.position.z = -35;
+        scene.add(lake);
+
+        // Layered 3D Mountain Ridges
+        const ridgeGeo = new THREE.PlaneGeometry(160, 60, 80, 30);
+        ridgeGeo.rotateX(-Math.PI / 2);
+        const pos = ridgeGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), z = pos.getZ(i);
+          const peak = Math.max(0, Math.sin(x * 0.06) * 6 + Math.cos(x * 0.13 + z * 0.08) * 4.5 + (z < -10 ? 7 : 0));
+          pos.setY(i, peak);
+        }
+        ridgeGeo.computeVertexNormals();
+        const mountains = new THREE.Mesh(
+          ridgeGeo,
+          new THREE.MeshStandardMaterial({ color: 0x112428, roughness: 0.9 })
+        );
+        mountains.position.set(0, -0.5, -52);
+        scene.add(mountains);
+
+        // Warm Moon / Lantern Glow
+        const moon = new THREE.Mesh(
+          new THREE.CircleGeometry(4.2, 48),
+          new THREE.MeshBasicMaterial({ color: 0xa7f3d0 })
+        );
+        moon.position.set(14, 14, -75);
+        scene.add(moon);
+
+        const ml = new THREE.DirectionalLight(0x6ee7b7, 2.2);
+        ml.position.set(14, 18, -60);
+        scene.add(ml);
+        scene.add(new THREE.AmbientLight(0x1f2937, 1.5));
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    function renderHUD(mode, t) {
+      const pct = ((t / 3600) * 100).toFixed(1);
+      const vHour = 21 + Math.floor(t / 3600);
+      const vMin = Math.floor((t % 3600) / 60);
+      const vClock = `${pad(vHour)}:${pad(vMin)}`;
+
+      if (mode === 'pomodoro') {
+        hud.innerHTML = `
+          <div class="corner-tl glass">
+            <div class="pill" style="background:rgba(245,176,65,0.16); color:#fbbf24;">
+              <span class="dot" style="background:#fbbf24;"></span> FOCUS 01 / 02 · 25/5
+            </div>
+            <div class="timer-lg mono">${fmtMMSS(1500 - (t % 1500))}</div>
+            <div class="sub-row mono">
+              <span>LOCAL ${vClock}</span>
+              <span>NEXT BREAK IN ${fmtMMSS(1500 - (t % 1500))}</span>
+            </div>
+          </div>
+
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span><strong>FOCUS 1 (25m)</strong> → BREAK COACH (5m) → FOCUS 2 (25m) → COOLDOWN (5m)</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#d97706,#fbbf24);"></div></div>
+          </div>
+        `;
+      }
+
+      if (mode === 'breathing') {
+        const dimPct = Math.round(100 - (t / 3600) * 55);
+        hud.innerHTML = `
+          <div class="corner-tr glass">
+            <div class="pill" style="background:rgba(94,234,212,0.16); color:#5eead4;">
+              <span class="dot" style="background:#5eead4;"></span> 4-7-8 CALM PACER
+            </div>
+            <div class="breath-row">
+              <div class="breath-ring mono">06s</div>
+              <div>
+                <div style="font-size:20px; font-weight:700; color:#ccfbf1; letter-spacing:0.08em;">EXHALE SLOWLY</div>
+                <div class="sub-row mono" style="margin-top:4px;">
+                  <span>DIMMER: ${dimPct}%</span>
+                  <span>LEFT ${fmtMMSS(3600 - t)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span>PROGRESSIVE NIGHT DIMMING &amp; BREATHING GUIDE</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#0d9488,#5eead4);"></div></div>
+          </div>
+        `;
+      }
+
+      if (mode === 'window') {
+        hud.innerHTML = `
+          <div class="corner-tr glass">
+            <div class="pill" style="background:rgba(56,189,248,0.16); color:#7dd3fc;">
+              <span class="dot" style="background:#38bdf8;"></span> VIRTUAL WINDOW · LIVE
+            </div>
+            <div class="sub-row mono" style="margin-top:12px; font-size:14px; color:#e0f2fe;">
+              <span>TIME ${vClock}</span>
+              <span>RAIN 72%</span>
+              <span>STAGE 2/4</span>
+            </div>
+          </div>
+
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span>01 DUSK DRIZZLE → <strong style="color:#7dd3fc;">02 MIDNIGHT RAINSTORM ●</strong> → 03 CLEARING → 04 STARLIGHT</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#0284c7,#38bdf8);"></div></div>
+          </div>
+        `;
+      }
+
+      if (mode === 'reading') {
+        hud.innerHTML = `
+          <div class="corner-bl glass">
+            <div class="pill" style="background:rgba(110,231,183,0.16); color:#6ee7b7;">
+              <span class="dot" style="background:#34d399;"></span> REFLECTION · CARD 19 / 45
+            </div>
+            <div class="quote-text">
+              “Attention is the lens through which your entire hour takes shape. Guard the first twenty minutes.”
+            </div>
+            <div class="sub-row mono">
+              <span>DEEP FOCUS · NEXT IN 00:46</span>
+            </div>
+          </div>
+
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span>60-MIN MINDFUL READING &amp; LAKE AMBIENCE</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#059669,#34d399);"></div></div>
+          </div>
+        `;
+      }
+    }
+
+    window.setPreview = function(mode, t) {
+      buildScene(mode, t);
+      renderHUD(mode, t);
+    };
+
+    window.setPreview('pomodoro', 920);
+  </script>
+</body>
+</html>

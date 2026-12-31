@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root {
+      width: 1920px; height: 1080px; padding: 96px 196px;
+      display: flex; flex-direction: column; justify-content: center; gap: 32px;
+      color: var(--ink); font-family: var(--font-sans);
+    }
+    .kicker { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.18em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 62px; line-height: 1.1; }
+    .cards { display: flex; gap: 36px; }
+    .world-card {
+      flex: 1; border-radius: 20px; overflow: hidden;
+      background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14);
+      display: flex; flex-direction: column;
+    }
+    .img-wrap { width: 100%; height: 320px; overflow: hidden; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; }
+    .card-body h3 { font-family: var(--font-display); font-size: 36px; font-weight: 400; }
+    .card-body p { font-size: 28px; color: var(--muted); }
+    .guide-strip {
+      padding: 22px 32px; border-radius: 16px;
+      background: rgba(224, 164, 88, 0.1); border: 1px solid rgba(224, 164, 88, 0.45);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .guide-strip span { font-size: 28px; font-weight: 600; color: var(--ink); }
+    .guide-pills { font-family: var(--font-mono); font-size: 28px; color: var(--accent); letter-spacing: 0.12em; }
+  </style>
+
+  <div id="root" data-composition-id="s3_solution" data-start="0" data-duration="28" data-width="1920" data-height="1080">
+    <div id="s3-kicker" class="kicker">02 · TWO PILLARS</div>
+    <h2 id="s3-title" class="title">Built for calm, sustained work.</h2>
+
+    <div class="cards">
+      <div id="s3-c1" class="world-card">
+        <div class="img-wrap"><img id="img-ocean" src="assets/images/v01_ocean.png" alt="Open Ocean Horizon 3D" /></div>
+        <div class="card-body">
+          <h3>Golden Hour Street</h3>
+          <p>60m 3D Pomodoro · Evening city ambience</p>
+        </div>
+      </div>
+      <div id="s3-c2" class="world-card">
+        <div class="img-wrap"><img id="img-cozy" src="assets/images/v04_cozy.png" alt="Cozy Study Room 3D" /></div>
+        <div class="card-body">
+          <h3>Warm Study Room</h3>
+          <p>60m 3D Pomodoro · Afternoon to night</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="s3-guides" class="guide-strip">
+      <span>02 / Science-Backed Focus Guides</span>
+      <span class="guide-pills">SOUND · LIGHT · REST</span>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0)
+      .fromTo("#s3-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.3)
+      .fromTo("#s3-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, 0.7)
+      .fromTo("#s3-c1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 4.0)
+      .fromTo("#s3-c2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 6.0)
+      .fromTo(["#img-ocean", "#img-cozy"], { scale: 1 }, { scale: 1.07, duration: 16.0, ease: "none" }, 4.5)
+      .fromTo("#s3-guides", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 19.0)
+      .to("#root", { opacity: 0, duration: 0.6, ease: "power2.in" }, 27.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s3_solution"] = tl;
+  </script>
+</template>

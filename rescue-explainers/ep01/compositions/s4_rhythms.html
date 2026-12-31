@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root {
+      width: 1920px; height: 1080px; padding: 112px 196px;
+      display: flex; flex-direction: column; justify-content: center; gap: 38px;
+      color: var(--ink); font-family: var(--font-sans);
+    }
+    .kicker { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.18em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 62px; }
+    .row { display: flex; flex-direction: column; gap: 14px; }
+    .row-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.06em; }
+    .bar-track { display: flex; gap: 12px; height: 74px; }
+    .seg-focus {
+      background: var(--accent); color: #12100e; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 28px; transform-origin: left center;
+    }
+    .seg-break {
+      background: #2b2722; color: var(--ink); border-radius: 10px;
+      border: 1px solid rgba(244, 239, 230, 0.16);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 28px; transform-origin: left center;
+    }
+    .chime-note {
+      font-family: var(--font-mono); font-size: 28px; color: var(--accent);
+      letter-spacing: 0.1em; text-align: right;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4_rhythms" data-start="0" data-duration="25" data-width="1920" data-height="1080">
+    <div id="s4-kicker" class="kicker">03 · PICK YOUR RHYTHM</div>
+    <h2 id="s4-title" class="title">Two structured 60-minute cycles.</h2>
+
+    <div id="s4-r1" class="row">
+      <div class="row-head">
+        <span>25 / 5 IGNITION</span>
+        <span style="color: var(--muted);">QUICK WINS</span>
+      </div>
+      <div class="bar-track">
+        <div class="seg-focus" style="flex: 25;">25m FOCUS</div>
+        <div class="seg-break" style="flex: 5;">5m</div>
+        <div class="seg-focus" style="flex: 25;">25m FOCUS</div>
+        <div class="seg-break" style="flex: 5;">5m</div>
+      </div>
+    </div>
+
+    <div id="s4-r2" class="row">
+      <div class="row-head">
+        <span>50 / 10 DEEP WORK</span>
+        <span style="color: var(--muted);">UNINTERRUPTED FLOW</span>
+      </div>
+      <div class="bar-track">
+        <div class="seg-focus" style="flex: 50; background: #f4efe6;">50m DEEP FOCUS</div>
+        <div class="seg-break" style="flex: 10; border-color: var(--accent); color: var(--accent);">10m</div>
+      </div>
+    </div>
+
+    <div id="s4-chime" class="chime-note">GENTLE CHIMES MARK EVERY BREAK</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0)
+      .fromTo("#s4-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.3)
+      .fromTo("#s4-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, 0.7)
+      .fromTo("#s4-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.0)
+      .fromTo("#s4-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 10.0)
+      .fromTo("#s4-chime", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 19.0)
+      .to("#root", { opacity: 0, duration: 0.6, ease: "power2.in" }, 24.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4_rhythms"] = tl;
+  </script>
+</template>

@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root {
+      width: 1920px; height: 1080px; padding: 112px 196px;
+      display: flex; flex-direction: column; justify-content: center; gap: 36px;
+      color: var(--ink); font-family: var(--font-sans);
+    }
+    .kicker { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+    .headline { font-family: var(--font-display); font-size: 88px; line-height: 1.06; font-weight: 400; max-width: 1180px; }
+    .strike-wrap { display: inline-block; position: relative; color: var(--muted); }
+    .strike-line {
+      position: absolute; left: 0; top: 54%; width: 100%; height: 6px;
+      background: var(--accent); transform-origin: left center; transform: scaleX(0);
+    }
+    .sub { font-size: 34px; line-height: 1.45; color: var(--muted); max-width: 960px; }
+    .wave-bar-row { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+    .bar { width: 10px; height: 48px; border-radius: 5px; background: var(--accent); opacity: 0.85; transform-origin: center center; }
+  </style>
+
+  <div id="root" data-composition-id="s1_hook" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+    <div id="s1-kicker" class="kicker">THE ORDINARY · EP01</div>
+    <h1 id="s1-title" class="headline">
+      <span class="strike-wrap">Push through the noise<span id="s1-strike" class="strike-line"></span></span><br />
+      <span id="s1-answer">Slow down. Lock in.</span>
+    </h1>
+    <p id="s1-sub" class="sub">A quiet corner of the internet built for steady, uninterrupted focus.</p>
+    <div id="s1-bars" class="wave-bar-row">
+      <div class="bar" data-h="0.35"></div>
+      <div class="bar" data-h="0.65"></div>
+      <div class="bar" data-h="1.0"></div>
+      <div class="bar" data-h="0.55"></div>
+      <div class="bar" data-h="0.85"></div>
+      <div class="bar" data-h="0.45"></div>
+      <div class="bar" data-h="0.9"></div>
+      <div class="bar" data-h="0.5"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.3)
+      .fromTo("#s1-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.7)
+      .to("#s1-strike", { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 5.0)
+      .fromTo("#s1-answer", { opacity: 0.25 }, { opacity: 1, color: "#f4efe6", duration: 0.9, ease: "power2.out" }, 8.0)
+      .fromTo("#s1-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 10.5)
+      .fromTo("#s1-bars .bar", { scaleY: 0.2, opacity: 0 }, {
+        scaleY: (i, el) => parseFloat(el.dataset.h),
+        opacity: 0.85,
+        duration: 0.9,
+        stagger: 0.08,
+        ease: "power2.out",
+      }, 12.0)
+      .to("#root", { opacity: 0, duration: 0.6, ease: "power2.in" }, 19.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s1_hook"] = tl;
+  </script>
+</template>

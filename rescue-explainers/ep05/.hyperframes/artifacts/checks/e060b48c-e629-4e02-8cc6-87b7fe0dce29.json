@@ -1,0 +1,481 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 140,
+    "samples": [
+      7.778,
+      23.333,
+      38.889,
+      54.444,
+      70,
+      85.556,
+      101.111,
+      116.667,
+      132.222
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      7.778,
+      38.889,
+      70,
+      101.111,
+      132.222
+    ],
+    "checked": 21,
+    "passed": 21
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 15,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"9 AM\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "9 AM",
+        "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1_cliff.html",
+        "bbox": {
+          "x": 1211,
+          "y": 645,
+          "width": 43.22,
+          "height": 20
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0.701
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 19.633,
+        "elements": [
+          {
+            "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "9 AM",
+            "fontPx": 18,
+            "time": 0,
+            "seconds": 19.633
+          },
+          {
+            "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "2–3 PM SLUMP",
+            "fontPx": 18,
+            "time": 0,
+            "seconds": 19.633
+          },
+          {
+            "selector": "#e5-s1-k",
+            "text": "THE ORDINARY · PRACTICAL HABITS",
+            "fontPx": 20,
+            "time": 0.701,
+            "seconds": 18.932
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.44 s (1.64–6.08 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.636,
+        "seconds": 4.441,
+        "floorSeconds": 3,
+        "until": 6.077
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 12.15 s (7.01–19.16 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 7.012,
+        "seconds": 12.153,
+        "floorSeconds": 3,
+        "until": 19.165
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"HABITS 01 & 02 · VISUAL RESET\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "HABITS 01 & 02 · VISUAL RESET",
+        "selector": "#e5-s2-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2_habits_1_2.html",
+        "bbox": {
+          "x": 196,
+          "y": 363.77,
+          "width": 464,
+          "height": 26
+        },
+        "time": 20.568,
+        "times": [
+          20.568,
+          21.503,
+          37.863
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 33.89,
+        "elements": [
+          {
+            "selector": "#e5-s2-k",
+            "text": "HABITS 01 & 02 · VISUAL RESET",
+            "fontPx": 20,
+            "time": 20.568,
+            "seconds": 33.89
+          },
+          {
+            "selector": "#e5-h1 > div:nth-of-type(1)",
+            "text": "01 / HORIZON RESET",
+            "fontPx": 22,
+            "time": 21.503,
+            "seconds": 32.955
+          },
+          {
+            "selector": "#e5-h2 > div:nth-of-type(1)",
+            "text": "02 / SINGLE-TAB RULE",
+            "fontPx": 22,
+            "time": 37.863,
+            "seconds": 16.595
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 15.19 s (22.20–37.40 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 22.204,
+        "seconds": 15.192,
+        "floorSeconds": 3,
+        "until": 37.396
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 15.66 s (38.56–54.22 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 38.564,
+        "seconds": 15.66,
+        "floorSeconds": 3,
+        "until": 54.224
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"HABITS 03 & 04 · ATTENTION BOUNDARIES\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "HABITS 03 & 04 · ATTENTION BOUNDARIES",
+        "selector": "#e5-s3-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3_habits_3_4.html",
+        "bbox": {
+          "x": 196,
+          "y": 363.06,
+          "width": 592,
+          "height": 26
+        },
+        "time": 55.626,
+        "times": [
+          55.626,
+          56.561,
+          73.856
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 38.798,
+        "elements": [
+          {
+            "selector": "#e5-s3-k",
+            "text": "HABITS 03 & 04 · ATTENTION BOUNDARIES",
+            "fontPx": 20,
+            "time": 55.626,
+            "seconds": 38.798
+          },
+          {
+            "selector": "#e5-h3 > div:nth-of-type(1)",
+            "text": "03 / AUDIO BOUNDARY",
+            "fontPx": 22,
+            "time": 56.561,
+            "seconds": 37.863
+          },
+          {
+            "selector": "#e5-h4 > div:nth-of-type(1)",
+            "text": "04 / SHRINK THE FINISH LINE",
+            "fontPx": 22,
+            "time": 73.856,
+            "seconds": 20.568
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 16.13 s (57.26–73.39 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 57.262,
+        "seconds": 16.127,
+        "floorSeconds": 3,
+        "until": 73.389
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 19.63 s (74.56–94.19 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 74.558,
+        "seconds": 19.632,
+        "floorSeconds": 3,
+        "until": 94.19
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"HABIT 05 · REAL RECOVERY\" renders at 20 px for 21.97 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "HABIT 05 · REAL RECOVERY",
+        "selector": "#e5-s4-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4_habit_5.html",
+        "bbox": {
+          "x": 196,
+          "y": 375.95,
+          "width": 384,
+          "height": 26
+        },
+        "time": 95.593,
+        "times": [
+          95.593
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 21.97,
+        "elements": [
+          {
+            "selector": "#e5-s4-k",
+            "text": "HABIT 05 · REAL RECOVERY",
+            "fontPx": 20,
+            "time": 95.593,
+            "seconds": 21.97
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.67 s (97.23–101.90 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 97.229,
+        "seconds": 4.674,
+        "floorSeconds": 3,
+        "until": 101.903
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 14.26 s (102.84–117.09 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 102.838,
+        "seconds": 14.257,
+        "floorSeconds": 3,
+        "until": 117.095
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.97 s (119.90–123.87 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 119.9,
+        "seconds": 3.973,
+        "floorSeconds": 3,
+        "until": 123.873
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"SAVE A POMODORO SESSION ON THE ORDINARY\" renders at 24 px for 14.96 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SAVE A POMODORO SESSION ON THE ORDINARY",
+        "selector": "#e5-s5-s",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5_outro.html",
+        "bbox": {
+          "x": 604.31,
+          "y": 621.65,
+          "width": 711.38,
+          "height": 31
+        },
+        "time": 124.341,
+        "times": [
+          124.341
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 14.958,
+        "elements": [
+          {
+            "selector": "#e5-s5-s",
+            "text": "SAVE A POMODORO SESSION ON THE ORDINARY",
+            "fontPx": 24,
+            "time": 124.341,
+            "seconds": 14.958
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 12.19 s (124.81–137.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 124.808,
+        "seconds": 12.192,
+        "floorSeconds": 3,
+        "until": 137
+      }
+    ],
+    "enabled": true,
+    "step": 0.23399999999999466,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

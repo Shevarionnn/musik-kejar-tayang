@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 34px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .cards { display: flex; gap: 36px; }
+    .card { flex: 1; padding: 46px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 18px; }
+    .num { font-family: var(--font-mono); font-size: 22px; color: var(--accent); }
+    .card h2 { font-family: var(--font-display); font-size: 46px; font-weight: 400; }
+    .card p { font-size: 28px; color: var(--muted); line-height: 1.48; }
+  </style>
+  <div id="root" data-composition-id="s2_habits_1_2" data-start="0" data-duration="20.98" data-width="1920" data-height="1080">
+    <div id="e5-s2-k" class="kicker">HABITS 01 &amp; 02 · VISUAL RESET</div>
+    <div class="cards">
+      <div id="e5-h1" class="card">
+        <div class="num">01 / HORIZON RESET</div>
+        <h2>Look far away for 60s</h2>
+        <p>Close-range screens lock eyes in high-alert mode. Step to a window and soften your gaze.</p>
+      </div>
+      <div id="e5-h2" class="card" style="border-color: rgba(227, 181, 116, 0.35);">
+        <div class="num" style="color: var(--cool);">02 / SINGLE-TAB RULE</div>
+        <h2>Close every tab except one</h2>
+        <p>Visual clutter drains working memory faster than the actual task.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e5-s2-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e5-h1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 1.678)
+      .fromTo("#e5-h2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 10.91)
+      .to("#root", { opacity: 0, duration: 0.55 }, 20.33);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2_habits_1_2"] = tl;
+  </script>
+</template>

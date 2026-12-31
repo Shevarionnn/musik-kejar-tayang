@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living Worlds — Cinema 60m Three.js &amp; GLSL Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw; height: 100vh; overflow: hidden;
+      background: #04060b; color: #f3f5f8;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    canvas#webgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 58%, rgba(3, 5, 10, 0.44) 100%);
+    }
+    .hud-layer { position: absolute; inset: 0; pointer-events: none; }
+    .glass {
+      background: rgba(9, 13, 22, 0.50);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+    }
+    .mono { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.45vw;
+      padding: 0.35vw 0.8vw; border-radius: 999px;
+      font-size: clamp(10px, 0.72vw, 13px); font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+    }
+    .dot { width: clamp(6px, 0.45vw, 9px); height: clamp(6px, 0.45vw, 9px); border-radius: 50%; }
+    .corner-tl { position: absolute; top: 2.4vw; left: 2.7vw; padding: 1.0vw 1.25vw; border-radius: 1vw; }
+    .corner-tr { position: absolute; top: 2.4vw; right: 2.7vw; padding: 1.0vw 1.25vw; border-radius: 1vw; }
+    .corner-bl { position: absolute; bottom: 5.1vw; left: 2.7vw; padding: 1.0vw 1.3vw; border-radius: 1vw; max-width: 34vw; }
+    .intro-pill {
+      position: absolute; top: 2.4vw; left: 50%; transform: translateX(-50%);
+      padding: 0.55vw 1.3vw; border-radius: 999px;
+      font-size: clamp(11px, 0.8vw, 15px); font-weight: 600; letter-spacing: 0.06em;
+    }
+    .timer-lg { font-size: clamp(32px, 2.85vw, 56px); font-weight: 700; line-height: 1; margin-top: 0.55vw; color: #fff; }
+    .sub-row {
+      margin-top: 0.45vw; font-size: clamp(10px, 0.72vw, 14px);
+      color: rgba(243, 245, 248, 0.78); display: flex; gap: 0.9vw;
+    }
+    .breath-row { display: flex; align-items: center; gap: 0.95vw; margin-top: 0.55vw; }
+    .breath-ring {
+      width: clamp(42px, 3.2vw, 62px); height: clamp(42px, 3.2vw, 62px);
+      border-radius: 50%;
+      border: 2.5px solid rgba(94, 234, 212, 0.85);
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.26), transparent 72%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(13px, 0.95vw, 18px); font-weight: 700; color: #ccfbf1;
+    }
+    .quote-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(14px, 1.12vw, 21px); line-height: 1.4; color: #f8fafc;
+      margin: 0.55vw 0 0.45vw;
+    }
+    .bottom-bar {
+      position: absolute; bottom: 1.7vw; left: 2.7vw; right: 2.7vw;
+      padding: 0.65vw 1.1vw; border-radius: 0.8vw;
+    }
+    .bottom-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: clamp(10px, 0.68vw, 13px); color: rgba(243, 245, 248, 0.80);
+      margin-bottom: 0.4vw;
+    }
+    .track { width: 100%; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; }
+    .dissolve {
+      position: absolute; inset: 0; pointer-events: none;
+      background: #03050a; opacity: 0; z-index: 2;
+    }
+    .hud-layer { z-index: 3; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/V04-cozy-room/node_modules/three/build/three.module.js",
+        "three/addons/": "/V04-cozy-room/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl"></canvas>
+    <div class="vignette"></div>
+    <div id="dissolve" class="dissolve"></div>
+    <div id="hud" class="hud-layer"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { Sky } from 'three/addons/objects/Sky.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    import { WORLD_3D_FACTORIES } from '/living-worlds/worlds-3d.js';
+
+    const QUOTES = [
+      'Calm is not the absence of noise; it is choosing a single horizon and staying with it for an hour.',
+      'Attention is the rarest currency you own. Spend the first twenty minutes on what truly matters.',
+      'Slow progress repeated without hurry outperforms every burst of anxious intensity.',
+      'Do not confuse constant motion with meaningful work. Depth requires quiet continuity.',
+      'Let the mind settle like still water until the next clear action appears on its own.',
+      'Consistency builds trust with yourself long before external results ever arrive.',
+      'Protect one unbroken hour a day; almost every meaningful craft grows inside that window.',
+      'Breathe slower than the urgency around you. Clarity returns when the pace drops.',
+      'Finish what is already in front of you before inviting another distraction into the frame.',
+      'End the hour calmer than you started it.'
+    ];
+
+    const canvas = document.getElementById('webgl');
+    const hud = document.getElementById('hud');
+    const dissolveEl = document.getElementById('dissolve');
+
+    let W = window.innerWidth || 1280;
+    let H = window.innerHeight || 720;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    let activeWorldId = null;
+    let activeCfg = null;
+    let currentWorldObj = null;
+    let currentScene = null;
+    let currentCamera = null;
+    let composer = null;
+    let bloomPass = null;
+    let updateFn = null;
+
+    window.addEventListener('resize', () => {
+      W = window.innerWidth || 1280;
+      H = window.innerHeight || 720;
+      renderer.setSize(W, H, false);
+      if (currentCamera && currentCamera.isPerspectiveCamera) {
+        currentCamera.aspect = W / H;
+        currentCamera.updateProjectionMatrix();
+      }
+      if (composer) composer.setSize(W, H);
+      if (updateFn && updateFn.uniforms && updateFn.uniforms.uResolution) {
+        updateFn.uniforms.uResolution.value.set(W, H);
+      }
+    });
+
+    function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+    function fmtMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${pad(s / 60)}:${pad(s % 60)}`;
+    }
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function smooth01(x) {
+      const c = Math.max(0, Math.min(1, x));
+      return c * c * (3 - 2 * c);
+    }
+    function evalTrack(keys, norm) {
+      const n = Math.max(0, Math.min(1, norm));
+      if (n <= keys[0].p) return Array.isArray(keys[0].v) ? [...keys[0].v] : keys[0].v;
+      for (let i = 0; i < keys.length - 1; i++) {
+        const a = keys[i], b = keys[i + 1];
+        if (n <= b.p) {
+          const s = smooth01((n - a.p) / Math.max(1e-6, b.p - a.p));
+          if (Array.isArray(a.v)) return a.v.map((val, idx) => val + (b.v[idx] - val) * s);
+          return a.v + (b.v - a.v) * s;
+        }
+      }
+      const last = keys[keys.length - 1].v;
+      return Array.isArray(last) ? [...last] : last;
+    }
+    function getEffectiveNorm(norm, arcName = 'cinematic_4act') {
+      const n = Math.max(0, Math.min(1, norm));
+      if (arcName === 'reverse_arc') return 1 - n;
+      return n;
+    }
+    function applyArcTransform(cam, norm, arcName = 'cinematic_4act') {
+      const out = [...cam];
+      if (arcName === 'reverse_arc') {
+        out[0] = -out[0];
+        out[3] = -out[3];
+      } else if (arcName === 'aerial_sweep') {
+        out[1] -= 0.035;
+        out[2] *= 0.90;
+        out[0] *= 1.15;
+      } else if (arcName === 'intimate_drift') {
+        out[1] += 0.02;
+        out[2] *= 1.14;
+        out[0] *= 0.78;
+      }
+      return out;
+    }
+
+    // Deterministic ~80-shot Cinema Director over 0..3660s (varied 38..56s cadence)
+    const DIRECTOR_SHOTS = (() => {
+      const baseDurs = [44, 52, 39, 55, 47, 41, 50, 46];
+      const r = mulberry32(9071);
+      const list = [];
+      let t = 0, i = 0;
+      while (t < 3700) {
+        const d = baseDurs[i % baseDurs.length] + Math.round((r() - 0.5) * 6);
+        list.push({
+          idx: i,
+          start: t,
+          end: t + d,
+          dur: d,
+          styleIdx: (i * 3 + Math.floor(i / 8)) % 8,
+          flip: i % 2 === 0 ? 1 : -1,
+        });
+        t += d;
+        i++;
+      }
+      return list;
+    })();
+
+    function getDirectorShot(t) {
+      const ct = Math.max(0, t);
+      let shot = DIRECTOR_SHOTS[DIRECTOR_SHOTS.length - 1];
+      for (let i = 0; i < DIRECTOR_SHOTS.length; i++) {
+        if (ct < DIRECTOR_SHOTS[i].end) { shot = DIRECTOR_SHOTS[i]; break; }
+      }
+      const localU = Math.max(0, Math.min(1, (ct - shot.start) / shot.dur));
+      const fadeHalf = 0.65; // 1.3s smooth cinema dissolve across shot boundaries
+      let dissolve = 0;
+      if (shot.idx > 0 && ct - shot.start < fadeHalf) {
+        dissolve = Math.pow(smooth01(1 - (ct - shot.start) / fadeHalf), 1.3) * 0.92;
+      } else if (shot.end - ct < fadeHalf && shot.end < 3600) {
+        dissolve = Math.pow(smooth01(1 - (shot.end - ct) / fadeHalf), 1.3) * 0.92;
+      }
+      return { ...shot, localU, dissolve };
+    }
+
+    function lerpPose(a, b, u) {
+      const e = 0.25 * u + 0.75 * smooth01(u); // Active constant pace with soft edges
+      return a.map((v, idx) => v + (b[idx] - v) * e);
+    }
+
+    // =========================================================================
+    // WORLD 1: MEADOW WIND (Sky.js + 35,000 Instanced Grass Blades + Fireflies)
+    // =========================================================================
+    function createMeadowWorld() {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 4000);
+
+      const sky = new Sky();
+      sky.scale.setScalar(3000);
+      sky.renderOrder = -10;
+      scene.add(sky);
+      const sunVec = new THREE.Vector3();
+
+      // Starfield for night half (draws right after sky, before terrain/grass occlude it)
+      const starCount = 1100;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        const u = (i * 0.6180339887) % 1;
+        const v = (i * 0.3819660112 + 0.17) % 1;
+        const theta = 2 * Math.PI * u;
+        const phi = Math.acos(1 - v * 0.85);
+        const r = 750;
+        starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        starPos[i * 3 + 1] = r * Math.cos(phi);
+        starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      const starMat = new THREE.ShaderMaterial({
+        uniforms: { uOpacity: { value: 0 } },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `void main() { gl_PointSize = 3.4; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `uniform float uOpacity; void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.05, d) * uOpacity; gl_FragColor = vec4(0.85, 0.92, 1.0, a); }`,
+      });
+      const stars = new THREE.Points(starGeo, starMat);
+      stars.frustumCulled = false;
+      scene.add(stars);
+
+      function hillY(x, z) {
+        return Math.sin(x * 0.085) * 1.45 + Math.cos(z * 0.095 + 0.6) * 1.35 + Math.sin((x + z) * 0.045) * 1.1;
+      }
+
+      // Rolling hill terrain underneath grass
+      const groundGeo = new THREE.PlaneGeometry(140, 140, 120, 120);
+      groundGeo.rotateX(-Math.PI / 2);
+      const gPos = groundGeo.attributes.position;
+      for (let i = 0; i < gPos.count; i++) {
+        const x = gPos.getX(i), z = gPos.getZ(i) - 18;
+        gPos.setZ(i, z);
+        gPos.setY(i, hillY(x, z) - 0.04);
+      }
+      groundGeo.computeVertexNormals();
+      const groundMat = new THREE.MeshStandardMaterial({ color: 0x162210, roughness: 0.95, metalness: 0.0 });
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      scene.add(ground);
+
+      const hemi = new THREE.HemisphereLight(0xfde68a, 0x142210, 0.9);
+      scene.add(hemi);
+      const sunLight = new THREE.DirectionalLight(0xffb454, 2.2);
+      scene.add(sunLight);
+
+      // 35,000 tapered grass blades via InstancedMesh + custom wind/backscatter shader
+      const bladeSegs = 4;
+      const bladeGeo = new THREE.PlaneGeometry(0.11, 1.05, 1, bladeSegs);
+      bladeGeo.translate(0, 0.525, 0);
+      const bPos = bladeGeo.attributes.position;
+      for (let i = 0; i < bPos.count; i++) {
+        const yNorm = bPos.getY(i) / 1.05;
+        bPos.setX(i, bPos.getX(i) * (1.0 - Math.pow(yNorm, 1.35)));
+        bPos.setZ(i, Math.pow(yNorm, 2.0) * 0.14); // Gentle natural curve
+      }
+      bladeGeo.computeVertexNormals();
+
+      const grassUniforms = {
+        uTime: { value: 0 },
+        uNight: { value: 0 },
+        uWindStrength: { value: 1.0 },
+        uSunColor: { value: new THREE.Color(0xffb454) },
+      };
+
+      const grassMat = new THREE.ShaderMaterial({
+        uniforms: grassUniforms,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          uniform float uTime;
+          uniform float uWindStrength;
+          varying float vY;
+          varying float vShade;
+          varying float vWave;
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+          }
+          void main() {
+            vY = clamp(position.y / 1.05, 0.0, 1.0);
+            vec4 instPos = vec4(position, 1.0);
+            vec3 worldBase = vec3(0.0);
+            #ifdef USE_INSTANCING
+              worldBase = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+            #endif
+            float h = hash(worldBase.xz);
+            float wave1 = sin(worldBase.x * 0.22 + worldBase.z * 0.16 + uTime * 1.45 + h * 1.2);
+            float wave2 = cos(worldBase.x * 0.45 - worldBase.z * 0.35 + uTime * 2.1);
+            float gust = (wave1 * 0.68 + wave2 * 0.32) * (vY * vY) * uWindStrength;
+            vWave = wave1 * 0.5 + 0.5;
+            vShade = h;
+
+            vec3 p = position;
+            p.x += gust * 0.42;
+            p.z += gust * 0.24;
+            p.y -= abs(gust) * 0.08 * vY;
+
+            vec4 mvPosition = vec4(p, 1.0);
+            #ifdef USE_INSTANCING
+              mvPosition = instanceMatrix * mvPosition;
+            #endif
+            mvPosition = modelViewMatrix * mvPosition;
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uNight;
+          uniform vec3 uSunColor;
+          varying float vY;
+          varying float vShade;
+          varying float vWave;
+          void main() {
+            vec3 rootDay = vec3(0.05, 0.11, 0.04);
+            vec3 tipDay  = mix(vec3(0.24, 0.44, 0.14), vec3(0.72, 0.58, 0.20), vShade * 0.7 + vWave * 0.3);
+            vec3 rootNight = vec3(0.015, 0.035, 0.045);
+            vec3 tipNight  = mix(vec3(0.05, 0.14, 0.14), vec3(0.11, 0.24, 0.22), vShade);
+
+            vec3 baseCol = mix(rootDay, rootNight, uNight);
+            vec3 tipCol  = mix(tipDay, tipNight, uNight);
+            vec3 col = mix(baseCol, tipCol, pow(vY, 1.2));
+
+            // Backlit golden sun glint on gusting tips
+            float rim = pow(vY, 2.2) * (0.35 + 0.65 * vWave) * (1.0 - uNight * 0.8);
+            col += uSunColor * rim * 0.48;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      });
+
+      const grassCount = 35000;
+      const grassMesh = new THREE.InstancedMesh(bladeGeo, grassMat, grassCount);
+      const dummy = new THREE.Object3D();
+      const rand = mulberry32(4201);
+      for (let i = 0; i < grassCount; i++) {
+        const rx = (rand() - 0.5) * 64;
+        const rz = 7.5 - rand() * 52;
+        const ry = hillY(rx, rz);
+        dummy.position.set(rx, ry - 0.06, rz);
+        dummy.rotation.set((rand() - 0.5) * 0.2, rand() * Math.PI * 2, (rand() - 0.5) * 0.2);
+        const s = 0.75 + rand() * 0.85;
+        dummy.scale.set(s, s * (0.8 + rand() * 0.6), s);
+        dummy.updateMatrix();
+        grassMesh.setMatrixAt(i, dummy.matrix);
+      }
+      grassMesh.instanceMatrix.needsUpdate = true;
+      scene.add(grassMesh);
+
+      // Soft circular glowing fireflies
+      const ffCount = 240;
+      const ffPos = new Float32Array(ffCount * 3);
+      const ffSeed = new Float32Array(ffCount * 4);
+      for (let i = 0; i < ffCount; i++) {
+        ffSeed[i * 4] = (rand() - 0.5) * 44;
+        ffSeed[i * 4 + 1] = 2 - rand() * 34;
+        ffSeed[i * 4 + 2] = rand() * Math.PI * 2;
+        ffSeed[i * 4 + 3] = 0.6 + rand() * 1.4;
+      }
+      const ffGeo = new THREE.BufferGeometry();
+      ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+      const ffUniforms = { uTime: { value: 0 }, uOpacity: { value: 1.0 } };
+      const ffMat = new THREE.ShaderMaterial({
+        uniforms: ffUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          void main() {
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = clamp(240.0 / -mvPosition.z, 4.0, 26.0);
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uOpacity;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            float glow = smoothstep(0.5, 0.04, d);
+            float core = smoothstep(0.18, 0.0, d);
+            vec3 col = mix(vec3(0.95, 0.65, 0.18), vec3(1.0, 0.96, 0.75), core);
+            gl_FragColor = vec4(col, glow * glow * uOpacity);
+          }
+        `,
+      });
+      const fireflies = new THREE.Points(ffGeo, ffMat);
+      scene.add(fireflies);
+
+      const comp = new EffectComposer(renderer);
+      comp.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.14, 0.35, 0.92);
+      comp.addPass(bloom);
+      comp.addPass(new OutputPass());
+
+      scene.fog = new THREE.FogExp2(0x22161d, 0.015);
+
+      // 8 distinct 3D camera trajectories [camX, camZ, camH, lookX, lookZ, lookH, fov, roll]
+      const MEADOW_SHOTS = [
+        [[-8.5,  8.5, 0.90, -2.5, -10.5, 1.45, 42,  0.014], [ 6.5,  6.5, 1.25,  2.5, -12.5, 1.50, 38, -0.010]],
+        [[ 2.0,  2.5, 1.05, -2.0, -16.0, 1.75, 36, -0.012], [ 4.5, 10.2, 3.85,  1.0, -18.0, 1.25, 52,  0.010]],
+        [[-6.0, 10.0, 2.35,  1.0, -14.0, 1.60, 50,  0.015], [-0.5,  2.2, 1.15,  3.0, -15.5, 1.85, 36, -0.008]],
+        [[10.5,  9.5, 3.45,  4.5, -17.5, 1.15, 48, -0.016], [-8.5,  8.8, 2.65, -4.5, -17.5, 1.45, 46,  0.014]],
+        [[-3.5,  7.5, 0.95,  0.0, -14.0, 0.90, 44,  0.000], [-0.5,  5.5, 1.35, -3.0, -16.0, 3.10, 52, -0.012]],
+        [[ 7.5,  2.0, 1.60, -5.5, -19.5, 1.70, 40,  0.012], [-6.5,  9.5, 2.85,  4.0, -15.0, 1.55, 50, -0.015]],
+        [[ 3.5, 10.2, 2.10, -4.0, -18.0, 1.70, 32, -0.008], [-4.5,  8.0, 1.55,  2.5, -17.0, 1.95, 35,  0.010]],
+        [[-9.0, 10.0, 3.90, -2.0, -17.0, 1.30, 54,  0.012], [ 5.5,  3.5, 1.05,  2.0, -14.0, 1.65, 39, -0.012]],
+      ];
+
+      const fn = (t) => {
+        const norm = Math.max(0, Math.min(1, t / 3600));
+        const arcName = activeCfg?.cameraArc || 'cinematic_4act';
+        const shot = getDirectorShot(t);
+        const pair = MEADOW_SHOTS[shot.styleIdx];
+        const u = arcName === 'reverse_arc' ? 1 - shot.localU : shot.localU;
+        let [camX, camZ, camH, lookX, lookZ, lookH, fov, roll] = lerpPose(pair[0], pair[1], u);
+
+        // Mirror alternates smoothly across 60m so shots never repeat identically
+        const alt = (shot.idx % 4 >= 2) ? -1 : 1;
+        camX *= alt; lookX *= alt; roll *= alt;
+
+        if (arcName === 'reverse_arc') {
+          camX = -camX; lookX = -lookX; roll = -roll;
+        } else if (arcName === 'aerial_sweep') {
+          camH += 0.55; fov += 3.0;
+        } else if (arcName === 'intimate_drift') {
+          camH = Math.max(0.80, camH - 0.30); fov -= 3.5;
+        }
+
+        // Subtle organic drone/handheld breath
+        camX += Math.sin(t * 0.14) * 0.22;
+        const breathY = Math.cos(t * 0.11) * 0.08;
+        const camY = hillY(camX, camZ) + camH + breathY;
+        const targetY = hillY(lookX, lookZ) + lookH;
+
+        camera.position.set(camX, camY, camZ);
+        camera.up.set(Math.sin(roll), Math.cos(roll), 0);
+        camera.lookAt(lookX, targetY, lookZ);
+        if (Math.abs(camera.fov - fov) > 0.05) {
+          camera.fov = fov;
+          camera.updateProjectionMatrix();
+        }
+
+        const shift = Number(activeCfg?.colorShift || 0);
+        const elev = norm < 0.45 ? THREE.MathUtils.lerp(2.5, -0.6, norm / 0.45) : THREE.MathUtils.lerp(-0.6, -1.45, (norm - 0.45) / 0.55);
+        const phi = THREE.MathUtils.degToRad(90 - elev);
+        const theta = THREE.MathUtils.degToRad(156 + (norm - 0.5) * 24 + shift * 20);
+        sunVec.setFromSphericalCoords(1, phi, theta);
+
+        sky.position.copy(camera.position);
+        stars.position.copy(camera.position);
+        const skyU = sky.material.uniforms;
+        skyU.turbidity.value = THREE.MathUtils.lerp(7.5, 2.2, norm);
+        skyU.rayleigh.value = THREE.MathUtils.lerp(2.8, 0.55, norm);
+        skyU.mieCoefficient.value = THREE.MathUtils.lerp(0.0022, 0.001, norm);
+        skyU.mieDirectionalG.value = 0.76;
+        skyU.sunPosition.value.copy(sunVec);
+        renderer.toneMappingExposure = THREE.MathUtils.lerp(0.78, 1.05, norm);
+
+        const nightMix = Math.max(0, Math.min(1, (norm - 0.18) / 0.52));
+        starMat.uniforms.uOpacity.value = nightMix * 0.92;
+        scene.background = new THREE.Color(0x050b18);
+        grassUniforms.uTime.value = t;
+        grassUniforms.uNight.value = nightMix;
+        grassUniforms.uWindStrength.value = 0.82 + 0.45 * Math.sin(norm * Math.PI * 3.0 + 0.4) + 0.18 * Math.sin(t * 0.05);
+        grassUniforms.uSunColor.value.setRGB(
+          THREE.MathUtils.lerp(1.0, 0.25 + shift * 0.15, nightMix),
+          THREE.MathUtils.lerp(0.68, 0.45, nightMix),
+          THREE.MathUtils.lerp(0.28 + shift * 0.15, 0.72, nightMix)
+        );
+
+        const cFogDay = new THREE.Color(0x301b24);
+        const cFogNight = new THREE.Color(0x050a14);
+        scene.fog.color.copy(cFogDay).lerp(cFogNight, nightMix);
+        groundMat.color.setHex(0x162210).lerp(new THREE.Color(0x060d0b), nightMix);
+        hemi.intensity = THREE.MathUtils.lerp(0.95, 0.28, nightMix);
+        sunLight.intensity = THREE.MathUtils.lerp(2.2, 0.55, nightMix);
+        sunLight.position.copy(sunVec).multiplyScalar(100);
+
+        const attr = ffGeo.attributes.position;
+        const arr = attr.array;
+        for (let i = 0; i < ffCount; i++) {
+          const bx = ffSeed[i * 4];
+          const bz = ffSeed[i * 4 + 1];
+          const ph = ffSeed[i * 4 + 2];
+          const sp = ffSeed[i * 4 + 3];
+          const x = bx + Math.sin(t * 0.32 * sp + ph) * 1.4;
+          const z = bz + Math.cos(t * 0.26 * sp + ph) * 1.2;
+          const y = hillY(x, z) + 0.55 + Math.abs(Math.sin(t * 0.55 * sp + ph)) * 1.45;
+          arr[i * 3] = x; arr[i * 3 + 1] = y; arr[i * 3 + 2] = z;
+        }
+        attr.needsUpdate = true;
+        ffUniforms.uOpacity.value = 0.45 + nightMix * 0.55;
+
+        comp.render();
+      };
+      return { scene, camera, composer: comp, render: fn };
+    }
+
+    // =========================================================================
+    // FULLSCREEN GLSL SHADER HELPER + CAMERA TRACKS (Worlds 2, 3, 4)
+    // =========================================================================
+    const TRACK_RAIN = [
+      { p: 0.00, v: [0.00,  0.03, 1.32,  0.025] },
+      { p: 0.28, v: [0.22, -0.05, 0.88, -0.015] },
+      { p: 0.62, v: [0.65, -0.02, 1.18,  0.020] },
+      { p: 1.00, v: [1.05,  0.08, 0.94, -0.010] },
+    ];
+    const TRACK_OCEAN = [
+      { p: 0.00, v: [0.00,  0.09, 0.94,  0.018] },
+      { p: 0.32, v: [0.25, -0.10, 1.16, -0.016] },
+      { p: 0.66, v: [0.60,  0.00, 0.84,  0.012] },
+      { p: 1.00, v: [0.95,  0.07, 1.24, -0.008] },
+    ];
+    const TRACK_AURORA = [
+      { p: 0.00, v: [0.00, -0.04, 0.86,  0.000] },
+      { p: 0.32, v: [0.42, -0.13, 1.24,  0.018] },
+      { p: 0.66, v: [0.85,  0.08, 1.04, -0.015] },
+      { p: 1.00, v: [1.35, -0.05, 0.82,  0.000] },
+    ];
+
+    const SHADER_SHOTS = [
+      [[-0.14, -0.04, 0.88,  0.018], [ 0.16,  0.02, 1.30, -0.014]], // Push-in dolly
+      [[ 0.18,  0.07, 1.32, -0.018], [-0.16, -0.08, 0.86,  0.014]], // Pull-back crane rise
+      [[-0.26,  0.00, 1.06,  0.015], [ 0.28, -0.03, 1.16, -0.015]], // Fast lateral glide L->R
+      [[ 0.26,  0.08, 1.20, -0.016], [-0.24,  0.02, 0.94,  0.012]], // Low horizon skim R->L
+      [[-0.12,  0.04, 0.96,  0.010], [ 0.14, -0.11, 1.24, -0.018]], // Skyward upward tilt
+      [[-0.20, -0.10, 1.24, -0.014], [ 0.22,  0.06, 0.92,  0.016]], // Descending sweep
+      [[ 0.15, -0.03, 1.22,  0.016], [-0.15,  0.05, 1.40, -0.010]], // Telephoto drift
+      [[-0.24, -0.04, 0.84, -0.012], [ 0.24,  0.00, 1.02,  0.012]], // Wide panorama track
+    ];
+
+    function makeCamTrackFn(waypoints, worldKind) {
+      return (t, norm, arcName = 'cinematic_4act') => {
+        const camNorm = getEffectiveNorm(norm, arcName);
+        const macro = evalTrack(waypoints, camNorm);
+        const shot = getDirectorShot(t);
+        const pair = SHADER_SHOTS[shot.styleIdx];
+        const u = arcName === 'reverse_arc' ? 1 - shot.localU : shot.localU;
+        const delta = lerpPose(pair[0], pair[1], u);
+
+        const out = [
+          macro[0] + delta[0],
+          macro[1] * 0.45 + delta[1],
+          Math.max(0.82, Math.min(1.48, (macro[2] * 0.35 + delta[2] * 0.65))),
+          delta[3] + Math.sin(t * 0.09) * 0.006,
+        ];
+        if (worldKind === 'rain') {
+          out[1] = Math.max(-0.07, Math.min(0.07, out[1]));
+          out[2] = Math.max(0.90, out[2]);
+        } else {
+          out[1] = Math.max(-0.14, Math.min(0.11, out[1]));
+        }
+        return applyArcTransform(out, norm, arcName);
+      };
+    }
+
+    function createFullscreenShaderWorld(fragmentShader, camTrackFn) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const uniforms = {
+        uTime: { value: 0 },
+        uProgress: { value: 0 },
+        uResolution: { value: new THREE.Vector2(W, H) },
+        uCam: { value: new THREE.Vector4(0, 0, 1, 0) },
+        uColorShift: { value: 0 },
+      };
+      const mat = new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader,
+      });
+      scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+      const fn = (t) => {
+        const norm = Math.max(0, Math.min(1, t / 3600));
+        uniforms.uTime.value = t;
+        uniforms.uProgress.value = norm;
+        uniforms.uResolution.value.set(W, H);
+        const [panX, pitchY, zoom, roll] = camTrackFn(t, norm, activeCfg?.cameraArc);
+        uniforms.uCam.value.set(panX, pitchY, zoom, roll);
+        uniforms.uColorShift.value = Number(activeCfg?.colorShift || 0);
+        renderer.render(scene, camera);
+      };
+      fn.uniforms = uniforms;
+      return { scene, camera, composer: null, render: fn };
+    }
+
+    // =========================================================================
+    // WORLD 2: RAIN ON GLASS + NIGHT CITY BOKEH
+    // =========================================================================
+    const FRAG_RAIN_GLASS = `
+      precision highp float;
+      uniform float uTime;
+      uniform float uProgress;
+      uniform vec2 uResolution;
+      uniform vec4 uCam;
+      uniform float uColorShift;
+      varying vec2 vUv;
+
+      vec2 applyCam(vec2 uv, vec4 cam) {
+        float c = cos(cam.w), s = sin(cam.w);
+        vec2 r = mat2(c, -s, s, c) * uv;
+        return r / max(0.35, cam.z) - vec2(0.0, cam.y);
+      }
+
+      float N21(vec2 p) {
+        p = fract(p * vec2(123.34, 345.45));
+        p += dot(p, p + 34.345);
+        return fract(p.x * p.y);
+      }
+      vec3 N13(float p) {
+        vec3 p3 = fract(vec3(p) * vec3(0.1031, 0.11369, 0.13787));
+        p3 += dot(p3, p3.yzx + 19.19);
+        return fract(vec3((p3.x + p3.y)*p3.z, (p3.x + p3.z)*p3.y, (p3.y + p3.z)*p3.x));
+      }
+      float Saw(float b, float t) {
+        return smoothstep(0.0, b, t) * smoothstep(1.0, b, t);
+      }
+
+      vec2 DropLayer2(vec2 uv, float t) {
+        vec2 UV = uv;
+        uv.y += t * 0.72;
+        vec2 a = vec2(6.0, 1.0);
+        vec2 grid = a * 2.0;
+        vec2 id = floor(uv * grid);
+        float colShift = N21(vec2(id.x, 1.0));
+        uv.y += colShift;
+        id = floor(uv * grid);
+        vec3 n = N13(id.x * 35.2 + id.y * 2376.1);
+        vec2 st = fract(uv * grid) - vec2(0.5, 0.0);
+        float x = n.x - 0.5;
+        float y = UV.y * 20.0;
+        float wiggle = sin(y + sin(y));
+        x += wiggle * (0.5 - abs(x)) * (n.z - 0.5);
+        x *= 0.7;
+        float ti = fract(t + n.z);
+        y = (Saw(0.85, ti) - 0.5) * 0.9 + 0.5;
+        vec2 p = vec2(x, y);
+        float d = length((st - p) * a.yx);
+        float mainDrop = smoothstep(0.4, 0.0, d);
+        float r = sqrt(smoothstep(1.0, y, st.y));
+        float cd = abs(st.x - x);
+        float trail = smoothstep(0.23 * r, 0.15 * r * r, cd);
+        float trailFront = smoothstep(-0.02, 0.02, st.y - y);
+        trail *= trailFront * r * r;
+        y = UV.y;
+        float trail2 = smoothstep(0.2 * r, 0.0, cd);
+        float droplets = max(0.0, (sin(y * (1.0 - y) * 120.0) - st.y)) * trail2 * trailFront * n.z;
+        y = fract(y * 10.0) + (st.y - 0.5);
+        float dd = length(st - vec2(x, y));
+        droplets = smoothstep(0.3, 0.0, dd);
+        float m = mainDrop + droplets * r * trailFront;
+        return vec2(m, trail);
+      }
+
+      float StaticDrops(vec2 uv, float t) {
+        uv *= 40.0;
+        vec2 id = floor(uv);
+        uv = fract(uv) - 0.5;
+        vec3 n = N13(id.x * 107.45 + id.y * 3543.654);
+        vec2 p = (n.xy - 0.5) * 0.7;
+        float d = length(uv - p);
+        float fade = Saw(0.025, fract(t + n.z));
+        return smoothstep(0.32, 0.0, d) * fract(n.z * 10.0) * fade;
+      }
+
+      vec2 RainDrops(vec2 uv, float t, float intensity) {
+        float s = StaticDrops(uv, t) * (0.6 + 0.8 * intensity);
+        vec2 m1 = DropLayer2(uv, t) * (0.8 + 0.5 * intensity);
+        vec2 m2 = DropLayer2(uv * 1.85, t * 1.15) * (0.6 + 0.5 * intensity);
+        float c = s + m1.x + m2.x;
+        c = smoothstep(0.3, 1.0, c);
+        return vec2(c, max(m1.y * 0.85, m2.y * 0.65));
+      }
+
+      vec3 CityBokeh(vec2 uv, float blurAmount, float t, float prog, float panX) {
+        vec3 bg = mix(vec3(0.02, 0.035, 0.07), vec3(0.06, 0.04, 0.09), smoothstep(-0.3, 0.5, uv.y));
+        float horizonGlow = exp(-abs(uv.y + 0.08) * 4.5);
+        bg += mix(vec3(0.28, 0.14, 0.08), vec3(0.06, 0.16, 0.28), prog) * horizonGlow * 0.7;
+
+        // Subtle distant sheet-lightning glow in upper storm clouds during storm peak (0.45..0.75)
+        float stormPeak = smoothstep(0.40, 0.55, prog) * smoothstep(0.82, 0.62, prog);
+        float flashPulse = pow(max(0.0, sin(t * 0.55) * sin(t * 1.37 + 1.1)), 12.0);
+        bg += vec3(0.22, 0.30, 0.48) * stormPeak * flashPulse * smoothstep(-0.1, 0.55, uv.y) * 0.75;
+
+        vec3 col = bg;
+        float drift = t * 0.012 + panX * 0.85;
+        for (int i = 0; i < 42; i++) {
+          float fi = float(i);
+          vec3 rnd = N13(fi * 17.3 + 5.1);
+          vec2 pos = vec2(fract(rnd.x + drift * (0.25 + rnd.z * 0.45)) * 2.1 - 1.05, rnd.y * 0.86 - 0.36);
+          float rad = mix(0.025, 0.11, rnd.z) * (0.45 + blurAmount * 0.9);
+          float d = length(uv - pos);
+          float soft = smoothstep(rad, rad * (0.2 + 0.55 * blurAmount), d);
+          float cPick = fract(rnd.x + uColorShift);
+          vec3 tint = cPick < 0.42 ? vec3(1.0, 0.62, 0.22)
+                    : (cPick < 0.72 ? vec3(0.22, 0.76, 1.0)
+                    : (cPick < 0.88 ? vec3(1.0, 0.32, 0.48) : vec3(0.65, 0.95, 0.82)));
+          float pulse = 0.75 + 0.25 * sin(t * (0.4 + rnd.y) + fi);
+          col += tint * soft * (0.22 + (1.0 - blurAmount) * 0.35) * pulse;
+        }
+
+        // Subtle passing traffic headlight/taillight streaks along lower street horizon
+        float laneY = exp(-abs(uv.y + 0.24) * 18.0);
+        float carHead = exp(-abs(uv.x - (fract(t * 0.075) * 2.6 - 1.3)) * 5.0);
+        float carTail = exp(-abs(uv.x - (1.3 - fract(t * 0.055 + 0.37) * 2.6)) * 5.5);
+        col += vec3(1.0, 0.82, 0.52) * laneY * carHead * 0.24;
+        col += vec3(0.95, 0.22, 0.28) * laneY * carTail * 0.20;
+
+        // Soft distant skyline haze
+        float bWave = -0.05 + 0.14 * sin((uv.x + panX * 1.4 + drift * 0.15) * 6.0) + 0.06 * cos((uv.x + panX * 1.1 - drift * 0.1) * 13.0);
+        float bMask = smoothstep(bWave + 0.12, bWave - 0.12, uv.y);
+        col = mix(col, col * 0.62, bMask * 0.4);
+        return col;
+      }
+
+      void main() {
+        vec2 rawUv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+        // Subtle parallax: glass plane breathes/zooms 35% of city background camera move
+        vec4 glassCam = mix(vec4(0.0, 0.0, 1.0, 0.0), uCam, 0.35);
+        vec2 dropUv = applyCam(rawUv, glassCam);
+        vec2 cityUv = applyCam(rawUv, uCam);
+
+        float t = uTime * 0.22;
+        float storm = 0.4 + 0.6 * sin(uProgress * 3.14159);
+        vec2 drops = RainDrops(dropUv * 1.25, t, storm);
+
+        vec2 e = vec2(0.0012, 0.0);
+        float cx = RainDrops((dropUv + e.xy) * 1.25, t, storm).x;
+        float cy = RainDrops((dropUv + e.yx) * 1.25, t, storm).x;
+        vec2 n = vec2(cx - drops.x, cy - drops.x);
+
+        float blur = mix(1.0, 0.15, clamp(drops.x + drops.y * 0.75, 0.0, 1.0));
+        vec3 col = CityBokeh(cityUv + n * 1.45, blur, uTime, uProgress, uCam.x);
+        col += vec3(0.55, 0.75, 0.95) * max(0.0, n.y * 0.6 - n.x * 0.4) * 0.35;
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    // =========================================================================
+    // WORLD 3: ENDLESS HORIZON & VOLUMETRIC CLOUDS + OCEAN
+    // =========================================================================
+    const FRAG_OCEAN_CLOUDS = `
+      precision highp float;
+      uniform float uTime;
+      uniform float uProgress;
+      uniform vec2 uResolution;
+      uniform vec4 uCam;
+      uniform float uColorShift;
+      varying vec2 vUv;
+
+      float hash(vec2 p) {
+        p = fract(p * vec2(127.1, 311.7));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float a = hash(i);
+        float b = hash(i + vec2(1.0, 0.0));
+        float c = hash(i + vec2(0.0, 1.0));
+        float d = hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 5; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.02;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      vec3 SkyColor(vec2 uv, float t, float prog, float panX) {
+        float y = max(0.0, uv.y);
+        vec3 warmHor = mix(vec3(0.98, 0.52, 0.24), vec3(0.92, 0.36, 0.46), clamp(uColorShift, 0.0, 1.0));
+        vec3 skyTop = mix(vec3(0.09, 0.14, 0.32), vec3(0.015, 0.025, 0.07), smoothstep(0.15, 0.85, prog));
+        vec3 skyMid = mix(vec3(0.45, 0.22, 0.34), vec3(0.05, 0.09, 0.20), smoothstep(0.0, 0.75, prog));
+        vec3 skyHor = mix(warmHor, vec3(0.12, 0.20, 0.36), smoothstep(0.0, 0.8, prog));
+
+        vec3 col = mix(skyHor, skyMid, smoothstep(0.0, 0.28, y));
+        col = mix(col, skyTop, smoothstep(0.22, 0.85, y));
+
+        vec2 sunPos = vec2(sin(prog * 1.2) * 0.18 - panX * 0.18, mix(0.22, 0.04, clamp(prog * 1.4, 0.0, 1.0)));
+        if (prog > 0.6) {
+          sunPos = vec2(-0.22 + panX * 0.22, mix(0.08, 0.28, (prog - 0.6) / 0.4));
+        }
+        float sd = length(uv - sunPos);
+        vec3 orbCol = mix(vec3(1.0, 0.84, 0.52), vec3(0.82, 0.90, 1.0), smoothstep(0.45, 0.75, prog));
+        col += orbCol * exp(-sd * 14.0) * 0.95;
+        col += orbCol * smoothstep(0.042, 0.036, sd) * 1.3;
+
+        float starMask = smoothstep(0.4, 0.9, prog) * smoothstep(0.04, 0.35, y);
+        vec2 suv = vec2(uv.x + panX * 0.4, y) * 145.0;
+        vec2 sid = floor(suv);
+        vec2 sf = fract(suv) - 0.5;
+        float sr = hash(sid);
+        if (sr > 0.962) {
+          vec2 jitter = vec2(hash(sid + 13.7), hash(sid + 29.3)) - 0.5;
+          float tw = 0.65 + 0.35 * sin(t * 1.4 + sr * 90.0);
+          float star = smoothstep(0.20, 0.0, length(sf - jitter * 0.55)) * tw * starMask;
+          col += vec3(0.85, 0.92, 1.0) * star * 1.15;
+        }
+
+        float cz = 1.0 / (y + 0.09);
+        vec2 cuv = vec2((uv.x + panX * 0.55) * cz * 0.65 + t * 0.035, cz * 0.45 - t * 0.02);
+        float cl = fbm(cuv);
+        float cl2 = fbm(cuv * 1.9 + vec2(3.1, t * 0.015));
+        float cloud = smoothstep(0.42, 0.82, cl * 0.7 + cl2 * 0.3);
+        float distFade = smoothstep(0.0, 0.12, y);
+
+        vec3 cloudLit = mix(vec3(1.0, 0.66, 0.42), vec3(0.32, 0.45, 0.64), smoothstep(0.1, 0.8, prog));
+        vec3 cloudDark = mix(vec3(0.24, 0.16, 0.28), vec3(0.04, 0.06, 0.12), smoothstep(0.1, 0.8, prog));
+        float lightTerm = exp(-length(uv - sunPos) * 3.5);
+        vec3 cloudCol = mix(cloudDark, cloudLit, clamp(0.25 + lightTerm * 0.85 - cl2 * 0.35, 0.0, 1.0));
+        col = mix(col, cloudCol, cloud * distFade * 0.82);
+
+        return col;
+      }
+
+      void main() {
+        vec2 rawUv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+        float c = cos(uCam.w), s = sin(uCam.w);
+        vec2 uv = (mat2(c, -s, s, c) * rawUv) / max(0.35, uCam.z);
+        float horizon = uCam.y;
+        vec2 p = vec2(uv.x, uv.y - horizon);
+
+        if (p.y >= 0.0) {
+          gl_FragColor = vec4(SkyColor(p, uTime, uProgress, uCam.x), 1.0);
+        } else {
+          float depth = -p.y;
+          float z = 1.0 / max(depth, 0.004);
+          vec2 wuv = vec2((p.x + uCam.x * 0.45) * z * 0.8, z * 0.55 - uTime * 0.35);
+
+          float e = 0.06;
+          float h0 = fbm(wuv) + 0.4 * sin(wuv.y * 2.8 + uTime * 1.1);
+          float hx = fbm(wuv + vec2(e, 0.0)) + 0.4 * sin(wuv.y * 2.8 + uTime * 1.1);
+          float hz = fbm(wuv + vec2(0.0, e)) + 0.4 * sin((wuv.y + e) * 2.8 + uTime * 1.1);
+          vec2 waveN = vec2(hx - h0, hz - h0) / e;
+          float waveScale = smoothstep(0.0, 0.18, depth);
+          waveN *= 0.055 * waveScale;
+
+          vec2 refUv = vec2(p.x + waveN.x * 1.3, depth + abs(waveN.y) * 0.85);
+          vec3 skyRef = SkyColor(refUv, uTime, uProgress, uCam.x);
+
+          vec3 deepWater = mix(vec3(0.04, 0.09, 0.15), vec3(0.01, 0.025, 0.06), uProgress);
+          float fresnel = mix(0.28, 0.92, pow(1.0 - clamp(depth * 1.6, 0.0, 1.0), 2.5));
+          vec3 col = mix(deepWater, skyRef, fresnel);
+
+          float sunX = uProgress > 0.6 ? (-0.22 + uCam.x * 0.22) : (sin(uProgress * 1.2) * 0.18 - uCam.x * 0.18);
+          float spec = exp(-abs(p.x - sunX + waveN.x * 2.8) * 14.0) * smoothstep(0.18, 0.95, abs(waveN.y) * 18.0);
+          vec3 glitterCol = mix(vec3(1.0, 0.78, 0.45), vec3(0.75, 0.88, 1.0), smoothstep(0.45, 0.75, uProgress));
+          col += glitterCol * spec * 1.35 * waveScale;
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      }
+    `;
+
+    // =========================================================================
+    // WORLD 4: AURORA BOREALIS + ALPINE RIDGES + MIRROR LAKE
+    // =========================================================================
+    const FRAG_AURORA_LAKE = `
+      precision highp float;
+      uniform float uTime;
+      uniform float uProgress;
+      uniform vec2 uResolution;
+      uniform vec4 uCam;
+      uniform float uColorShift;
+      varying vec2 vUv;
+
+      float hash(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p *= 2.04;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      vec3 SkyAndMountains(vec2 p, float t, float prog, float panX) {
+        float y = max(0.0, p.y);
+        float px = p.x + panX;
+        vec3 col = mix(vec3(0.025, 0.06, 0.10), vec3(0.008, 0.015, 0.045), smoothstep(0.0, 0.65, y));
+
+        vec2 suv = vec2(p.x + panX * 0.45, p.y) * 210.0;
+        vec2 sid = floor(suv);
+        vec2 sf = fract(suv) - 0.5;
+        float sr = hash(sid);
+        if (sr > 0.968) {
+          float tw = 0.65 + 0.35 * sin(t * 1.8 + sr * 80.0);
+          float star = smoothstep(0.22, 0.0, length(sf)) * tw * smoothstep(0.03, 0.25, y);
+          col += vec3(0.85, 0.93, 1.0) * star;
+        }
+
+        for (int i = 0; i < 3; i++) {
+          float fi = float(i);
+          float speed = t * (0.045 + fi * 0.018);
+          float ax = p.x + panX * (0.65 + fi * 0.15);
+          float sway = sin(ax * (2.6 + fi) + speed + prog * 4.0) * 0.11 + (fbm(vec2(ax * 2.2 + speed, fi * 3.1)) - 0.5) * 0.18;
+          float bandCenter = 0.22 + fi * 0.075 + sway;
+          float curtainH = smoothstep(bandCenter - 0.08, bandCenter, y) * exp(-max(0.0, y - bandCenter) * (5.5 - fi * 0.8));
+          float streaks = 0.45 + 0.55 * fbm(vec2(ax * 16.0 + speed * 2.5, y * 2.5 + fi));
+          float aurora = curtainH * streaks;
+
+          vec3 aLow = mix(vec3(0.10, 0.95, 0.62), vec3(0.20, 0.82, 0.95), fi * 0.35 + uColorShift * 0.4);
+          vec3 aHigh = mix(vec3(0.24, 0.72, 0.98), vec3(0.62, 0.28, 0.95), prog * 0.5 + fi * 0.25 + uColorShift * 0.3);
+          vec3 aCol = mix(aLow, aHigh, smoothstep(bandCenter, bandCenter + 0.22, y));
+          col += aCol * aurora * (0.48 - fi * 0.09);
+        }
+
+        float m1 = 0.15 + 0.09 * fbm(vec2(px * 3.2 + 1.4, 2.0));
+        float m2 = 0.09 + 0.065 * fbm(vec2((p.x + panX * 1.15) * 5.0 + 7.2, 5.0));
+        float m3 = 0.045 + 0.035 * fbm(vec2((p.x + panX * 1.35) * 8.5 + 12.1, 9.0));
+
+        if (y < m1) col = mix(vec3(0.03, 0.07, 0.10), col, 0.22);
+        if (y < m2) col = vec3(0.015, 0.035, 0.055);
+        if (y < m3) col = vec3(0.008, 0.016, 0.028);
+
+        return col;
+      }
+
+      void main() {
+        vec2 rawUv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+        float c = cos(uCam.w), s = sin(uCam.w);
+        vec2 uv = (mat2(c, -s, s, c) * rawUv) / max(0.35, uCam.z);
+        float horizon = uCam.y;
+        vec2 p = vec2(uv.x, uv.y - horizon);
+
+        if (p.y >= 0.0) {
+          gl_FragColor = vec4(SkyAndMountains(p, uTime, uProgress, uCam.x), 1.0);
+        } else {
+          float depth = -p.y;
+          float z = 1.0 / max(depth, 0.01);
+          float rip = sin(z * 1.4 - uTime * 1.6) * 0.006 + (fbm(vec2((p.x + uCam.x * 0.8) * 12.0, z * 0.45 - uTime * 0.4)) - 0.5) * 0.022;
+          rip *= smoothstep(0.0, 0.08, depth);
+          vec2 refP = vec2(p.x + rip * 0.9, depth + abs(rip) * 0.45);
+          vec3 ref = SkyAndMountains(refP, uTime, uProgress, uCam.x);
+          vec3 waterTint = vec3(0.01, 0.03, 0.045);
+          float fres = mix(0.86, 0.46, smoothstep(0.0, 0.42, depth));
+          vec3 col = mix(waterTint, ref, fres);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      }
+    `;
+
+    // =========================================================================
+    // HUD + WORLD DISPATCH
+    // =========================================================================
+    function getMilestoneHtml(t, mode, cfg) {
+      const midAt = mode === 'pomodoro' ? 1500 : 1800;
+      const milestones = [
+        { at: 0, text: `${cfg.title} · ${cfg.subtitle}` },
+        { at: 900, text: 'CHAPTER 02 · 15:00 · ATMOSPHERIC SHIFT — RELAX SHOULDERS & JAW' },
+        { at: midAt, text: 'HALFWAY CHECK · EYE REST 20-20-20 · HYDRATE' },
+        { at: 2700, text: 'CHAPTER 04 · 45:00 · FINAL STRETCH — NIGHT SHIFT' },
+        { at: 3480, text: 'COOLDOWN · 58:00 · 2 MINUTES REMAINING' },
+      ];
+      for (const m of milestones) {
+        const start = m.at === 0 ? 0 : m.at - 1;
+        const end = start + 12;
+        if (t >= start && t < end) {
+          let op = 1;
+          if (m.at > 0 && t < start + 1.0) op = (t - start) / 1.0;
+          else if (t > end - 1.2) op = (end - t) / 1.2;
+          return `<div class="intro-pill glass mono" style="opacity:${Math.max(0, Math.min(1, op)).toFixed(3)};">${m.text}</div>`;
+        }
+      }
+      return '';
+    }
+
+    function updateHUD(t) {
+      if (!activeCfg) return;
+      const mode = activeCfg.hudMode || 'pomodoro';
+      const norm = Math.max(0, Math.min(1, t / 3600));
+      const pct = (norm * 100).toFixed(1);
+      const vHour = 18 + Math.floor(t / 3600);
+      const vMin = Math.floor((t % 3600) / 60);
+      const vClock = `${pad(vHour)}:${pad(vMin)}`;
+
+      const introHtml = getMilestoneHtml(t, mode, activeCfg);
+
+      if (mode === 'pomodoro') {
+        const inBreak1 = t >= 1500 && t < 1800;
+        const inBreak2 = t >= 3300;
+        const isBreak = inBreak1 || inBreak2;
+        const phaseLabel = t < 1500 ? 'FOCUS 01 / 02 · 25/5'
+          : (inBreak1 ? 'BREAK 01 · EYE REST' : (t < 3300 ? 'FOCUS 02 / 02 · 25/5' : 'COOLDOWN · 5M'));
+        const rem = t < 1500 ? (1500 - t) : (inBreak1 ? (1800 - t) : (t < 3300 ? (3300 - t) : (3600 - t)));
+        const mood = norm < 0.35 ? 'GOLDEN WIND' : (norm < 0.65 ? 'TWILIGHT' : 'FIREFLY NIGHT');
+        hud.innerHTML = `${introHtml}
+          <div class="corner-tl glass">
+            <div class="pill" style="background:rgba(245,176,65,0.18); color:${isBreak ? '#6ee7b7' : '#fbbf24'};">
+              <span class="dot" style="background:${isBreak ? '#34d399' : '#fbbf24'};"></span> ${phaseLabel}
+            </div>
+            <div class="timer-lg mono">${fmtMMSS(rem)}</div>
+            <div class="sub-row mono"><span>LOCAL ${vClock}</span><span>${mood}</span></div>
+          </div>
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span>FOCUS 1 (25m) → BREAK (5m) → FOCUS 2 (25m) → COOLDOWN (5m)</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#d97706,#fbbf24);"></div></div>
+          </div>`;
+      } else if (mode === 'window') {
+        const stage = norm < 0.25 ? 1 : (norm < 0.55 ? 2 : (norm < 0.8 ? 3 : 4));
+        const stageTxt = stage === 1 ? '01 DUSK DRIZZLE' : (stage === 2 ? '02 STEADY RAIN' : (stage === 3 ? '03 MIDNIGHT STORM' : '04 CLEARING BOKEH'));
+        const rainPct = stage === 1 ? 35 : (stage === 2 ? 64 : (stage === 3 ? 88 : 42));
+        hud.innerHTML = `${introHtml}
+          <div class="corner-tr glass">
+            <div class="pill" style="background:rgba(56,189,248,0.18); color:#7dd3fc;">
+              <span class="dot" style="background:#38bdf8;"></span> VIRTUAL WINDOW · LIVE SHIFT
+            </div>
+            <div class="sub-row mono" style="margin-top:0.65vw; color:#e0f2fe;">
+              <span>TIME ${vClock}</span><span>RAIN ${rainPct}%</span><span>STAGE ${stage}/4</span>
+            </div>
+          </div>
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span>STAGE: <strong style="color:#7dd3fc;">${stageTxt}</strong> · ${activeCfg.barLabel || '60-MIN RAIN ON GLASS'}</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#0284c7,#38bdf8);"></div></div>
+          </div>`;
+      } else if (mode === 'breathing') {
+        const cyc = t % 19;
+        let bLabel = 'INHALE SLOWLY', bSec = Math.ceil(4 - cyc), scale = 0.88 + (cyc / 4) * 0.22;
+        if (cyc >= 4 && cyc < 11) {
+          bLabel = 'HOLD GENTLY'; bSec = Math.ceil(11 - cyc); scale = 1.10;
+        } else if (cyc >= 11) {
+          bLabel = 'EXHALE SLOWLY'; bSec = Math.ceil(19 - cyc); scale = 1.10 - ((cyc - 11) / 8) * 0.22;
+        }
+        const dimPct = Math.round(100 - norm * 55);
+        hud.innerHTML = `${introHtml}
+          <div class="corner-tr glass">
+            <div class="pill" style="background:rgba(94,234,212,0.18); color:#5eead4;">
+              <span class="dot" style="background:#5eead4;"></span> 4-7-8 CALM PACER
+            </div>
+            <div class="breath-row">
+              <div class="breath-ring mono" style="transform:scale(${scale.toFixed(3)});">${pad(bSec)}s</div>
+              <div>
+                <div style="font-size:clamp(14px, 1.05vw, 20px); font-weight:700; color:#ccfbf1; letter-spacing:0.08em;">${bLabel}</div>
+                <div class="sub-row mono" style="margin-top:0.25vw;">
+                  <span>DIMMER: ${dimPct}%</span><span>LEFT ${fmtMMSS(3600 - t)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span>${activeCfg.barLabel || 'SUNSET CLOUDS TO MOONLIT OCEAN · BREATHING GUIDE'}</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#0d9488,#5eead4);"></div></div>
+          </div>`;
+      } else if (mode === 'reading') {
+        const cardDur = 80;
+        const cardIdx = Math.floor(t / cardDur);
+        const quote = QUOTES[(cardIdx + (activeCfg.quoteOffset || 0)) % QUOTES.length];
+        const nextIn = Math.ceil(cardDur - (t % cardDur));
+        hud.innerHTML = `${introHtml}
+          <div class="corner-bl glass">
+            <div class="pill" style="background:rgba(110,231,183,0.18); color:#6ee7b7;">
+              <span class="dot" style="background:#34d399;"></span> REFLECTION · CARD ${(cardIdx % 45) + 1} / 45
+            </div>
+            <div class="quote-text">“${quote}”</div>
+            <div class="sub-row mono"><span>${activeCfg.tagLabel || 'AURORA LAKE'} · NEXT CARD IN ${fmtMMSS(nextIn)}</span></div>
+          </div>
+          <div class="bottom-bar glass">
+            <div class="bottom-meta mono">
+              <span>${activeCfg.barLabel || '60-MIN MINDFUL READING &amp; NORTHERN LIGHTS'}</span>
+              <span>${pct}% · ${fmtMMSS(t)} / 60:00</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pct}%; background:linear-gradient(90deg,#059669,#34d399);"></div></div>
+          </div>`;
+      }
+    }
+
+    let worldsCache = null;
+    async function getWorlds() {
+      if (!worldsCache) {
+        worldsCache = await fetch('/living-worlds/worlds.json').then((r) => r.json());
+      }
+      return worldsCache;
+    }
+
+    window.loadWorld = async function(worldId, tSeconds = 0) {
+      const worlds = await getWorlds();
+      activeWorldId = worldId;
+      activeCfg = worlds[worldId];
+      if (!activeCfg) throw new Error(`Unknown world: ${worldId}`);
+
+      currentWorldObj?.dispose?.();
+
+      const rendererKey = activeCfg.baseWorld || worldId;
+      let worldObj;
+      if (rendererKey === 'meadow_wind') worldObj = createMeadowWorld();
+      else if (rendererKey === 'rain_glass_city') worldObj = createFullscreenShaderWorld(FRAG_RAIN_GLASS, makeCamTrackFn(TRACK_RAIN, 'rain'));
+      else if (rendererKey === 'ocean_clouds') worldObj = createFullscreenShaderWorld(FRAG_OCEAN_CLOUDS, makeCamTrackFn(TRACK_OCEAN, 'ocean'));
+      else if (rendererKey === 'aurora_lake') worldObj = createFullscreenShaderWorld(FRAG_AURORA_LAKE, makeCamTrackFn(TRACK_AURORA, 'aurora'));
+      else if (WORLD_3D_FACTORIES[rendererKey]) {
+        worldObj = WORLD_3D_FACTORIES[rendererKey]({
+          renderer, W, H, activeCfg, getDirectorShot, lerpPose, evalTrack, smooth01, getEffectiveNorm,
+        });
+      } else throw new Error(`No renderer for world: ${rendererKey}`);
+
+      currentWorldObj = worldObj;
+      currentScene = worldObj.scene;
+      currentCamera = worldObj.camera;
+      composer = worldObj.composer;
+      updateFn = worldObj.render;
+
+      window.renderAt(tSeconds);
+      return { ok: true, worldId };
+    };
+
+    window.renderAt = function(tSeconds) {
+      if (!updateFn) return;
+      updateFn(tSeconds);
+      const { dissolve } = getDirectorShot(tSeconds);
+      dissolveEl.style.opacity = dissolve.toFixed(3);
+      updateHUD(tSeconds);
+    };
+
+    // High-speed Canvas 2D HUD compositor for WebCodecs GPU encoding (zero DOM readback)
+    function getHudState(t) {
+      const mode = activeCfg?.hudMode || 'pomodoro';
+      const norm = Math.max(0, Math.min(1, t / 3600));
+      const pct = (norm * 100).toFixed(1);
+      const vClock = `${pad(18 + Math.floor(t / 3600))}:${pad(Math.floor((t % 3600) / 60))}`;
+      const midAt = mode === 'pomodoro' ? 1500 : 1800;
+      const milestones = [
+        { at: 0, text: `${activeCfg.title} · ${activeCfg.subtitle}` },
+        { at: 900, text: 'CHAPTER 02 · 15:00 · ATMOSPHERIC SHIFT — RELAX SHOULDERS & JAW' },
+        { at: midAt, text: 'HALFWAY CHECK · EYE REST 20-20-20 · HYDRATE' },
+        { at: 2700, text: 'CHAPTER 04 · 45:00 · FINAL STRETCH — NIGHT SHIFT' },
+        { at: 3480, text: 'COOLDOWN · 58:00 · 2 MINUTES REMAINING' },
+      ];
+      let toast = null;
+      for (const m of milestones) {
+        const start = m.at === 0 ? 0 : m.at - 1;
+        const end = start + 12;
+        if (t >= start && t < end) {
+          let op = 1;
+          if (m.at > 0 && t < start + 1.0) op = (t - start);
+          else if (t > end - 1.2) op = (end - t) / 1.2;
+          toast = { text: m.text, op: Math.max(0, Math.min(1, op)) };
+          break;
+        }
+      }
+      return { mode, norm, pct, vClock, toast };
+    }
+
+    function drawGlassBox(ctx, x, y, w, h, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPill(ctx, x, y, text, bg, fg, dotCol, scale = 1) {
+      ctx.save();
+      ctx.font = `700 ${Math.round(11 * scale)}px "Segoe UI", Roboto, sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const pw = tw + 34 * scale, ph = 24 * scale;
+      ctx.beginPath();
+      ctx.roundRect(x, y, pw, ph, ph / 2);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + 13 * scale, y + ph / 2, 3.5 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = dotCol;
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x + 22 * scale, y + ph / 2 + 0.5);
+      ctx.restore();
+      return pw;
+    }
+
+    function wrapLines(ctx, text, maxW) {
+      const words = text.split(' ');
+      const lines = [];
+      let cur = '';
+      for (const word of words) {
+        const test = cur ? `${cur} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = word; }
+        else cur = test;
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    let compVigCanvas = null;
+    let compHudCanvas = null;
+    let lastHudKey = '';
+
+    window.drawCompositeFrame = function(ctx, cw, ch, t) {
+      if (!updateFn || !activeCfg) return;
+      updateFn(t);
+      const { dissolve } = getDirectorShot(t);
+
+      ctx.drawImage(canvas, 0, 0, cw, ch);
+
+      if (!compVigCanvas || compVigCanvas.width !== cw || compVigCanvas.height !== ch) {
+        compVigCanvas = document.createElement('canvas');
+        compVigCanvas.width = cw; compVigCanvas.height = ch;
+        const vctx = compVigCanvas.getContext('2d');
+        const g = vctx.createRadialGradient(cw * 0.5, ch * 0.48, Math.min(cw, ch) * 0.45, cw * 0.5, ch * 0.48, Math.max(cw, ch) * 0.68);
+        g.addColorStop(0, 'rgba(3,5,10,0)');
+        g.addColorStop(1, 'rgba(3,5,10,0.44)');
+        vctx.fillStyle = g;
+        vctx.fillRect(0, 0, cw, ch);
+      }
+      ctx.drawImage(compVigCanvas, 0, 0);
+
+      if (dissolve > 0.002) {
+        ctx.fillStyle = `rgba(3, 5, 10, ${dissolve.toFixed(3)})`;
+        ctx.fillRect(0, 0, cw, ch);
+      }
+
+      const st = getHudState(t);
+      const secKey = st.mode === 'breathing'
+        ? `${activeWorldId}:${Math.round(t * 15)}:${st.toast ? Math.round(st.toast.op * 20) : 0}`
+        : `${activeWorldId}:${Math.floor(t)}:${st.toast ? Math.round(st.toast.op * 20) : 0}`;
+
+      if (!compHudCanvas || compHudCanvas.width !== cw || compHudCanvas.height !== ch) {
+        compHudCanvas = document.createElement('canvas');
+        compHudCanvas.width = cw; compHudCanvas.height = ch;
+        lastHudKey = '';
+      }
+      if (secKey !== lastHudKey) {
+        lastHudKey = secKey;
+        const hctx = compHudCanvas.getContext('2d');
+        hctx.clearRect(0, 0, cw, ch);
+        const s = cw / 1280;
+        const padX = Math.round(35 * s), padY = Math.round(30 * s);
+
+        if (st.toast && st.toast.op > 0.01) {
+          hctx.save();
+          hctx.globalAlpha = st.toast.op;
+          hctx.font = `600 ${Math.round(12 * s)}px "Segoe UI", Roboto, sans-serif`;
+          const tw = hctx.measureText(st.toast.text).width;
+          const bw = tw + 34 * s, bh = 30 * s;
+          drawGlassBox(hctx, (cw - bw) / 2, padY, bw, bh, bh / 2);
+          hctx.fillStyle = '#f3f5f8';
+          hctx.textBaseline = 'middle';
+          hctx.fillText(st.toast.text, (cw - tw) / 2, padY + bh / 2 + 0.5);
+          hctx.restore();
+        }
+
+        let barLeft = '', gradA = '#d97706', gradB = '#fbbf24';
+        if (st.mode === 'pomodoro') {
+          const inB1 = t >= 1500 && t < 1800, inB2 = t >= 3300, isB = inB1 || inB2;
+          const lbl = t < 1500 ? 'FOCUS 01 / 02 · 25/5' : (inB1 ? 'BREAK 01 · EYE REST' : (t < 3300 ? 'FOCUS 02 / 02 · 25/5' : 'COOLDOWN · 5M'));
+          const rem = t < 1500 ? (1500 - t) : (inB1 ? (1800 - t) : (t < 3300 ? (3300 - t) : (3600 - t)));
+          const mood = st.norm < 0.35 ? 'GOLDEN WIND' : (st.norm < 0.65 ? 'TWILIGHT' : 'FIREFLY NIGHT');
+          drawGlassBox(hctx, padX, padY, 212 * s, 108 * s, 12 * s);
+          drawPill(hctx, padX + 16 * s, padY + 14 * s, lbl, 'rgba(245,176,65,0.18)', isB ? '#6ee7b7' : '#fbbf24', isB ? '#34d399' : '#fbbf24', s);
+          hctx.fillStyle = '#ffffff';
+          hctx.font = `700 ${Math.round(37 * s)}px "Segoe UI", Roboto, sans-serif`;
+          hctx.fillText(fmtMMSS(rem), padX + 16 * s, padY + 76 * s);
+          hctx.fillStyle = 'rgba(243,245,248,0.78)';
+          hctx.font = `400 ${Math.round(11 * s)}px "Segoe UI", Roboto, sans-serif`;
+          hctx.fillText(`LOCAL ${st.vClock}   ${mood}`, padX + 16 * s, padY + 95 * s);
+          barLeft = 'FOCUS 1 (25m) → BREAK (5m) → FOCUS 2 (25m) → COOLDOWN (5m)';
+        } else if (st.mode === 'window') {
+          const stg = st.norm < 0.25 ? 1 : (st.norm < 0.55 ? 2 : (st.norm < 0.8 ? 3 : 4));
+          const stgTxt = stg === 1 ? '01 DUSK DRIZZLE' : (stg === 2 ? '02 STEADY RAIN' : (stg === 3 ? '03 MIDNIGHT STORM' : '04 CLEARING BOKEH'));
+          const rainPct = stg === 1 ? 35 : (stg === 2 ? 64 : (stg === 3 ? 88 : 42));
+          const bw = 248 * s;
+          drawGlassBox(hctx, cw - padX - bw, padY, bw, 76 * s, 12 * s);
+          drawPill(hctx, cw - padX - bw + 16 * s, padY + 14 * s, 'VIRTUAL WINDOW · LIVE SHIFT', 'rgba(56,189,248,0.18)', '#7dd3fc', '#38bdf8', s);
+          hctx.fillStyle = '#e0f2fe';
+          hctx.font = `400 ${Math.round(11 * s)}px "Segoe UI", Roboto, sans-serif`;
+          hctx.fillText(`TIME ${st.vClock}   RAIN ${rainPct}%   STAGE ${stg}/4`, cw - padX - bw + 16 * s, padY + 58 * s);
+          barLeft = `STAGE: ${stgTxt} · ${activeCfg.barLabel || '60-MIN RAIN ON GLASS'}`;
+          gradA = '#0284c7'; gradB = '#38bdf8';
+        } else if (st.mode === 'breathing') {
+          const cyc = t % 19;
+          let bLabel = 'INHALE SLOWLY', bSec = Math.ceil(4 - cyc), sc = 0.88 + (cyc / 4) * 0.22;
+          if (cyc >= 4 && cyc < 11) { bLabel = 'HOLD GENTLY'; bSec = Math.ceil(11 - cyc); sc = 1.10; }
+          else if (cyc >= 11) { bLabel = 'EXHALE SLOWLY'; bSec = Math.ceil(19 - cyc); sc = 1.10 - ((cyc - 11) / 8) * 0.22; }
+          const dimPct = Math.round(100 - st.norm * 55);
+          const bw = 246 * s, bx = cw - padX - bw;
+          drawGlassBox(hctx, bx, padY, bw, 108 * s, 12 * s);
+          drawPill(hctx, bx + 16 * s, padY + 14 * s, '4-7-8 CALM PACER', 'rgba(94,234,212,0.18)', '#5eead4', '#5eead4', s);
+          const rx = bx + 40 * s, ry = padY + 72 * s, rr = 21 * s * sc;
+          hctx.beginPath(); hctx.arc(rx, ry, rr, 0, Math.PI * 2);
+          hctx.fillStyle = 'rgba(94,234,212,0.18)'; hctx.fill();
+          hctx.lineWidth = 2.5 * s; hctx.strokeStyle = 'rgba(94,234,212,0.85)'; hctx.stroke();
+          hctx.fillStyle = '#ccfbf1'; hctx.font = `700 ${Math.round(13 * s)}px "Segoe UI", Roboto, sans-serif`;
+          const bsTxt = `${pad(bSec)}s`;
+          hctx.fillText(bsTxt, rx - hctx.measureText(bsTxt).width / 2, ry + 5 * s);
+          hctx.font = `700 ${Math.round(14 * s)}px "Segoe UI", Roboto, sans-serif`;
+          hctx.fillText(bLabel, bx + 76 * s, padY + 67 * s);
+          hctx.fillStyle = 'rgba(243,245,248,0.78)'; hctx.font = `400 ${Math.round(11 * s)}px "Segoe UI", Roboto, sans-serif`;
+          hctx.fillText(`DIMMER: ${dimPct}%   LEFT ${fmtMMSS(3600 - t)}`, bx + 76 * s, padY + 86 * s);
+          barLeft = activeCfg.barLabel || 'SUNSET CLOUDS TO MOONLIT OCEAN · BREATHING GUIDE';
+          gradA = '#0d9488'; gradB = '#5eead4';
+        } else if (st.mode === 'reading') {
+          const cardDur = 80, cardIdx = Math.floor(t / cardDur);
+          const quote = QUOTES[(cardIdx + (activeCfg.quoteOffset || 0)) % QUOTES.length];
+          const nextIn = Math.ceil(cardDur - (t % cardDur));
+          const bw = 435 * s;
+          hctx.font = `400 ${Math.round(15 * s)}px Georgia, serif`;
+          const lines = wrapLines(hctx, `“${quote}”`, bw - 34 * s);
+          const bh = (72 + lines.length * 21) * s;
+          const by = ch - 65 * s - bh;
+          drawGlassBox(hctx, padX, by, bw, bh, 12 * s);
+          drawPill(hctx, padX + 16 * s, by + 13 * s, `REFLECTION · CARD ${(cardIdx % 45) + 1} / 45`, 'rgba(110,231,183,0.18)', '#6ee7b7', '#34d399', s);
+          hctx.fillStyle = '#f8fafc'; hctx.font = `400 ${Math.round(15 * s)}px Georgia, serif`;
+          lines.forEach((ln, idx) => hctx.fillText(ln, padX + 16 * s, by + (56 + idx * 21) * s));
+          hctx.fillStyle = 'rgba(243,245,248,0.78)'; hctx.font = `400 ${Math.round(11 * s)}px "Segoe UI", Roboto, sans-serif`;
+          hctx.fillText(`${activeCfg.tagLabel || 'AURORA LAKE'} · NEXT CARD IN ${fmtMMSS(nextIn)}`, padX + 16 * s, by + bh - 14 * s);
+          barLeft = activeCfg.barLabel || '60-MIN MINDFUL READING & NORTHERN LIGHTS';
+          gradA = '#059669'; gradB = '#34d399';
+        }
+
+        // Bottom progress bar
+        const barW = cw - padX * 2, barH = 38 * s, barY = ch - 20 * s - barH;
+        drawGlassBox(hctx, padX, barY, barW, barH, 10 * s);
+        hctx.font = `400 ${Math.round(11 * s)}px "Segoe UI", Roboto, sans-serif`;
+        hctx.fillStyle = 'rgba(243,245,248,0.82)';
+        hctx.fillText(barLeft, padX + 14 * s, barY + 17 * s);
+        const rTxt = `${st.pct}% · ${fmtMMSS(t)} / 60:00`;
+        hctx.fillText(rTxt, padX + barW - 14 * s - hctx.measureText(rTxt).width, barY + 17 * s);
+        const trX = padX + 14 * s, trY = barY + 26 * s, trW = barW - 28 * s;
+        hctx.fillStyle = 'rgba(255,255,255,0.16)';
+        hctx.beginPath(); hctx.roundRect(trX, trY, trW, 4 * s, 2 * s); hctx.fill();
+        if (st.norm > 0.001) {
+          const lg = hctx.createLinearGradient(trX, 0, trX + trW, 0);
+          lg.addColorStop(0, gradA); lg.addColorStop(1, gradB);
+          hctx.fillStyle = lg;
+          hctx.beginPath(); hctx.roundRect(trX, trY, trW * st.norm, 4 * s, 2 * s); hctx.fill();
+        }
+      }
+      ctx.drawImage(compHudCanvas, 0, 0);
+    };
+
+    const params = new URLSearchParams(location.search);
+    const urlWorld = params.get('world');
+    if (urlWorld) {
+      const startT = Number(params.get('t') || 0);
+      window.loadWorld(urlWorld, startT).then(() => {
+        if (params.get('live') === '1') {
+          const t0 = performance.now();
+          function tick() {
+            window.renderAt(startT + (performance.now() - t0) / 1000);
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

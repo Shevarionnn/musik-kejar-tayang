@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root {
+      width: 1920px; height: 1080px; padding: 112px 196px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 28px; color: var(--ink); font-family: var(--font-sans);
+    }
+    .ring {
+      width: 118px; height: 118px; border-radius: 999px; border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 28px; color: var(--accent);
+    }
+    .title { font-family: var(--font-display); font-size: 82px; line-height: 1.08; }
+    .rule { width: 320px; height: 3px; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
+    .sub { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.16em; color: var(--muted); }
+  </style>
+
+  <div id="root" data-composition-id="s5_outro" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+    <div id="s5-ring" class="ring">60M</div>
+    <h2 id="s5-title" class="title">The Ordinary</h2>
+    <div id="s5-rule" class="rule"></div>
+    <p id="s5-sub" class="sub">PUT ON YOUR HEADPHONES · ONE STEADY HOUR</p>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0)
+      .fromTo("#s5-ring", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.4)" }, 0.3)
+      .fromTo("#s5-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.9)
+      .to("#s5-rule", { scaleX: 1, duration: 0.8, ease: "power2.out" }, 1.6)
+      .fromTo("#s5-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 2.4)
+      .to("#root", { opacity: 0, duration: 0.9, ease: "power2.in" }, 9.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s5_outro"] = tl;
+  </script>
+</template>

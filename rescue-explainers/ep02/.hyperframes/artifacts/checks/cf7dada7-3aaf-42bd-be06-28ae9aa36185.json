@@ -1,0 +1,400 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 92.01,
+    "samples": [
+      5.112,
+      15.335,
+      25.558,
+      35.782,
+      46.005,
+      56.228,
+      66.452,
+      76.675,
+      86.898
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.112,
+      25.558,
+      46.005,
+      66.452,
+      86.898
+    ],
+    "checked": 30,
+    "passed": 30
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"RAIN DROPLET & ACOUSTIC SPECTRUM\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "RAIN DROPLET & ACOUSTIC SPECTRUM",
+        "selector": "div.vp-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1_question.html",
+        "bbox": {
+          "x": 1288.98,
+          "y": 337.53,
+          "width": 433.87,
+          "height": 22.79
+        },
+        "time": 1.382,
+        "times": [
+          0.461,
+          1.382
+        ],
+        "fontPx": 17.84,
+        "floorPx": 28,
+        "seconds": 14.44,
+        "elements": [
+          {
+            "selector": "div.vp-label",
+            "text": "RAIN DROPLET & ACOUSTIC SPECTRUM",
+            "fontPx": 17.84,
+            "time": 1.382,
+            "seconds": 14.44
+          },
+          {
+            "selector": "#e2-s1-k",
+            "text": "01 · THE ACOUSTIC PARADOX",
+            "fontPx": 22,
+            "time": 0.461,
+            "seconds": 15.361
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"BASELINE: SILENCE (HIGH CONTRAST)\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "BASELINE: SILENCE (HIGH CONTRAST)",
+        "selector": "div.legend > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2_spikes.html",
+        "bbox": {
+          "x": 193,
+          "y": 671.34,
+          "width": 396,
+          "height": 26
+        },
+        "time": 17.665,
+        "times": [
+          16.589,
+          17.665,
+          17.665,
+          17.665,
+          17.665,
+          17.665
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 14.285,
+        "elements": [
+          {
+            "selector": "div.legend > span:nth-of-type(1)",
+            "text": "BASELINE: SILENCE (HIGH CONTRAST)",
+            "fontPx": 20,
+            "time": 17.665,
+            "seconds": 14.285
+          },
+          {
+            "selector": "div.legend > span:nth-of-type(2)",
+            "text": "EACH SPIKE TRIGGERS INVOLUNTARY ORIENTING REFLEX",
+            "fontPx": 20,
+            "time": 17.665,
+            "seconds": 14.285
+          },
+          {
+            "selector": "#e2-s2-box > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "DOOR CLOSING",
+            "fontPx": 21,
+            "time": 17.665,
+            "seconds": 14.285
+          },
+          {
+            "selector": "#e2-s2-box > svg:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "CAR HORN",
+            "fontPx": 21,
+            "time": 17.665,
+            "seconds": 14.285
+          },
+          {
+            "selector": "#e2-s2-box > svg:nth-of-type(1) > text:nth-of-type(3)",
+            "text": "PHONE BUZZ",
+            "fontPx": 21,
+            "time": 17.665,
+            "seconds": 14.285
+          },
+          {
+            "selector": "#e2-s2-k",
+            "text": "02 · THE THREAT SCANNER",
+            "fontPx": 22,
+            "time": 16.589,
+            "seconds": 15.361
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"or a phone buzz creates a sharp spike in your\" (10 words) is on screen 2.50 s (±0.01 s), under its 2.63 s floor: hold it about 0.5 s + 0.3 s a word (3.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "or a phone buzz creates a sharp spike in your",
+        "selector": "#cap-7",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 630.62,
+          "y": 982,
+          "width": 658.7600000000001,
+          "height": 38
+        },
+        "time": 22.138,
+        "words": 10,
+        "seconds": 2.497,
+        "floorSeconds": 2.625
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 9 text elements stay under it for 0.5 s or more, the smallest \"20 Hz · LOW BASS\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "20 Hz · LOW BASS",
+        "selector": "div.chart > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3_spectrum.html",
+        "bbox": {
+          "x": 231,
+          "y": 730,
+          "width": 172.83,
+          "height": 20
+        },
+        "time": 32.564,
+        "times": [
+          32.564,
+          32.564,
+          32.718,
+          36.251,
+          36.251,
+          43.163,
+          43.163,
+          51.765,
+          51.765
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 25.807,
+        "elements": [
+          {
+            "selector": "div.chart > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "20 Hz · LOW BASS",
+            "fontPx": 18,
+            "time": 32.564,
+            "seconds": 25.807
+          },
+          {
+            "selector": "div.chart > svg:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "20 kHz · HIGH TREBLE",
+            "fontPx": 18,
+            "time": 32.564,
+            "seconds": 25.807
+          },
+          {
+            "selector": "#e2-s3-k",
+            "text": "03 · FREQUENCY COMPARISON",
+            "fontPx": 22,
+            "time": 32.718,
+            "seconds": 25.653
+          },
+          {
+            "selector": "#card-w > h3:nth-of-type(1)",
+            "text": "WHITE NOISE · 0 dB/OCT",
+            "fontPx": 22,
+            "time": 36.251,
+            "seconds": 22.12
+          },
+          {
+            "selector": "#card-p > h3:nth-of-type(1)",
+            "text": "PINK NOISE · -3 dB/OCT",
+            "fontPx": 22,
+            "time": 43.163,
+            "seconds": 15.208
+          },
+          {
+            "selector": "#card-b > h3:nth-of-type(1)",
+            "text": "BROWN NOISE · -6 dB/OCT",
+            "fontPx": 22,
+            "time": 51.765,
+            "seconds": 6.606
+          },
+          {
+            "selector": "#card-w > p:nth-of-type(1)",
+            "text": "Equal energy everywhere — sounds sharp like static.",
+            "fontPx": 23,
+            "time": 36.251,
+            "seconds": 22.12
+          },
+          {
+            "selector": "#card-p > p:nth-of-type(1)",
+            "text": "Softer treble — matches steady rain & ocean waves.",
+            "fontPx": 23,
+            "time": 43.163,
+            "seconds": 15.208
+          },
+          {
+            "selector": "#card-b > p:nth-of-type(1)",
+            "text": "Deep bass emphasis — like distant rolling thunder.",
+            "fontPx": 23,
+            "time": 51.765,
+            "seconds": 6.606
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"STEADY RAIN FLOOR · REDUCED SPIKE DELTA\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STEADY RAIN FLOOR · REDUCED SPIKE DELTA",
+        "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4_masking.html",
+        "bbox": {
+          "x": 231,
+          "y": 489.41,
+          "width": 468.08,
+          "height": 23
+        },
+        "time": 59.138,
+        "times": [
+          59.138,
+          59.292
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 14.9,
+        "elements": [
+          {
+            "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "STEADY RAIN FLOOR · REDUCED SPIKE DELTA",
+            "fontPx": 20,
+            "time": 59.138,
+            "seconds": 14.9
+          },
+          {
+            "selector": "#e2-s4-k",
+            "text": "04 · ACOUSTIC MASKING",
+            "fontPx": 22,
+            "time": 59.292,
+            "seconds": 14.746
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"SWEET SPOT · LOW AMBIENT LEVEL\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SWEET SPOT · LOW AMBIENT LEVEL",
+        "selector": "#e2-s5-p",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5_outro.html",
+        "bbox": {
+          "x": 709.19,
+          "y": 368.13,
+          "width": 501.61,
+          "height": 29
+        },
+        "time": 75.113,
+        "times": [
+          75.113,
+          81.411
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 16.59,
+        "elements": [
+          {
+            "selector": "#e2-s5-p",
+            "text": "SWEET SPOT · LOW AMBIENT LEVEL",
+            "fontPx": 22,
+            "time": 75.113,
+            "seconds": 16.59
+          },
+          {
+            "selector": "#e2-s5-s",
+            "text": "1-HOUR RAIN & OCEAN SESSIONS ON THE ORDINARY",
+            "fontPx": 24,
+            "time": 81.411,
+            "seconds": 10.292
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.15399999999999636,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

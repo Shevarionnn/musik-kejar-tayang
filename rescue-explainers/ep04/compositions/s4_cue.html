@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 34px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 62px; }
+    .steps { display: flex; gap: 28px; }
+    .step { flex: 1; padding: 36px; border-radius: 20px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 14px; }
+    .num { font-family: var(--font-mono); font-size: 22px; color: var(--accent); }
+    .step p { font-size: 27px; line-height: 1.45; color: var(--ink); }
+  </style>
+  <div id="root" data-composition-id="s4_cue" data-start="0" data-duration="14.07" data-width="1920" data-height="1080">
+    <div id="e4-s4-k" class="kicker">04 · EVENING CUE</div>
+    <h2 id="e4-s4-t" class="title">A simple 30-to-60 minute evening landing.</h2>
+    <div class="steps">
+      <div id="e4-st1" class="step"><div class="num">01 · DIM LIGHTS</div><p>Turn off bright overhead glare and switch to warm lamp glow.</p></div>
+      <div id="e4-st2" class="step"><div class="num">02 · LOW RAIN</div><p>Start a warm visual soundscape at gentle background volume.</p></div>
+      <div id="e4-st3" class="step"><div class="num">03 · QUIET TASK</div><p>Read, journal, or close one final quiet task without rushing.</p></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e4-s4-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e4-s4-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5)
+      .fromTo("#e4-st1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 2.814)
+      .fromTo("#e4-st2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 5.347)
+      .fromTo("#e4-st3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 7.879)
+      .to("#root", { opacity: 0, duration: 0.55 }, 13.42);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4_cue"] = tl;
+  </script>
+</template>

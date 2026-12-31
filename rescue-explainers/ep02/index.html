@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>EP02 — Why Rain Sounds Help Your Brain Focus</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0a0e16;
+        --surface: rgba(15, 22, 34, 0.84);
+        --ink: #f4efe6;
+        --muted: #a6a096;
+        --accent: #e8a855;
+        --cool: #6cb8d4;
+        --font-display: Georgia, "Times New Roman", serif;
+        --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --font-mono: Consolas, "Courier New", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--ground); color: var(--ink); font-family: var(--font-sans);
+      }
+      #root {
+        position: relative; width: 1920px; height: 1080px;
+        background: var(--ground); overflow: hidden;
+      }
+      #hero-wrap {
+        position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      }
+      #hero-bg {
+        width: 100%; height: 100%; object-fit: cover; opacity: 0.28;
+        filter: saturate(0.88) contrast(1.06);
+        transform-origin: center center;
+      }
+      .scrim {
+        position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: radial-gradient(circle at 74% 38%, rgba(28, 42, 68, 0.72) 0%, #0a0e16 70%);
+      }
+      .bg-grid {
+        position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(244, 239, 230, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(244, 239, 230, 0.03) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+      .topbar {
+        position: absolute; top: 36px; left: 96px; right: 96px; z-index: 6;
+        display: flex; align-items: center; justify-content: space-between;
+        pointer-events: none;
+      }
+      .brand-pill {
+        display: flex; align-items: center; gap: 14px;
+        padding: 10px 22px; border-radius: 999px;
+        background: rgba(12, 13, 16, 0.72); border: 1px solid rgba(244, 239, 230, 0.14);
+        font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.16em;
+        color: var(--ink);
+      }
+      .brand-dot {
+        width: 9px; height: 9px; border-radius: 999px; background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+      }
+      .wave-badge {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 20px; border-radius: 999px;
+        background: rgba(12, 13, 16, 0.72); border: 1px solid rgba(244, 239, 230, 0.12);
+      }
+      .wave-label {
+        font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.14em; color: var(--muted);
+      }
+      .wbar-group { display: flex; align-items: center; gap: 4px; height: 22px; }
+      .wbar {
+        display: block; width: 4px; height: 18px; border-radius: 2px;
+        background: var(--accent); opacity: 0.85; transform-origin: center center;
+      }
+      .scene-host { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 4; }
+      #caption-layer {
+        position: absolute; left: 0; right: 0; bottom: 42px; height: 74px;
+        z-index: 9; pointer-events: none;
+      }
+      .cap-cue {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        padding: 13px 34px; border-radius: 16px;
+        background: rgba(9, 11, 15, 0.86);
+        border: 1px solid rgba(244, 239, 230, 0.18);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        font-family: var(--font-sans); font-size: 32px; font-weight: 500;
+        letter-spacing: 0.01em; color: #f8f4ec; white-space: nowrap;
+        opacity: 0;
+      }
+      #grain-overlay {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        pointer-events: none; z-index: 8; overflow: hidden;
+      }
+      #grain-overlay .grain-texture {
+        position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        opacity: 0.045;
+      }
+      .progress-track {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+        background: rgba(244, 239, 230, 0.08); z-index: 10;
+      }
+      #progress-fill {
+        width: 100%; height: 100%; background: var(--accent);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="92.01" data-width="1920" data-height="1080">
+      <div id="hero-wrap" data-layout-allow-overflow><img id="hero-bg" src="assets/images/hero_bg.jpg" alt="" /></div>
+      <div class="scrim"></div>
+      <div class="bg-grid"></div>
+
+      <div class="topbar" data-layout-ignore>
+        <div class="brand-pill"><span class="brand-dot"></span>THE ORDINARY · EP02 · ACOUSTIC SCIENCE</div>
+        <div class="wave-badge">
+          <span class="wave-label">AUDIO NARRATION</span>
+          <div class="wbar-group"><span class="wbar" id="wb-0"></span><span class="wbar" id="wb-1"></span><span class="wbar" id="wb-2"></span><span class="wbar" id="wb-3"></span><span class="wbar" id="wb-4"></span><span class="wbar" id="wb-5"></span><span class="wbar" id="wb-6"></span><span class="wbar" id="wb-7"></span><span class="wbar" id="wb-8"></span><span class="wbar" id="wb-9"></span><span class="wbar" id="wb-10"></span><span class="wbar" id="wb-11"></span><span class="wbar" id="wb-12"></span><span class="wbar" id="wb-13"></span></div>
+        </div>
+      </div>
+
+      <div id="scene-1" class="clip scene-host" data-composition-id="s1_question" data-composition-src="compositions/s1_question.html" data-track-kind="graphics" data-track-index="1" data-start="0" data-duration="16.16"></div>
+      <div id="scene-2" class="clip scene-host" data-composition-id="s2_spikes" data-composition-src="compositions/s2_spikes.html" data-track-kind="graphics" data-track-index="1" data-start="16.16" data-duration="16.13"></div>
+      <div id="scene-3" class="clip scene-host" data-composition-id="s3_spectrum" data-composition-src="compositions/s3_spectrum.html" data-track-kind="graphics" data-track-index="1" data-start="32.29" data-duration="26.56"></div>
+      <div id="scene-4" class="clip scene-host" data-composition-id="s4_masking" data-composition-src="compositions/s4_masking.html" data-track-kind="graphics" data-track-index="1" data-start="58.85" data-duration="15.6"></div>
+      <div id="scene-5" class="clip scene-host" data-composition-id="s5_outro" data-composition-src="compositions/s5_outro.html" data-track-kind="graphics" data-track-index="1" data-start="74.45" data-duration="17.56"></div>
+
+      <div id="caption-layer">
+        <div id="cap-0" class="cap-cue">Have you ever noticed how easy it is to read or work</div>
+        <div id="cap-1" class="cap-cue">while rain is falling outside?</div>
+        <div id="cap-2" class="cap-cue">It is not just a cozy feeling.</div>
+        <div id="cap-3" class="cap-cue">There is a real acoustic reason why steady rain calms a</div>
+        <div id="cap-4" class="cap-cue">busy brain.</div>
+        <div id="cap-5" class="cap-cue">Your brain is wired to scan for sudden changes in sound.</div>
+        <div id="cap-6" class="cap-cue">A door closing, a distant car horn,</div>
+        <div id="cap-7" class="cap-cue">or a phone buzz creates a sharp spike in your</div>
+        <div id="cap-8" class="cap-cue">environment. Even if you ignore it consciously,</div>
+        <div id="cap-9" class="cap-cue">part of your attention still jumps to check if it</div>
+        <div id="cap-10" class="cap-cue">matters.</div>
+        <div id="cap-11" class="cap-cue">To understand why rain helps, compare three types of</div>
+        <div id="cap-12" class="cap-cue">sound. White noise spreads equal energy across every</div>
+        <div id="cap-13" class="cap-cue">frequency, which can sound harsh, like static on an old</div>
+        <div id="cap-14" class="cap-cue">radio. Pink noise lowers the volume of high frequencies.</div>
+        <div id="cap-15" class="cap-cue">That gives it a softer, warmer balance —</div>
+        <div id="cap-16" class="cap-cue">very close to steady rainfall, wind through leaves,</div>
+        <div id="cap-17" class="cap-cue">or ocean waves.</div>
+        <div id="cap-18" class="cap-cue">Brown noise drops even deeper into low bass tones,</div>
+        <div id="cap-19" class="cap-cue">like distant thunder.</div>
+        <div id="cap-20" class="cap-cue">When you play steady rain or pink noise,</div>
+        <div id="cap-21" class="cap-cue">it raises the baseline of your room.</div>
+        <div id="cap-22" class="cap-cue">Sudden spikes from outside still happen,</div>
+        <div id="cap-23" class="cap-cue">but the gap between silence and noise becomes much</div>
+        <div id="cap-24" class="cap-cue">smaller. Your brain stops flinching,</div>
+        <div id="cap-25" class="cap-cue">and your focus stays intact.</div>
+        <div id="cap-26" class="cap-cue">Next time you sit down for a sixty-minute session,</div>
+        <div id="cap-27" class="cap-cue">keep the rain volume low — just loud enough to smooth</div>
+        <div id="cap-28" class="cap-cue">out the room, never loud enough to compete with your</div>
+        <div id="cap-29" class="cap-cue">thoughts. You can try our full one-hour rain and ocean</div>
+        <div id="cap-30" class="cap-cue">sessions right here on The Ordinary.</div>
+      </div>
+
+      <div id="grain-overlay"><div class="grain-texture"></div></div>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+
+      <audio id="vo-main" class="clip" src="assets/audio/vo_ep02.wav" data-start="0" data-duration="90.51" data-volume="1.0" data-track-index="2"></audio>
+      <audio id="rain-bed" class="clip" src="assets/audio/ambient_rain_bed.wav" data-start="0" data-duration="92.01" data-volume="0.18" data-track-index="3"></audio>
+      <audio id="chime-1" class="clip" src="assets/audio/chime_soft.wav" data-start="16.16" data-duration="1.8" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="chime-2" class="clip" src="assets/audio/chime_soft.wav" data-start="32.29" data-duration="1.8" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="chime-3" class="clip" src="assets/audio/chime_soft.wav" data-start="58.85" data-duration="1.8" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="chime-4" class="clip" src="assets/audio/chime_soft.wav" data-start="74.45" data-duration="1.8" data-volume="0.28" data-track-index="4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 92.01, ease: "none" }, 0)
+        .fromTo("#hero-bg", { scale: 1.0, opacity: 0.24 }, { scale: 1.09, opacity: 0.34, duration: 92.01, ease: "none" }, 0);
+      document.querySelectorAll(".wbar").forEach((bar, i) => {
+        const minS = 0.25 + ((i * 3) % 5) * 0.06;
+        const maxS = 0.72 + ((i * 5) % 4) * 0.09;
+        tl.fromTo(bar, { scaleY: minS }, { scaleY: maxS, duration: 0.42, stagger: 0, repeat: 204, yoyo: true, ease: "sine.inOut" }, (i * 0.05));
+      });
+      tl.fromTo("#cap-0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 0.000)
+        .to("#cap-0", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 3.807);
+      tl.fromTo("#cap-1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 3.987)
+        .to("#cap-1", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 6.773);
+      tl.fromTo("#cap-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 6.953)
+        .to("#cap-2", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 9.544);
+      tl.fromTo("#cap-3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 9.724)
+        .to("#cap-3", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 13.920);
+      tl.fromTo("#cap-4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 14.100)
+        .to("#cap-4", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 15.370);
+      tl.fromTo("#cap-5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 16.160)
+        .to("#cap-5", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 19.650);
+      tl.fromTo("#cap-6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 19.830)
+        .to("#cap-6", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 21.903);
+      tl.fromTo("#cap-7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 22.083)
+        .to("#cap-7", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 24.519);
+      tl.fromTo("#cap-8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 24.699)
+        .to("#cap-8", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 27.645);
+      tl.fromTo("#cap-9", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 27.825)
+        .to("#cap-9", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 30.552);
+      tl.fromTo("#cap-10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 30.732)
+        .to("#cap-10", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 31.500);
+      tl.fromTo("#cap-11", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 32.290)
+        .to("#cap-11", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 35.335);
+      tl.fromTo("#cap-12", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 35.515)
+        .to("#cap-12", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 38.633);
+      tl.fromTo("#cap-13", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 38.813)
+        .to("#cap-13", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 42.005);
+      tl.fromTo("#cap-14", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 42.185)
+        .to("#cap-14", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 45.853);
+      tl.fromTo("#cap-15", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 46.033)
+        .to("#cap-15", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 48.418);
+      tl.fromTo("#cap-16", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 48.598)
+        .to("#cap-16", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 51.790);
+      tl.fromTo("#cap-17", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 51.970)
+        .to("#cap-17", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 53.073);
+      tl.fromTo("#cap-18", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 53.253)
+        .to("#cap-18", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 56.298);
+      tl.fromTo("#cap-19", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 56.478)
+        .to("#cap-19", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 58.060);
+      tl.fromTo("#cap-20", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 58.850)
+        .to("#cap-20", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 61.150);
+      tl.fromTo("#cap-21", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 61.330)
+        .to("#cap-21", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 63.594);
+      tl.fromTo("#cap-22", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 63.774)
+        .to("#cap-22", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 66.216);
+      tl.fromTo("#cap-23", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 66.396)
+        .to("#cap-23", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 69.192);
+      tl.fromTo("#cap-24", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 69.372)
+        .to("#cap-24", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 71.601);
+      tl.fromTo("#cap-25", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 71.781)
+        .to("#cap-25", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 73.660);
+      tl.fromTo("#cap-26", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 74.450)
+        .to("#cap-26", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 77.627);
+      tl.fromTo("#cap-27", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 77.807)
+        .to("#cap-27", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 80.908);
+      tl.fromTo("#cap-28", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 81.088)
+        .to("#cap-28", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 84.188);
+      tl.fromTo("#cap-29", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 84.368)
+        .to("#cap-29", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 87.622);
+      tl.fromTo("#cap-30", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 87.802)
+        .to("#cap-30", { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, 90.370);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

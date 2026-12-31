@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 32px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 72px; line-height: 1.08; max-width: 1180px; }
+    .strike { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--cool); }
+    .pills { display: flex; gap: 18px; }
+    .pill { padding: 16px 26px; border-radius: 14px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); font-family: var(--font-mono); font-size: 22px; color: var(--accent); }
+    .sub { font-size: 29px; color: var(--muted); max-width: 1040px; line-height: 1.5; }
+  </style>
+  <div id="root" data-composition-id="s4_habit_5" data-start="0" data-duration="12.22" data-width="1920" data-height="1080">
+    <div id="e5-s4-k" class="kicker">HABIT 05 · REAL RECOVERY</div>
+    <h2 id="e5-s4-t" class="title"><span class="strike">Scroll short videos</span><br />Stand up, drink water, stay idle.</h2>
+    <div id="e5-s4-p" class="pills">
+      <div class="pill">HYDRATE</div>
+      <div class="pill">STAND &amp; STRETCH</div>
+      <div class="pill">LET MIND REST 5M</div>
+    </div>
+    <p id="e5-s4-s" class="sub">Protect your 5-minute break so working memory actually resets before your next block.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e5-s4-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e5-s4-t", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.85 }, 0.6)
+      .fromTo("#e5-s4-p > div", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.16 }, 3.666)
+      .fromTo("#e5-s4-s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 5.866)
+      .to("#root", { opacity: 0, duration: 0.55 }, 11.57);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4_habit_5"] = tl;
+  </script>
+</template>

@@ -1,0 +1,57 @@
+# ===== SECRETS (WAJIB DIABAIKAN - JANGAN PERNAH PUSH KE GITHUB) =====
+portal/.yt_api_key
+portal/.gemini_api_key
+.env
+.env.*
+*.pem
+*.key
+*api_key*
+*secret*
+credentials*.json
+auth*.json
+gflow-incidents/
+
+# ===== DEPENDENCIES & BUILD ARTIFACTS =====
+node_modules/
+.next/
+dist/
+build/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+
+# ===== NESTED UPSTREAM GIT REPOS (PATCH DISIMPAN DI docs/subrepo-patches/) =====
+V01-ocean/
+V02-night-street/
+V03-rainy-alley/
+V04-cozy-room/
+_archive-mvp/
+
+# ===== MEDIA BESAR (LOKAL PC KANTOR, TIDAK DISIMPAN DI GITHUB) =====
+sample-inspirasi.mp4
+audio/
+CB90/
+exports/THE-ORDINARY/
+exports/*/raw/
+exports/*/final/
+exports/*/audio/
+exports/CH-E/thumbs/_p2_gen/
+rescue-explainers/**/*.mp4
+rescue-explainers/**/*.m4a
+rescue-explainers/**/*.mp3
+rescue-explainers/**/*.wav
+rescue-explainers/**/*.webm
+rescue-explainers/**/*.png
+!rescue-explainers/assets/*.svg
+
+# ===== TEMP / RAW SCREEN RECORDS & FACECAM BESAR =====
+exports/CH-E/transition_v2/raw_facecam/*.mp4
+exports/CH-E/transition_v2/raw_facecam/*.mov
+exports/CH-E/transition_v2/visual_3d/*.mp4
+exports/CH-E/transition_v2/final/*.mp4
+exports/CH-E/bts_proof/screen_records/*.mp4
+exports/CH-E/bts_proof/screen_records/*.mkv
+*.tmp
+*.bak

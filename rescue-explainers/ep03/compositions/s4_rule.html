@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 34px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 62px; }
+    .cols { display: flex; gap: 36px; }
+    .card { flex: 1; padding: 42px; border-radius: 22px; background: var(--surface); border: 1px solid rgba(244, 239, 230, 0.14); backdrop-filter: blur(12px); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 16px; }
+    .badge { font-family: var(--font-mono); font-size: 22px; color: var(--accent); }
+    .card h3 { font-family: var(--font-display); font-size: 44px; font-weight: 400; }
+    .card p { font-size: 27px; color: var(--muted); line-height: 1.45; }
+  </style>
+  <div id="root" data-composition-id="s4_rule" data-start="0" data-duration="16.22" data-width="1920" data-height="1080">
+    <div id="e3-s4-k" class="kicker">04 · ONE SIMPLE RULE</div>
+    <h2 id="e3-s4-t" class="title">Match the timer to your resistance.</h2>
+    <div class="cols">
+      <div id="e3-c1" class="card">
+        <div class="badge" style="color: var(--cool);">USE 25 / 5 WHEN</div>
+        <h3>Resistance is high</h3>
+        <p>Low energy, scattered attention, or starting a daunting task.</p>
+      </div>
+      <div id="e3-c2" class="card" style="border-color: var(--accent);">
+        <div class="badge">USE 50 / 10 WHEN</div>
+        <h3>Immersion matters</h3>
+        <p>Deep writing, coding, study, or creative momentum — and rest your eyes during every break.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+      .fromTo("#e3-s4-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+      .fromTo("#e3-s4-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.5)
+      .fromTo("#e3-c1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 2.92)
+      .fromTo("#e3-c2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 5.839)
+      .to("#root", { opacity: 0, duration: 0.55 }, 15.57);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4_rule"] = tl;
+  </script>
+</template>

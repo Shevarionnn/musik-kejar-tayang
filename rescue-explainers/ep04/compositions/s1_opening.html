@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; padding: 130px 150px 195px 150px; display: flex; flex-direction: column; justify-content: center; gap: 30px; color: var(--ink); font-family: var(--font-sans); }
+    .kicker { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.2em; color: var(--accent); }
+    .title { font-family: var(--font-display); font-size: 80px; line-height: 1.08; max-width: 1180px; }
+    .sub { font-size: 30px; color: var(--muted); max-width: 940px; line-height: 1.48; }
+  </style>
+  <div id="root" data-composition-id="s1_opening" data-start="0" data-duration="11.7" data-width="1920" data-height="1080">
+    <div id="e4-s1-k" class="kicker">01 · EVENING RECOVERY</div>
+    <h1 id="e4-s1-t" class="title">Your body sits still.<br />Your mind keeps racing.</h1>
+    <p id="e4-s1-s" class="sub">Much of that late-night restlessness comes from the light temperature and visual pace around you.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e4-s1-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.25)
+      .fromTo("#e4-s1-t", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.6)
+      .fromTo("#e4-s1-s", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 4.095)
+      .to("#root", { opacity: 0, duration: 0.55 }, 11.05);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s1_opening"] = tl;
+  </script>
+</template>

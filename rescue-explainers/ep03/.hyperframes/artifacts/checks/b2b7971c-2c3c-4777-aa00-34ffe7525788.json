@@ -1,0 +1,399 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "connector_orphan",
+        "severity": "warning",
+        "time": 43.575,
+        "selector": "#flow-curve",
+        "message": "Connector shaft is visible while both endpoints are not on stage.",
+        "rect": {
+          "left": 207,
+          "top": 610.5,
+          "right": 1547,
+          "bottom": 610.5,
+          "width": 1340,
+          "height": 0
+        },
+        "containerSelector": "div.panel > svg:nth-of-type(1)",
+        "fixHint": "Show the shaft only after both ends are on, and hide it with the earlier exit. Do not give the line its own clock.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3_50_10.html",
+        "bbox": {
+          "x": 207,
+          "y": 610.5,
+          "width": 1340,
+          "height": 0
+        },
+        "firstSeen": 43.575,
+        "lastSeen": 53.258,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          43.575,
+          53.258
+        ]
+      }
+    ],
+    "duration": 87.15,
+    "samples": [
+      4.842,
+      14.525,
+      24.208,
+      33.892,
+      43.575,
+      53.258,
+      62.942,
+      72.625,
+      82.308
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.842,
+      24.208,
+      43.575,
+      62.942,
+      82.308
+    ],
+    "checked": 31,
+    "passed": 31
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"01 · TIMING YOUR FOCUS\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "01 · TIMING YOUR FOCUS",
+        "selector": "#e3-s1-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1_opening.html",
+        "bbox": {
+          "x": 150,
+          "y": 290.16,
+          "width": 387.2,
+          "height": 29
+        },
+        "time": 0.436,
+        "times": [
+          0.436,
+          1.746,
+          1.891
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 14.258,
+        "elements": [
+          {
+            "selector": "#e3-s1-k",
+            "text": "01 · TIMING YOUR FOCUS",
+            "fontPx": 22,
+            "time": 0.436,
+            "seconds": 14.258
+          },
+          {
+            "selector": "#e3-s1-b > div:nth-of-type(1)",
+            "text": "25 / 5 · IGNITION SWITCH",
+            "fontPx": 24,
+            "time": 1.746,
+            "seconds": 12.948
+          },
+          {
+            "selector": "#e3-s1-b > div:nth-of-type(2)",
+            "text": "50 / 10 · DEEP MOMENTUM",
+            "fontPx": 24,
+            "time": 1.891,
+            "seconds": 12.803
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"5m\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "5m",
+        "selector": "#e3-s2-track > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2_25_5.html",
+        "bbox": {
+          "x": 1618.92,
+          "y": 525.5,
+          "width": 6.02,
+          "height": 26
+        },
+        "time": 19.787,
+        "times": [
+          15.568,
+          18.914,
+          19.205,
+          19.496,
+          19.787
+        ],
+        "fontPx": 10.02,
+        "floorPx": 28,
+        "seconds": 15.567,
+        "elements": [
+          {
+            "selector": "#e3-s2-track > div:nth-of-type(4)",
+            "text": "5m",
+            "fontPx": 10.02,
+            "time": 19.787,
+            "seconds": 15.567
+          },
+          {
+            "selector": "#e3-s2-track > div:nth-of-type(2)",
+            "text": "5m",
+            "fontPx": 12.05,
+            "time": 19.205,
+            "seconds": 16.149
+          },
+          {
+            "selector": "#e3-s2-track > div:nth-of-type(3)",
+            "text": "25 MIN FOCUS",
+            "fontPx": 12.52,
+            "time": 19.496,
+            "seconds": 15.858
+          },
+          {
+            "selector": "#e3-s2-track > div:nth-of-type(1)",
+            "text": "25 MIN FOCUS",
+            "fontPx": 15.06,
+            "time": 18.914,
+            "seconds": 16.44
+          },
+          {
+            "selector": "#e3-s2-k",
+            "text": "02 · THE IGNITION SWITCH",
+            "fontPx": 22,
+            "time": 15.568,
+            "seconds": 19.786
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"0–15M CONTEXT LOADING\" at 19 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "0–15M CONTEXT LOADING",
+        "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3_50_10.html",
+        "bbox": {
+          "x": 229,
+          "y": 460.5,
+          "width": 239.45,
+          "height": 22
+        },
+        "time": 35.937,
+        "times": [
+          35.937,
+          35.937,
+          35.937,
+          36.228
+        ],
+        "fontPx": 19,
+        "floorPx": 28,
+        "seconds": 19.641,
+        "elements": [
+          {
+            "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "0–15M CONTEXT LOADING",
+            "fontPx": 19,
+            "time": 35.937,
+            "seconds": 19.641
+          },
+          {
+            "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(3)",
+            "text": "10M REST",
+            "fontPx": 19,
+            "time": 35.937,
+            "seconds": 19.641
+          },
+          {
+            "selector": "div.panel > svg:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "UNBROKEN FLOW STATE (15–50M)",
+            "fontPx": 22,
+            "time": 35.937,
+            "seconds": 19.641
+          },
+          {
+            "selector": "#e3-s3-k",
+            "text": "03 · BUILT FOR MOMENTUM",
+            "fontPx": 22,
+            "time": 36.228,
+            "seconds": 19.35
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"04 · ONE SIMPLE RULE\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "04 · ONE SIMPLE RULE",
+        "selector": "#e3-s4-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4_rule.html",
+        "bbox": {
+          "x": 150,
+          "y": 280.78,
+          "width": 352,
+          "height": 29
+        },
+        "time": 56.451,
+        "times": [
+          56.451,
+          59.07,
+          59.07,
+          61.98,
+          61.98
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 15.422,
+        "elements": [
+          {
+            "selector": "#e3-s4-k",
+            "text": "04 · ONE SIMPLE RULE",
+            "fontPx": 22,
+            "time": 56.451,
+            "seconds": 15.422
+          },
+          {
+            "selector": "#e3-c1 > div:nth-of-type(1)",
+            "text": "USE 25 / 5 WHEN",
+            "fontPx": 22,
+            "time": 59.07,
+            "seconds": 12.803
+          },
+          {
+            "selector": "#e3-c2 > div:nth-of-type(1)",
+            "text": "USE 50 / 10 WHEN",
+            "fontPx": 22,
+            "time": 61.98,
+            "seconds": 9.893
+          },
+          {
+            "selector": "#e3-c1 > p:nth-of-type(1)",
+            "text": "Low energy, scattered attention, or starting a daunting task.",
+            "fontPx": 27,
+            "time": 59.07,
+            "seconds": 12.803
+          },
+          {
+            "selector": "#e3-c2 > p:nth-of-type(1)",
+            "text": "Deep writing, coding, study, or creative momentum — and rest your eyes during every break.",
+            "fontPx": 27,
+            "time": 61.98,
+            "seconds": 9.893
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"60M VISUAL POMODORO · GENTLE CHIMES\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "60M VISUAL POMODORO · GENTLE CHIMES",
+        "selector": "#e3-s5-p",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5_outro.html",
+        "bbox": {
+          "x": 667.39,
+          "y": 370.85,
+          "width": 585.2,
+          "height": 29
+        },
+        "time": 72.746,
+        "times": [
+          72.746,
+          77.693
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 13.967,
+        "elements": [
+          {
+            "selector": "#e3-s5-p",
+            "text": "60M VISUAL POMODORO · GENTLE CHIMES",
+            "fontPx": 22,
+            "time": 72.746,
+            "seconds": 13.967
+          },
+          {
+            "selector": "#e3-s5-s",
+            "text": "25/5 & 50/10 SESSIONS AVAILABLE ON THE ORDINARY",
+            "fontPx": 24,
+            "time": 77.693,
+            "seconds": 9.02
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.14500000000001023,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

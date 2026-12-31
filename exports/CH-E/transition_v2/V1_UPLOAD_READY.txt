@@ -1,0 +1,31 @@
+=== PINNED COMMENT JEMBATAN (PASANG DI CH-E v1–v4) ===
+Terima kasih banyak buat teman-teman yang sudah nemenin dan dengerin di video ini 🙏 Mulai minggu ini saya mulai berbagi karya visual 3D dan musik tenang orisinal buatan sendiri buat teman santai, kerja, dan istirahat — lengkap dengan cerita di balik prosesnya. Jangan lupa mampir ke video terbaru & subscribe ya, kira-kira suasana alam apa yang paling kalian suka?
+
+=== V1 METADATA (BTS ANCHOR · JADWAL: RAB 30 DES 2026 18:30 WIB) ===
+JUDUL:
+Di Balik Layar Terapi Alam: Visual 3D & Musik Tenang Baru
+
+DESKRIPSI:
+Salam kenal! Di video ini saya berbagi arah baru Terapi Alam & Fokus: membangun dunia 3D orisinal dan meracik musik ambient lembut sendiri untuk teman santai, kerja fokus, dan istirahat.
+
+Chapter:
+00:00 Salam Kenal & Arah Baru
+00:40 Kilas Balik Dunia 3D (Three.js)
+02:15 Membangun Scene Baru (Astra 6.3 medium)
+04:15 Meracik Audio (Google Lyria 4 + Ambience)
+05:50 Request Suasana Berikutnya & Penutup
+
+Transparansi Produksi:
+Visual 3D dibuat secara orisinal (Three.js & bantuan Astra 6.3 medium). Musik latar instrumental dikurasi menggunakan Google Lyria 4 lalu di-mix dengan ambience alam & suara asli.
+
+#TerapiAlamFokus #Visual3D #MusikTenang #BehindTheScenes #SuasanaSantai
+
+TAG:
+terapi alam fokus, behind the scenes 3d, visual 3d tenang, musik ambient orisinal, google lyria 4, threejs indonesia, suasana santai kerja
+
+CHECKLIST UPLOAD:
+1. Upload UNLISTED dulu (cek klaim / SynthID).
+2. Centang disclosure "Altered or synthetic content" bila relevan.
+3. Setelah bersih -> jadwalkan Public Rabu 30 Des 2026 pukul 18:30 WIB.
+4. Pasang End Screen di v1–v4 mengarah ke V1.
+5. Simpan mentahan screen-record, file scene Astra 6.3, timeline editor & stem Lyria 4 ke exports/CH-E/bts_proof/.
