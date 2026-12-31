@@ -60,24 +60,36 @@ Total portofolio: **98.659 views** (`+25.511` sejak 21 Des), **162 subs** (`+28`
 2. **Blacklist Copyright:** lagu **`Negoro Angin`** & channel **`@SUHUAkustik`**.
 3. **Anti-Silent Intro Audio:** selalu cek 0–15 detik pertama (`silencedetect`), potong jika `>= 0.3s` + fade in/out.
 4. **Thumbnail Engine:** default di skill adalah `gflow --provider flow --model nano3 --aspect 16:9 --profile orion-media99 --project f09272ed-b612-4b26-a298-a434a02ad197`.
-   - **Known issue (per 2026-12-18):** `gflow v0.119.0 --provider flow` terkena `UiSelectorDriftError` (`charged: "no"`). **Per 2026-12-28:** update `gflow v0.124.0` tersedia (`uv tool upgrade gflow-cli`). Hanya pakai Gemini API jika user mengizinkan eksplisit.
+   - **Status `2026-12-28`:** `gflow` sudah di-upgrade ke **`v0.124.0`**. `phase2_v1`, `v2`, `v3`, `v5`, `v6` sukses via `--provider flow --model nano3`. (`phase2_v4` sempat kena WAF 403 `charged: "no"` — tidak di-retry karena `v4` dihapus.) Hanya pakai Gemini API (`lyria-4` / image) jika user mengizinkan eksplisit.
 5. **Isolasi Visual Bertingkat:** `v1–v3` test/pivot boleh reuse raw 3D lama (tanpa `hflip`); `v4+` pemenang (`>= 200` views) wajib dunia 3D unik baru.
 6. **Bug `CH-C v2` SUDAH DIPERBAIKI (2026-12-28):** `CH-C v2` sekarang memakai `youtubeVideoId: "VjAopYm0oE0"` (`39v`, `1` like); total `438+39+2 = 479v` akurat.
-7. **Audio mentah sisa pivot:** `exports/CH-A/audio/v4..v6_source.m4a` & `exports/CH-B/audio/v4..v6_source.m4a` masih ada di disk (~300 MB total); aman dihapus jika butuh ruang.
+7. **Audio mentah sisa pivot:** `exports/CH-A/audio/v4..v6_source.m4a` & `exports/CH-B/audio/v4..v6_source.m4a` masih ada di disk PC kantor (~314 MB total, di-gitignore).
 8. **Auto-upload YT Studio:** jangan pakai bot klik browser ke `studio.youtube.com` (risiko flag spam/CAPTCHA). Upload manual lewat tombol Copy & buka folder di tab **Studio** portal (`http://127.0.0.1:3333`).
 9. **Riwayat Penting:** Channel **The Ordinary** gagal banding YPP 3× dan **sudah dihapus** user (per 2026-12-28). Jadikan pengingat: jangan ulang format faceless/AI TTS template untuk `CH-E`.
+10. **Peringatan Klaim Audio YT Studio:** Saat membersihkan klaim `v1`/`v3`, gunakan **`Bisukan lagu`** atau **`Ganti lagu`** — **JANGAN klik `Penggal bagian yang diklaim`** (itu memotong durasi video dari `59:04` menjadi ~14 menit!).
 
 ---
 
-## 5. Status Eksekusi Transisi `CH-E` (2026-12-28 – 2027-01-11)
-1. **Rencana santai 4 video (0 Shorts wajib):** [TRANSITION_PLAN_2W.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/TRANSITION_PLAN_2W.md)
-2. **Naskah V1 + prompt Astra 6.3 medium & Lyria 4:** [V1_BTS_SCRIPT_AND_BRIEFS.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/V1_BTS_SCRIPT_AND_BRIEFS.md)
-3. **Folder & aset siap pakai:**
-   - `exports/CH-E/bts_proof/broll_clips/` (`6` klip B-roll 12s `-c:v copy`, bebas `hflip`) & `broll_stills/` (`6` PNG HD)
-   - `exports/CH-E/transition_v2/` (`raw_facecam/`, `visual_3d/`, `audio_lyria/`, `foley/`, `final/`, `thumbs/`, `V1_UPLOAD_READY.txt`)
-   - `exports/CH-E/transition_v2/foley/` (`gentle_wind_bed_2m.m4a` & `soft_rain_bed_2m.m4a` backup bebas klaim)
-4. **Pending User:**
-   - Pasang *pinned comment* di `CH-E v1–v4`, cek watch hours real terbaru YT Studio.
-   - Rekam **V1 (Sel 29 Des)** → rilis `Unlisted` → `Public` **Rab 30 Des 18:30 WIB**.
-   - Pastikan status upload **`CH-A`/`CH-B` `v4–v6`** & keputusan evaluasi **`CH-G`–`CH-J`**.
-5. **Pengingat penting:** jangan pernah hapus/Private `CH-E v1–v4` sebelum konten orisinal siap menopang jam tayang & lolos checkpoint `11 Jan 2027`.
+## 5. Status Terkini & Next Steps Transisi `CH-E` (Per 2026-12-31)
+1. **Repo GitHub Private:** `https://github.com/Shevarionnn/musik-kejar-tayang` (branch `main`; panduan PC rumah: [HOME_SETUP.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/HOME_SETUP.md)).
+2. **Keputusan `CH-E` (`@TerapiAlamFokus`):**
+   - Hanya **keep 2 video lama** yang sudah diganti judul Fase 2: **`v1` (`59:04`, `42.770v`, `5.700j` s.d. 28 Des)** & **`v3` (`54:20`, `42.082v`)** → total live 30 Des: **`84.840` views, `119` subs**.
+   - **STOP** upload kompilasi `@SongSuiMusic` baru di `CH-E`.
+   - **Jangan pernah Private/hapus `v1` & `v3`** sebelum konten orisinal siap menopang syarat jam tayang (YPP naik jadi **`8.000j` + `1.000` subs** per **`2027-02-01`**).
+   - Cek di YT Studio: ganti nama channel dari `Nostalgia 80an Adem` → **`Terapi Alam & Fokus`** (jangan ubah `@terapialamfokus`), cek 1 video non-publik (`VideoCount: 3`), dan pastikan klaim `v1`/`v3` sudah bersih via *Bisukan/Ganti lagu*.
+3. **Aset Transisi `CH-E` Siap Pakai (Ikut di GitHub):**
+   - **Rencana 2 minggu (4 video long-form, 0 Shorts wajib):** [TRANSITION_PLAN_2W.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/TRANSITION_PLAN_2W.md)
+   - **Naskah V1 + prompt Astra 6.3 medium & Lyria 4:** [V1_BTS_SCRIPT_AND_BRIEFS.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/V1_BTS_SCRIPT_AND_BRIEFS.md)
+   - **Paket Metadata Fase 2 (`v1`–`v6`):** [PHASE2_SWAP_PACK.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/PHASE2_SWAP_PACK.md)
+   - **Teleprompter V1:** [TELEPROMPTER_V1.html](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/transition_v2/TELEPROMPTER_V1.html) · **Panduan Edit:** [V1_EDIT_GUIDE.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/transition_v2/V1_EDIT_GUIDE.md) · **Teks Upload:** [V1_UPLOAD_READY.txt](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/transition_v2/V1_UPLOAD_READY.txt)
+   - **B-roll 3D:** `exports/CH-E/bts_proof/broll_clips/` (`00_ALL_6_WORLDS_MONTAGE_36s.mp4` + 6 klip 12s, bebas `hflip`) & `broll_stills/` (7 PNG HD)
+   - **Audio Google Lyria 4 (`models/lyria-4`, 48 kHz, nol silent intro) + manifest bukti:** `exports/CH-E/transition_v2/audio_lyria/` (`v1_bts_bed_lyria4.mp3`, `v1_bts_bed_plus_wind_mix.m4a`, `v2_nostalgia_senja_clean.mp3`, `v3_hujan_fokus_clean.mp3`) & [lyria4_manifest.json](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/exports/CH-E/bts_proof/lyria4_manifest.json)
+   - **Ambience bed cadangan:** `exports/CH-E/transition_v2/foley/` (`gentle_wind_bed_2m.m4a`, `soft_rain_bed_2m.m4a`)
+   - **Thumbnail Fase 2:** `exports/CH-E/thumbs/phase2_v1.jpg`, `phase2_v2.jpg`, `phase2_v3.jpg`, `phase2_v5.jpg`, `phase2_v6.jpg`
+4. **Jadwal 4 Video Orisinal Berikutnya (Target `119 → 1.000` subs & aman *Inauthentic Content*):**
+   - **V1 · BTS Anchor (`6–8m`):** facecam + suara asli (~50%), screen-record **Astra 6.3 medium**, `worlds-3d.js`, & mixing **Lyria 4**.
+   - **V2 · Pengalaman 3D #1 (`15–20m`):** facecam intro/outro baru + 1–2 cue suara asli, scene *Teras Danau Senja* (**Astra 6.3 medium**, 2–3 angle sore→malam), Lyria 4 + ambience.
+   - **V3 · Pengalaman 3D #2 (`15–20m`):** facecam intro/outro baru + cue suara asli, scene *Kamar Jendela Hujan* (**Astra 6.3 medium**), Lyria 4 + foley hujan.
+   - **V4 · Recap & Ngobrol (`5–7m`):** facecam ~40%, bahas komentar & progres 2 minggu.
+   - **Checkpoint evaluasi:** cek laju subs, retensi 30s intro facecam, jam tayang orisinal murni, & status klaim `v1`/`v3`.
+5. **Hati-hati `acc-1`:** Jangan upload konten berisiko klaim di `CH-A` (`@NadaRimbaBorneo`) selama `CH-E` transisi karena satu Gmail.
