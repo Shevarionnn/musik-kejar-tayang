@@ -2,7 +2,7 @@
 
 Tanggal snapshot: **2026-12-31** (cek live YouTube API terakhir: **2026-12-30**; watch hours manual YT Studio `CH-E v1`: **`5.700j`** s.d. 28 Des).  
 Target folder: `d:\_CONTENT\DRAFT KONTEN\Three JS Video`  
-Panduan lanjut di PC rumah (GitHub): [HOME_SETUP.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/HOME_SETUP.md)
+Repo GitHub Private: `https://github.com/Shevarionnn/musik-kejar-tayang` · Panduan lanjut di PC rumah: [HOME_SETUP.md](file:///D:/_CONTENT/DRAFT%20KONTEN/Three%20JS%20Video/HOME_SETUP.md)
 
 ---
 

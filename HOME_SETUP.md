@@ -1,6 +1,6 @@
-# Panduan Lanjut di PC Rumah (via GitHub Private Repo)
+# Panduan Lanjut di PC Rumah — `musik-kejar-tayang`
 
-Semua file penting proyek **Living Worlds Factory** (portal, engine 3D, skill rules, `portal/data.json`, naskah, teleprompter, B-roll 3D `CH-E`, 3 track **Google Lyria 4**, ambience bed, dan thumbnail **Fase 2**) sudah disentralisasi di repository **PRIVATE** GitHub ini.
+Semua file penting proyek **Musik Kejar Tayang** (portal, engine 3D, skill rules, `portal/data.json`, naskah, teleprompter, B-roll 3D `CH-E`, 3 track **Google Lyria 4**, ambience bed, dan thumbnail **Fase 2**) sudah disentralisasi di repository **PRIVATE** GitHub: `https://github.com/Shevarionnn/musik-kejar-tayang`.
 
 > **Penting:** File rahasia (`portal/.yt_api_key`, `portal/.gemini_api_key`) dan video raw/final berukuran GB **sengaja tidak di-push** ke GitHub demi keamanan & kecepatan clone.
 
@@ -10,8 +10,8 @@ Semua file penting proyek **Living Worlds Factory** (portal, engine 3D, skill ru
 Jalankan di PowerShell:
 
 ```powershell
-git clone https://github.com/Shevarionnn/<NAMA-REPO>.git "Three JS Video"
-cd "Three JS Video"
+git clone https://github.com/Shevarionnn/musik-kejar-tayang.git
+cd musik-kejar-tayang
 ```
 
 ## 2. Pasang Ulang API Key Secara Manual (Hanya Sekali)
